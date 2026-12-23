@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>{% if title %}{{ title }} | {% endif %}{{ site.name }}</title>
+	<link rel="shortcut icon" href="/wind.svg" type="image/svg+xml">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+		rel="stylesheet">
+	<link rel="stylesheet" href="/assets/css/tailwind.css">
+</head>
+
+<body class="bg-blaga-100 text-blaga-800 dark:bg-blaga-950 dark:text-blaga-200">
+
+	<div id="tmd-dashboard" class="tmd-wrapper">
+
+		{% include "partials/sidebar.njk" %}
+
+		<div class="tmd-container">
+
+			{% include "partials/header.njk" %}
+
+			<main class="tmd-main bg-blaga-200/25 dark:bg-blaga-800/25 h-screen">
+
+				{% include "partials/breadcrumb.njk" %}
+
+				{{ content | safe }}
+
+			</main>
+
+			{% include "partials/footer.njk" %}
+
+		</div>
+
+	</div>
+
+	<script type="module" src="/assets/js/main.js"></script>
+</body>
+
+</html>

@@ -4,11 +4,15 @@
     "version": "0.1.0",
     "type": "module",
     "description": "Tailmind is a modern admin dashboard template built with Tailwind CSS. It's designed for developers who want a clean, responsive, and easily customizable UI.",
-    "main": "index.js",
     "scripts": {
-        "dev": "vite",
-        "build": "vite build",
-        "preview": "vite preview"
+        "dev": "npm-run-all --parallel dev:*",
+        "dev:css": "tailwindcss -i ./src/assets/css/tailwind.css -o ./_site/assets/css/tailwind.css --watch",
+        "dev:11ty": "eleventy --serve --quiet",
+        "build": "npm-run-all clean build:*",
+        "build:11ty": "eleventy",
+        "build:css": "tailwindcss -i ./src/assets/css/tailwind.css -o ./_site/assets/css/tailwind.css",
+        "clean": "node -e \"fs.rmSync('_site',{recursive:true,force:true})\"",
+        "preview": "eleventy-dev-server --dir=_site"
     },
     "keywords": [
         "tailwindcss",
@@ -20,9 +24,10 @@
     "license": "ISC",
     "packageManager": "pnpm@10.14.0",
     "devDependencies": {
-        "@kingkongdevs/vite-plugin-html-includes": "^1.0.5",
-        "@tailwindcss/vite": "^4.1.13",
-        "tailwindcss": "^4.1.13",
-        "vite": "^7.1.6"
+        "@11ty/eleventy": "^3.2.0",
+        "@11ty/eleventy-dev-server": "^2.1.2",
+        "@tailwindcss/cli": "^4.3.5",
+        "npm-run-all2": "^9.1.0",
+        "tailwindcss": "^4.3.5"
     }
 }
