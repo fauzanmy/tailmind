@@ -22,6 +22,18 @@ pnpm build    # production build to _site/
 pnpm preview  # serve the built _site/
 ```
 
+`pnpm build` runs Eleventy, compiles Tailwind into `_site/assets/css/style.css` and adds the Tailmind header comment (version, author and license from `package.json`).
+
+### Deploy (Cloudflare Pages)
+
+| Setting | Value |
+| --- | --- |
+| Framework preset | None |
+| Build command | `pnpm build` |
+| Build output directory | `_site` |
+
+Don't use the Eleventy preset (`npx @11ty/eleventy`): it builds only the pages, so `style.css` is missing and the site renders without CSS.
+
 ### Project structure
 
 ```
