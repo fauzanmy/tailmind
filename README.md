@@ -79,6 +79,13 @@ src/
 
 Vendor files are copied from `node_modules` at build time: Chart.js goes to `_site/assets/vendor/chart.js/` (see `eleventy.config.js`).
 
+### Static files and favicon
+
+There is no `public/` folder. Everything the site serves sits in `src/assets/` and is copied into `_site/assets/` by `eleventy.config.js` (`js`, `fonts`, `icons`, `images`, plus the Chart.js vendor files).
+
+- **Favicon:** `src/assets/images/favicon.png` (512 × 512). `partials/head.njk` links it as the favicon and the Apple touch icon, so every layout gets it. To use your own, replace the file and keep the name.
+- **Files at the site root** (for example `robots.txt` or a hosting `CNAME`): put them in `src/` and add a passthrough copy in `eleventy.config.js`, e.g. `eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" })`.
+
 A new page is just a `.njk` file in `src/`. The dashboard layout is applied by default (`src/src.11tydata.json`):
 
 ```njk
