@@ -41,10 +41,11 @@ title: Changelog
 				"README sections listing every component, page, script and third-party project.",
 				"Component and script data in src/_data/components.json and scripts.json: one list for the Documentation tables and the About page counts, updated at build time.",
 				"PNG favicon and Apple touch icon (assets/images/favicon.png): the Bootstrap Icons wind icon on the primary color.",
-				"README screenshots of the dashboard in light and dark mode, and a link to the live demo."
+				"README screenshots of the dashboard in light and dark mode, and a link to the live demo.",
+				"Release build (pnpm build:release): a dist/ folder that opens from file://, zipped for the GitHub release."
 			],
 			changed: [
-				"Build stack moved from Vite to Eleventy 3 with Nunjucks; Tailwind CSS 4.3 compiled by @tailwindcss/cli.",
+				"Build stack moved from Vite to Eleventy 3 with Nunjucks; Tailwind CSS 4.3 is compiled by Eleventy on every build.",
 				"Class names no longer use the tmd- prefix; generic names get a context word (app-header, page-title).",
 				"Primary color is now #405FD0; the dark background stays #101214.",
 				"Font changed from Inter to a self-hosted Roboto variable font.",
