@@ -1,4 +1,211 @@
 ---
 title: Charts
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{%- set stats = [
+	{ id: "spark-revenue", label: "Revenue",      value: "Rp 48,2 jt", change: "+12,5%", status: "success", data: "[31, 34, 33, 38, 36, 41, 40, 44, 43, 48]" },
+	{ id: "spark-orders",  label: "Orders",       value: "1.284",      change: "+4,1%",  status: "success", data: "[96, 102, 99, 108, 112, 109, 118, 121, 119, 128]" },
+	{ id: "spark-tickets", label: "Open tickets", value: "37",         change: "+8",     status: "warning", data: "[22, 25, 24, 28, 27, 31, 30, 33, 35, 37]" },
+	{ id: "spark-refunds", label: "Refunds",      value: "Rp 1,9 jt",  change: "−2,3%",  status: "danger",  data: "[2.6, 2.4, 2.5, 2.3, 2.2, 2.3, 2.1, 2.0, 2.0, 1.9]" }
+] -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Overview</h2>
+			<p class="mt-1 text-sm text-muted">Stat cards with a sparkline. The line takes the status of the trend: <code class="font-mono">success</code> when it goes the right way, <code class="font-mono">warning</code> or <code class="font-mono">danger</code> when it doesn't.</p>
+		</header>
+		<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+			{%- for s in stats %}
+			<article class="card">
+				<div class="card-body space-y-3">
+					<h3 class="text-sm font-medium text-muted">{{ s.label }}</h3>
+					<div class="flex items-end justify-between gap-3">
+						<p class="text-2xl font-bold text-primary">{{ s.value }}</p>
+						<span class="badge badge-{{ s.status }}">{{ s.change }}</span>
+					</div>
+					<div class="chart chart-sm">
+						<canvas data-chart="{{ s.id }}" role="img" aria-label="{{ s.label }} over the last 10 weeks, {{ s.change }}"></canvas>
+					</div>
+					<script type="application/json" id="{{ s.id }}">
+						{ "type": "sparkline", "labels": ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10"],
+						  "datasets": [{ "label": "{{ s.label }}", "data": {{ s.data | safe }}, "color": "{{ s.status }}" }] }
+					</script>
+				</div>
+			</article>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<section class="grid gap-6 xl:grid-cols-3">
+
+		<figure class="card xl:col-span-2">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Revenue</h3>
+					<p class="card-subtitle">Per month, 2026 compared with 2025</p>
+				</div>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="chart-revenue" role="img" aria-label="Line chart: revenue per month in 2026 and 2025. 2026 rises from 18 to 48 million rupiah; 2025 from 15 to 36 million."></canvas>
+				</div>
+				<div data-chart-table="chart-revenue"></div>
+			</div>
+			<script type="application/json" id="chart-revenue">
+				{ "type": "line", "format": "currency", "locale": "id-ID", "labelHeading": "Month",
+				  "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+				  "datasets": [
+					{ "label": "2026", "color": "primary", "fill": true,
+					  "data": [18000000, 21000000, 20500000, 24000000, 27500000, 26000000, 30500000, 33000000, 35500000, 39000000, 43500000, 48200000] },
+					{ "label": "2025", "color": "muted", "dashed": true,
+					  "data": [15000000, 16500000, 17000000, 19000000, 20000000, 21500000, 23000000, 25000000, 27000000, 29500000, 32000000, 36000000] }
+				  ] }
+			</script>
+		</figure>
+
+		<figure class="card">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Order status</h3>
+					<p class="card-subtitle">Share of 1.284 orders this month</p>
+				</div>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="chart-status" role="img" aria-label="Doughnut chart: 58% paid, 22% shipped, 13% awaiting payment, 7% cancelled."></canvas>
+				</div>
+				<div data-chart-table="chart-status"></div>
+			</div>
+			<script type="application/json" id="chart-status">
+				{ "type": "doughnut", "format": "percent", "labelHeading": "Status",
+				  "labels": ["Paid", "Shipped", "Awaiting payment", "Cancelled"],
+				  "datasets": [{ "label": "Share", "data": [58, 22, 13, 7], "colors": ["success", "info", "warning", "danger"] }] }
+			</script>
+		</figure>
+
+		<figure class="card xl:col-span-2">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Orders per week</h3>
+					<p class="card-subtitle">Stacked by status, one color per status token</p>
+				</div>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="chart-weekly" role="img" aria-label="Stacked bar chart: orders per week for 8 weeks, split into paid, shipped, awaiting payment and cancelled. Totals grow from 260 to 340."></canvas>
+				</div>
+				<div data-chart-table="chart-weekly"></div>
+			</div>
+			<script type="application/json" id="chart-weekly">
+				{ "type": "bar", "stacked": true, "labelHeading": "Week",
+				  "labels": ["W1","W2","W3","W4","W5","W6","W7","W8"],
+				  "datasets": [
+					{ "label": "Paid",             "color": "success", "data": [150, 158, 162, 170, 176, 181, 190, 198] },
+					{ "label": "Shipped",          "color": "info",    "data": [58, 60, 64, 66, 70, 71, 74, 76] },
+					{ "label": "Awaiting payment", "color": "warning", "data": [34, 36, 33, 38, 40, 37, 41, 43] },
+					{ "label": "Cancelled",        "color": "danger",  "data": [18, 16, 19, 17, 20, 18, 22, 23] }
+				  ] }
+			</script>
+		</figure>
+
+		<figure class="card">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Sales by city</h3>
+					<p class="card-subtitle">Top 6, this month</p>
+				</div>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="chart-cities" role="img" aria-label="Horizontal bar chart: sales by city. Jakarta 14.8 million rupiah, Surabaya 9.6, Bandung 8.1, Medan 6.2, Yogyakarta 5.4, Makassar 4.1."></canvas>
+				</div>
+				<div data-chart-table="chart-cities"></div>
+			</div>
+			<script type="application/json" id="chart-cities">
+				{ "type": "bar", "horizontal": true, "format": "currency", "locale": "id-ID", "labelHeading": "City",
+				  "labels": ["Jakarta", "Surabaya", "Bandung", "Medan", "Yogyakarta", "Makassar"],
+				  "datasets": [{ "label": "Sales", "color": "primary", "data": [14800000, 9600000, 8100000, 6200000, 5400000, 4100000] }] }
+			</script>
+		</figure>
+
+		<figure class="card xl:col-span-3">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Support tickets by response time</h3>
+					<p class="card-subtitle">One bar per range; the color says whether it met the 4-hour target</p>
+				</div>
+				<ul class="flex flex-wrap gap-4 text-xs text-secondary" aria-label="Legend">
+					<li class="flex items-center gap-1.5"><span class="chart-swatch bg-success"></span>On target</li>
+					<li class="flex items-center gap-1.5"><span class="chart-swatch bg-warning"></span>Near the limit</li>
+					<li class="flex items-center gap-1.5"><span class="chart-swatch bg-danger"></span>Late</li>
+				</ul>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="chart-sla" role="img" aria-label="Bar chart: tickets by first response time. Under 1 hour 142, 1 to 2 hours 96, 2 to 4 hours 61, 4 to 8 hours 24, over 8 hours 9."></canvas>
+				</div>
+				<div data-chart-table="chart-sla"></div>
+			</div>
+			<script type="application/json" id="chart-sla">
+				{ "type": "bar", "labelHeading": "First response",
+				  "labels": ["< 1 h", "1–2 h", "2–4 h", "4–8 h", "> 8 h"],
+				  "datasets": [{ "label": "Tickets", "data": [142, 96, 61, 24, 9], "colors": ["success", "success", "warning", "danger", "danger"] }] }
+			</script>
+		</figure>
+
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Colors</h2>
+			<p class="mt-1 text-sm text-muted">Series colors are token names, not hex values. <code class="font-mono">charts.js</code> reads the current value of each token, so the charts follow re-branding and redraw when you switch between light and dark mode.</p>
+		</header>
+		<div class="table-wrap table-compact">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Name in the spec</th>
+						<th scope="col">Token</th>
+						<th scope="col">Use for</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td><span class="inline-flex items-center gap-2"><span class="chart-swatch bg-primary"></span><code class="font-mono">primary</code></span></td><td><code class="font-mono">--primary</code></td><td>The main series</td></tr>
+					<tr><td><span class="inline-flex items-center gap-2"><span class="chart-swatch bg-[var(--text-muted)]"></span><code class="font-mono">muted</code></span></td><td><code class="font-mono">--text-muted</code></td><td>Comparison: last year, target, average</td></tr>
+					<tr><td><span class="inline-flex items-center gap-2"><span class="chart-swatch bg-success"></span><code class="font-mono">success</code></span></td><td><code class="font-mono">--success</code></td><td>Good outcome: paid, on target, growth</td></tr>
+					<tr><td><span class="inline-flex items-center gap-2"><span class="chart-swatch bg-info"></span><code class="font-mono">info</code></span></td><td><code class="font-mono">--info</code></td><td>Neutral progress: shipped, in review</td></tr>
+					<tr><td><span class="inline-flex items-center gap-2"><span class="chart-swatch bg-warning"></span><code class="font-mono">warning</code></span></td><td><code class="font-mono">--warning</code></td><td>Needs attention: pending, near a limit</td></tr>
+					<tr><td><span class="inline-flex items-center gap-2"><span class="chart-swatch bg-danger"></span><code class="font-mono">danger</code></span></td><td><code class="font-mono">--danger</code></td><td>Bad outcome: cancelled, late, decline</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="text-sm text-muted">Grid lines use <code class="font-mono">border</code>, axis labels <code class="font-mono">text-muted</code>, legends <code class="font-mono">text-secondary</code>, tooltips <code class="font-mono">surface-raised</code>. Keep status colors for status meaning, so green always means "good" across the dashboard.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;div class="chart"&gt;
+  &lt;canvas data-chart="chart-revenue" role="img" aria-label="Revenue per month, 2026"&gt;&lt;/canvas&gt;
+&lt;/div&gt;
+&lt;div data-chart-table="chart-revenue"&gt;&lt;/div&gt;
+
+&lt;script type="application/json" id="chart-revenue"&gt;
+  { "type": "line", "format": "currency", "locale": "id-ID",
+    "labels": ["Jan", "Feb", "Mar"],
+    "datasets": [{ "label": "2026", "data": [18000000, 21000000, 20500000], "color": "primary", "fill": true }] }
+&lt;/script&gt;</code></pre>
+		<ul class="list-disc pl-5 text-sm text-secondary space-y-1">
+			<li><code class="font-mono">type</code>: <code class="font-mono">line</code>, <code class="font-mono">bar</code>, <code class="font-mono">doughnut</code> or <code class="font-mono">sparkline</code>. Bars take <code class="font-mono">"stacked": true</code> and <code class="font-mono">"horizontal": true</code>.</li>
+			<li>Dataset <code class="font-mono">color</code> is one token name; <code class="font-mono">colors</code> gives one per data point (doughnut slices, bars by status). Lines take <code class="font-mono">fill</code> and <code class="font-mono">dashed</code>.</li>
+			<li><code class="font-mono">format</code>: <code class="font-mono">number</code>, <code class="font-mono">currency</code> (with <code class="font-mono">currency</code>, default IDR) or <code class="font-mono">percent</code>, written in <code class="font-mono">locale</code>.</li>
+			<li>Give every canvas a <code class="font-mono">role="img"</code> and an <code class="font-mono">aria-label</code> that states what the chart shows. <code class="font-mono">data-chart-table</code> adds a "View data" table with the same numbers.</li>
+			<li>Chart.js loads from <code class="font-mono">/assets/vendor/chart.js/</code> only on pages that have a chart. In a CodeIgniter view, print the spec with <code class="font-mono">json_encode()</code> inside the <code class="font-mono">&lt;script type="application/json"&gt;</code>.</li>
+		</ul>
+	</section>
+
+</div>

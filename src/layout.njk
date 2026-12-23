@@ -1,4 +1,203 @@
 ---
 title: Layouts
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+<div class="space-y-12">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Surface layers</h2>
+			<p class="mt-1 text-sm text-muted">Every part of the dashboard sits on one of four surfaces. In dark mode each layer up is a little lighter, so depth shows without relying on shadows.</p>
+		</header>
+		<div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] lg:items-center">
+
+			<div class="relative grid h-80 grid-cols-[4.5rem_minmax(0,1fr)] gap-3 overflow-hidden rounded-xl border bg-bg p-3 text-xs" role="img" aria-label="Diagram of the dashboard: sidebar and header on bg, main panel and card on surface, a dropdown on surface-raised, a field on surface-muted.">
+				<div class="space-y-2 pt-1" aria-hidden="true">
+					<div class="h-5 w-5 rounded-full bg-brand"></div>
+					<div class="h-2 rounded bg-primary-subtle"></div>
+					<div class="h-2 rounded bg-surface-muted"></div>
+					<div class="h-2 rounded bg-surface-muted"></div>
+					<div class="h-2 rounded bg-surface-muted"></div>
+					<span class="block pt-3 font-mono text-muted">bg</span>
+				</div>
+				<div class="flex min-w-0 flex-col gap-3" aria-hidden="true">
+					<div class="flex items-center justify-between">
+						<span class="font-mono text-muted">bg · header</span>
+						<div class="flex gap-2"><span class="size-4 rounded-full bg-surface-muted"></span><span class="size-4 rounded-full bg-surface-muted"></span></div>
+					</div>
+					<div class="relative grow rounded-lg bg-surface p-3">
+						<span class="font-mono text-muted">surface · main panel</span>
+						<div class="mt-3 grid grid-cols-2 gap-3">
+							<div class="rounded-md border bg-surface p-2">
+								<span class="font-mono text-muted">surface · card</span>
+								<div class="mt-2 h-6 rounded border border-strong bg-surface-muted px-1.5 leading-6 font-mono text-muted">surface-muted</div>
+							</div>
+							<div class="rounded-md border bg-surface p-2">
+								<div class="h-2 w-2/3 rounded bg-surface-muted"></div>
+								<div class="mt-2 h-2 w-1/2 rounded bg-surface-muted"></div>
+							</div>
+						</div>
+						<div class="absolute right-3 top-3 w-36 rounded-lg border bg-surface-raised p-2 shadow-lg">
+							<span class="font-mono text-secondary">surface-raised</span>
+							<div class="mt-2 h-2 rounded bg-surface-muted"></div>
+							<div class="mt-1.5 h-2 w-3/4 rounded bg-surface-muted"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<ol class="space-y-3 text-sm">
+				<li class="flex gap-3"><span class="mt-0.5 size-4 shrink-0 rounded border bg-bg"></span><span><code class="font-mono text-primary">bg</code> <span class="text-muted">— page, sidebar, header</span></span></li>
+				<li class="flex gap-3"><span class="mt-0.5 size-4 shrink-0 rounded border bg-surface"></span><span><code class="font-mono text-primary">surface</code> <span class="text-muted">— main panel, cards, tables</span></span></li>
+				<li class="flex gap-3"><span class="mt-0.5 size-4 shrink-0 rounded border bg-surface-raised"></span><span><code class="font-mono text-primary">surface-raised</code> <span class="text-muted">— dropdowns, popovers, modals</span></span></li>
+				<li class="flex gap-3"><span class="mt-0.5 size-4 shrink-0 rounded border bg-surface-muted"></span><span><code class="font-mono text-primary">surface-muted</code> <span class="text-muted">— inputs, table headers, footers, secondary areas</span></span></li>
+				<li class="flex gap-3"><span class="mt-0.5 size-4 shrink-0 rounded border bg-overlay"></span><span><code class="font-mono text-primary">overlay</code> <span class="text-muted">— dims the page behind a modal or the mobile sidebar</span></span></li>
+			</ol>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Page header</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">page-header</code>: title, description and the page's main actions. The actions wrap under the title on small screens.</p>
+		</header>
+		<div class="rounded-xl border p-5">
+			<header class="page-header">
+				<div>
+					<h3 class="page-title">Orders</h3>
+					<p class="page-description">All orders from the last 90 days. 1.284 in total.</p>
+				</div>
+				<div class="page-actions">
+					<button class="btn btn-neutral" type="button">{{ icon("file") }} Export</button>
+					<button class="btn btn-primary" type="button">{{ icon("check") }} New order</button>
+				</div>
+			</header>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Main and aside</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">content-split</code>: a main column and a 20rem aside from <code class="font-mono">lg</code>. <code class="font-mono">content-aside</code> stays in view while the main column scrolls. Use it for detail pages.</p>
+		</header>
+		<div class="content-split">
+			<div class="space-y-6">
+				<article class="card">
+					<header class="card-header">
+						<div>
+							<h3 class="card-title">Order #1042</h3>
+							<p class="card-subtitle">Placed on 23 Dec 2026 by Rina Wulandari</p>
+						</div>
+						<span class="badge badge-success"><span class="badge-dot"></span>Paid</span>
+					</header>
+					<div class="card-body">
+						<div class="table-wrap table-compact">
+							<table>
+								<thead><tr><th scope="col">Item</th><th scope="col" class="text-right">Qty</th><th scope="col" class="text-right">Price (Rp)</th></tr></thead>
+								<tbody>
+									<tr><td>Kopi Arabika 250 g</td><td class="text-right tabular-nums">4</td><td class="text-right tabular-nums">340.000</td></tr>
+									<tr><td>French Press 600 ml</td><td class="text-right tabular-nums">1</td><td class="text-right tabular-nums">189.000</td></tr>
+									<tr><td>Teh Melati 100 g</td><td class="text-right tabular-nums">6</td><td class="text-right tabular-nums">192.000</td></tr>
+								</tbody>
+								<tfoot><tr><td colspan="2">Total</td><td class="text-right tabular-nums">721.000</td></tr></tfoot>
+							</table>
+						</div>
+					</div>
+				</article>
+				<article class="card">
+					<header class="card-header"><h3 class="card-title">Activity</h3></header>
+					<div class="card-body">
+						<ol class="space-y-3">
+							<li class="flex gap-3"><span class="mt-1.5 size-2 shrink-0 rounded-full bg-success"></span><span><span class="text-primary font-medium">Payment received</span> · 23 Dec, 10:12</span></li>
+							<li class="flex gap-3"><span class="mt-1.5 size-2 shrink-0 rounded-full bg-info"></span><span><span class="text-primary font-medium">Invoice sent</span> · 23 Dec, 09:40</span></li>
+							<li class="flex gap-3"><span class="mt-1.5 size-2 shrink-0 rounded-full bg-[var(--text-muted)]"></span><span><span class="text-primary font-medium">Order placed</span> · 23 Dec, 09:38</span></li>
+						</ol>
+					</div>
+				</article>
+			</div>
+			<aside class="content-aside" aria-label="Order summary">
+				<div class="card card-muted">
+					<div class="card-body space-y-3">
+						<h3 class="card-title">Customer</h3>
+						<p><span class="block text-primary font-medium">Rina Wulandari</span>rina@example.com<br>0812 3456 7890</p>
+					</div>
+				</div>
+				<div class="card card-muted">
+					<div class="card-body space-y-3">
+						<h3 class="card-title">Shipping</h3>
+						<p>Jl. Merdeka No. 10<br>Bandung 40111</p>
+						<button class="btn btn-neutral btn-sm w-full" type="button">Print label</button>
+					</div>
+				</div>
+			</aside>
+		</div>
+		<p class="text-sm text-muted">Add <code class="font-mono">content-split-start</code> to put the aside on the left, e.g. for filters next to a list.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Card grids</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">content-grid</code>: two columns from <code class="font-mono">sm</code>; <code class="font-mono">content-grid-3</code> and <code class="font-mono">content-grid-4</code> add more on wider screens.</p>
+		</header>
+		<div class="content-grid content-grid-4">
+			{%- for n in range(1, 5) %}
+			<div class="card"><div class="card-body"><p class="text-primary font-medium">Card {{ n }}</p><p class="mt-1">One quarter on wide screens.</p></div></div>
+			{%- endfor %}
+		</div>
+		<div class="content-grid content-grid-3">
+			{%- for n in range(1, 4) %}
+			<div class="card"><div class="card-body"><p class="text-primary font-medium">Card {{ n }}</p><p class="mt-1">One third on wide screens.</p></div></div>
+			{%- endfor %}
+		</div>
+		<div class="content-grid">
+			<div class="card"><div class="card-body"><p class="text-primary font-medium">Half</p><p class="mt-1">Two columns from small screens up.</p></div></div>
+			<div class="card"><div class="card-body"><p class="text-primary font-medium">Half</p><p class="mt-1">Two columns from small screens up.</p></div></div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Narrow content</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">content-narrow</code> keeps lines readable for forms, settings and articles, even on a wide screen.</p>
+		</header>
+		<div class="content-narrow card">
+			<div class="card-body space-y-3">
+				<h3 class="card-title">About this store</h3>
+				<p>Text that runs the full width of a large screen is hard to read: the eye loses its place going back to the start of the next line. A width of about 70 characters is comfortable, so long text, forms and settings pages use <code class="font-mono">content-narrow</code> (max-width 48rem).</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Sidebar</h2>
+			<p class="mt-1 text-sm text-muted">The menu button in the header (<code class="font-mono">sidebar-toggle</code>) collapses the sidebar on large screens, so the main panel takes the full width. On small screens the sidebar slides in over the page with the shared <code class="font-mono">overlay</code> behind it.</p>
+		</header>
+		<div class="flex flex-wrap gap-3">
+			<button class="btn btn-neutral sidebar-toggle" type="button" data-target="app">{{ icon("layout-sidebar") }} Toggle sidebar</button>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;header class="page-header"&gt;
+  &lt;div&gt;
+    &lt;h1 class="page-title"&gt;Orders&lt;/h1&gt;
+    &lt;p class="page-description"&gt;All orders from the last 90 days.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="page-actions"&gt;…&lt;/div&gt;
+&lt;/header&gt;
+
+&lt;div class="content-split"&gt;
+  &lt;div&gt;…main content…&lt;/div&gt;
+  &lt;aside class="content-aside"&gt;…&lt;/aside&gt;
+&lt;/div&gt;
+
+&lt;div class="content-grid content-grid-3"&gt;…cards…&lt;/div&gt;
+&lt;div class="content-narrow"&gt;…form or article…&lt;/div&gt;</code></pre>
+	</section>
+
+</div>

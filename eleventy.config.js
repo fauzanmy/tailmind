@@ -9,6 +9,13 @@ export default function (eleventyConfig) {
 	eleventyConfig.addPassthroughCopy("src/assets/fonts");
 	eleventyConfig.addPassthroughCopy("src/assets/icons");
 
+	// Vendor libraries from node_modules, served from /assets/vendor
+	// Chart.js (MIT): loaded only on pages with charts, by assets/js/components/charts.js
+	eleventyConfig.addPassthroughCopy({
+		"node_modules/chart.js/dist/chart.umd.min.js": "assets/vendor/chart.js/chart.umd.min.js",
+		"node_modules/chart.js/LICENSE.md": "assets/vendor/chart.js/LICENSE.md",
+	});
+
 	// True when one of the nav children links to the current page (opens its group)
 	eleventyConfig.addFilter("hasCurrent", (children = [], url) =>
 		children.some((child) => child.url === url),

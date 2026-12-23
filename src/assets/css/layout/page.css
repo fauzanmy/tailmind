@@ -1,0 +1,65 @@
+/**
+ * Page: building blocks for the content of a page inside .app-main.
+ *
+ *   <header class="page-header">
+ *     <div>
+ *       <h1 class="page-title">Orders</h1>
+ *       <p class="page-description">All orders from the last 90 days.</p>
+ *     </div>
+ *     <div class="page-actions">…buttons…</div>
+ *   </header>
+ *
+ *   <div class="content-split">
+ *     <div>…main content…</div>
+ *     <aside class="content-aside">…summary, filters…</aside>
+ *   </div>
+ *
+ * page-header:     title, description and actions; the actions wrap under the title on small screens.
+ * content-split:   main column + 20rem aside from lg; the aside sticks while the main column scrolls.
+ * content-split-start puts the aside first (left).
+ * content-narrow:  readable width for forms, settings and articles.
+ * content-grid:    responsive card grid; content-grid-2 / -3 / -4 set the column count on wide screens.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.page-header {
+	@apply flex flex-wrap items-start justify-between gap-4;
+}
+
+.page-description {
+	@apply mt-1 text-sm text-muted;
+}
+
+.page-actions {
+	@apply flex flex-wrap items-center gap-3;
+}
+
+.content-split {
+	@apply grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-start;
+}
+
+.content-split-start {
+	@apply lg:grid-cols-[20rem_minmax(0,1fr)];
+}
+
+.content-aside {
+	@apply space-y-6 lg:sticky lg:top-20;
+}
+
+.content-narrow {
+	@apply w-full max-w-3xl;
+}
+
+.content-grid {
+	@apply grid gap-6 sm:grid-cols-2;
+}
+
+.content-grid-3 {
+	@apply xl:grid-cols-3;
+}
+
+.content-grid-4 {
+	@apply lg:grid-cols-3 xl:grid-cols-4;
+}

@@ -10,5 +10,6 @@ domReady(async () => {
 		import('./components/form-validation.js'),
 		import('./components/data-table.js'),
 		import('./components/table-select.js'),
+		import('./components/charts.js'),
 	]);
 });
