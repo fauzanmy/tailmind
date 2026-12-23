@@ -1,0 +1,11 @@
+{#
+  Icon from the Bootstrap Icons sprite (src/assets/icons/icons.svg).
+  Usage:
+    {% from "macros/icon.njk" import icon %}
+    {{ icon("speedometer") }}
+    {{ icon("bar-chart", "size-5 text-brand") }}
+  Icons are decorative (aria-hidden); put the accessible name on the link or button.
+#}
+{% macro icon(name, class = "") -%}
+<svg class="icon{% if class %} {{ class }}{% endif %}" aria-hidden="true" focusable="false"><use href="/assets/icons/icons.svg#{{ name }}"></use></svg>
+{%- endmacro %}

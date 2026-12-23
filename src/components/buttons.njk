@@ -1,0 +1,109 @@
+---
+title: Buttons
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set colors = [
+	{ name: "neutral", label: "Neutral" },
+	{ name: "primary", label: "Primary" },
+	{ name: "success", label: "Success" },
+	{ name: "info",    label: "Info" },
+	{ name: "warning", label: "Warning" },
+	{ name: "danger",  label: "Danger" }
+] -%}
+
+{%- set styles = [
+	{ cls: "",            name: "Solid",   note: "Default style: <code class=\"font-mono\">bg-&lt;status&gt;</code> with <code class=\"font-mono\">text-on-&lt;status&gt;</code>. Primary uses <code class=\"font-mono\">primary-hover</code> on hover." },
+	{ cls: "btn-subtle",  name: "Subtle",  note: "<code class=\"font-mono\">btn-subtle</code>: <code class=\"font-mono\">bg-&lt;status&gt;-subtle</code> with <code class=\"font-mono\">text-&lt;status&gt;</code>. Good for secondary actions." },
+	{ cls: "btn-outline", name: "Outline", note: "<code class=\"font-mono\">btn-outline</code>: border and text in the readable status color, subtle fill on hover." },
+	{ cls: "btn-ghost",   name: "Ghost",   note: "<code class=\"font-mono\">btn-ghost</code>: text only, subtle fill on hover. Use it in toolbars and table rows." }
+] -%}
+
+<div class="space-y-10">
+
+	{%- for s in styles %}
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">{{ s.name }}</h2>
+			<p class="mt-1 text-sm text-muted">{{ s.note | safe }}</p>
+		</header>
+		<div class="flex flex-wrap gap-3">
+			{%- for c in colors %}
+			<button class="btn btn-{{ c.name }}{% if s.cls %} {{ s.cls }}{% endif %}" type="button">{{ c.label }}</button>
+			{%- endfor %}
+		</div>
+	</section>
+	{%- endfor %}
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Sizes</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">btn-sm</code>, default and <code class="font-mono">btn-lg</code>.</p>
+		</header>
+		<div class="flex flex-wrap items-center gap-3">
+			<button class="btn btn-primary btn-sm" type="button">Small</button>
+			<button class="btn btn-primary" type="button">Default</button>
+			<button class="btn btn-primary btn-lg" type="button">Large</button>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">With icon</h2>
+			<p class="mt-1 text-sm text-muted">Put an <code class="font-mono">icon()</code> before or after the label. For an icon-only button add <code class="font-mono">btn-square</code> and an <code class="font-mono">aria-label</code>.</p>
+		</header>
+		<div class="flex flex-wrap items-center gap-3">
+			<button class="btn btn-primary" type="button">{{ icon("envelope") }} Send invite</button>
+			<button class="btn btn-success btn-subtle" type="button">{{ icon("check-circle") }} Approve</button>
+			<button class="btn btn-neutral btn-outline" type="button">Next {{ icon("chevron-right") }}</button>
+			<button class="btn btn-neutral btn-square" type="button" aria-label="Copy link">{{ icon("link-45deg") }}</button>
+			<button class="btn btn-neutral btn-ghost btn-square" type="button" aria-label="Archive">{{ icon("archive") }}</button>
+			<button class="btn btn-danger btn-ghost btn-square" type="button" aria-label="Remove">{{ icon("x-lg") }}</button>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">States</h2>
+			<p class="mt-1 text-sm text-muted">Use the <code class="font-mono">disabled</code> attribute on a button, or <code class="font-mono">aria-disabled="true"</code> on a link. For loading, add <code class="font-mono">btn-spinner</code> and disable the button.</p>
+		</header>
+		<div class="flex flex-wrap items-center gap-3">
+			<button class="btn btn-primary" type="button" disabled>Disabled</button>
+			<button class="btn btn-neutral btn-outline" type="button" disabled>Disabled</button>
+			<a class="btn btn-primary btn-subtle" href="/" aria-disabled="true" tabindex="-1">Disabled link</a>
+			<button class="btn btn-primary" type="button" disabled>
+				<span class="btn-spinner" aria-hidden="true"></span> Saving…
+			</button>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">In a form</h2>
+			<p class="mt-1 text-sm text-muted">One primary action per form. Destructive actions get their own danger button, away from the primary one.</p>
+		</header>
+		<div class="flex flex-wrap items-center gap-3 rounded-lg border bg-surface-muted p-4">
+			<button class="btn btn-danger btn-ghost" type="button">Delete account</button>
+			<div class="ml-auto flex gap-3">
+				<button class="btn btn-neutral" type="button">Cancel</button>
+				<button class="btn btn-primary" type="button">Save changes</button>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>{% raw %}&lt;button class="btn btn-primary" type="button"&gt;Save&lt;/button&gt;
+&lt;button class="btn btn-danger btn-outline" type="button"&gt;Delete&lt;/button&gt;
+&lt;a class="btn btn-neutral btn-sm" href="/"&gt;Cancel&lt;/a&gt;
+&lt;button class="btn btn-neutral btn-square" type="button" aria-label="Copy link"&gt;{{ icon("link-45deg") }}&lt;/button&gt;{% endraw %}</code></pre>
+		<p class="text-sm text-muted">
+			Color: <code class="font-mono">btn-neutral</code> (default), <code class="font-mono">btn-primary</code>, <code class="font-mono">btn-success</code>, <code class="font-mono">btn-info</code>, <code class="font-mono">btn-warning</code>, <code class="font-mono">btn-danger</code>.
+			Style: solid (default), <code class="font-mono">btn-subtle</code>, <code class="font-mono">btn-outline</code>, <code class="font-mono">btn-ghost</code>.
+			Size: <code class="font-mono">btn-sm</code>, <code class="font-mono">btn-lg</code>, <code class="font-mono">btn-square</code>.
+		</p>
+	</section>
+
+</div>

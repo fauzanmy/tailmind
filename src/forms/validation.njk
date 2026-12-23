@@ -1,0 +1,199 @@
+---
+title: Validation
+---
+{% from "macros/icon.njk" import icon %}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Live example</h2>
+			<p class="mt-1 text-sm text-muted">Try it: leave a field empty, type an invalid email, or submit right away. Errors use the <code class="font-mono">danger</code> tokens, valid fields the <code class="font-mono">success</code> tokens.</p>
+		</header>
+
+		<form class="card max-w-2xl" action="#" data-validate data-show-valid data-demo>
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Create an account</h3>
+					<p class="card-subtitle">All fields are required unless marked optional.</p>
+				</div>
+			</header>
+
+			<div class="card-body space-y-5">
+
+				<div class="alert alert-danger hidden" role="alert" tabindex="-1" data-error-summary>
+					{{ icon("x-circle", "alert-icon") }}
+					<div class="alert-body">
+						<p class="alert-title">Fix <span data-error-count>0</span> field(s) to continue</p>
+						<ul class="list-disc pl-5 [&_a]:underline [&_a]:underline-offset-2" data-error-list></ul>
+					</div>
+				</div>
+
+				<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+					{{ icon("check-circle", "alert-icon") }}
+					<div class="alert-body">
+						<p><span class="alert-title">All fields are valid.</span> In a real app the form is sent now; this demo stops here.</p>
+					</div>
+				</div>
+
+				<div class="form-grid">
+					<div class="form-group">
+						<label class="form-label" for="fv-name">Full name</label>
+						<input class="form-control" id="fv-name" name="name" type="text" autocomplete="name" required minlength="3"
+							data-msg-required="Enter your full name." data-msg-minlength="Use at least 3 characters.">
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="fv-email">Email</label>
+						<input class="form-control" id="fv-email" name="email" type="email" autocomplete="email" required
+							data-msg-required="Enter your email." data-msg-type="Enter a valid email, e.g. name@example.com.">
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="fv-username">Username</label>
+						<div class="input-group">
+							<span class="input-addon">@</span>
+							<input class="form-control" id="fv-username" name="username" type="text" autocomplete="username" required pattern="[a-z0-9\-]{3,20}"
+								aria-describedby="fv-username-hint"
+								data-msg-required="Choose a username." data-msg-pattern="Use 3–20 lowercase letters, numbers or hyphens.">
+						</div>
+						<p class="form-hint" id="fv-username-hint">Lowercase letters, numbers and hyphens.</p>
+						<p class="form-success hidden" id="fv-username-success">{{ icon("check-circle") }} Looks good.</p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="fv-role">Role</label>
+						<select class="form-control" id="fv-role" name="role" required data-msg-required="Choose a role.">
+							<option value="">Choose…</option>
+							<option>Owner</option>
+							<option>Admin</option>
+							<option>Staff</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="fv-password">Password</label>
+						<input class="form-control" id="fv-password" name="password" type="password" autocomplete="new-password" required minlength="8"
+							aria-describedby="fv-password-hint"
+							data-msg-required="Enter a password." data-msg-minlength="Use at least 8 characters.">
+						<p class="form-hint" id="fv-password-hint">At least 8 characters.</p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="fv-confirm">Confirm password</label>
+						<input class="form-control" id="fv-confirm" name="password_confirm" type="password" autocomplete="new-password" required data-match="#fv-password"
+							data-msg-required="Enter the password again." data-msg-match="The passwords don't match.">
+					</div>
+
+					<div class="form-group form-span-full">
+						<label class="form-label" for="fv-website">Website <span class="form-optional">(optional)</span></label>
+						<input class="form-control" id="fv-website" name="website" type="url" placeholder="https://"
+							data-msg-type="Enter a full address, starting with https://.">
+					</div>
+
+					<div class="form-group form-span-full">
+						<label class="form-check"><input id="fv-terms" name="terms" type="checkbox" required data-msg-required="Accept the terms to continue.">
+							<span>I agree to the <a class="text-link underline underline-offset-2" href="#">terms of service</a></span>
+						</label>
+					</div>
+				</div>
+			</div>
+
+			<footer class="card-footer form-actions">
+				<button class="btn btn-neutral" type="reset">Clear</button>
+				<button class="btn btn-primary" type="submit">Create account</button>
+			</footer>
+		</form>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">States</h2>
+			<p class="mt-1 text-sm text-muted">Each state pairs a border on the control with a message under it. The message always says what to do, so the color is not the only signal.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-3">
+			<div class="form-group">
+				<label class="form-label" for="fv-s-error">Error</label>
+				<input class="form-control" id="fv-s-error" type="email" value="rina@" aria-invalid="true" aria-describedby="fv-s-error-msg">
+				<p class="form-error" id="fv-s-error-msg">{{ icon("x-circle") }} Enter a valid email, e.g. name@example.com.</p>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fv-s-valid">Valid</label>
+				<input class="form-control" id="fv-s-valid" type="text" value="toko-rina" data-valid="true" aria-describedby="fv-s-valid-msg">
+				<p class="form-success" id="fv-s-valid-msg">{{ icon("check-circle") }} This store address is available.</p>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fv-s-warn">Warning</label>
+				<input class="form-control" id="fv-s-warn" type="password" value="12345678" aria-describedby="fv-s-warn-msg">
+				<p class="form-warning" id="fv-s-warn-msg">{{ icon("exclamation-triangle") }} This password is common. You can use it, but a longer one is safer.</p>
+			</div>
+		</div>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">State</th>
+						<th scope="col">Control</th>
+						<th scope="col">Message</th>
+						<th scope="col">Use for</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td><span class="badge badge-danger">Error</span></td>
+						<td><code class="font-mono">aria-invalid="true"</code> → <code class="font-mono">border-danger</code></td>
+						<td><code class="font-mono">form-error</code> → <code class="font-mono">text-danger</code></td>
+						<td>The form can't be sent until it is fixed.</td>
+					</tr>
+					<tr>
+						<td><span class="badge badge-success">Valid</span></td>
+						<td><code class="font-mono">data-valid="true"</code> → <code class="font-mono">border-success</code></td>
+						<td><code class="font-mono">form-success</code> → <code class="font-mono">text-success</code></td>
+						<td>Confirming a check the user can't see, e.g. a username is free.</td>
+					</tr>
+					<tr>
+						<td><span class="badge badge-warning">Warning</span></td>
+						<td>Unchanged</td>
+						<td><code class="font-mono">form-warning</code> → <code class="font-mono">text-warning</code></td>
+						<td>Advice that doesn't block sending.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="text-sm text-muted">Borders: <code class="font-mono">danger</code> and <code class="font-mono">success</code> reach 3:1 against the surfaces. <code class="font-mono">warning</code> yellow does not, so a warning keeps the normal border and relies on its message.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">How it works</h2>
+		</header>
+		<ul class="list-disc pl-5 text-sm text-secondary space-y-1">
+			<li>Add <code class="font-mono">data-validate</code> to the <code class="font-mono">&lt;form&gt;</code>. Rules come from normal HTML attributes: <code class="font-mono">required</code>, <code class="font-mono">type</code>, <code class="font-mono">pattern</code>, <code class="font-mono">minlength</code>, <code class="font-mono">min</code>, <code class="font-mono">max</code>. Without JavaScript the browser still checks them.</li>
+			<li>A field is checked when you leave it after changing it. Once it shows an error, it is checked again while you type, so the error clears as soon as it is fixed.</li>
+			<li>On submit every field is checked. If any fails, the form isn't sent: <code class="font-mono">[data-error-summary]</code> lists the errors as links to the fields and gets focus.</li>
+			<li>Messages come from <code class="font-mono">data-msg-required</code>, <code class="font-mono">data-msg-type</code>, <code class="font-mono">data-msg-pattern</code>, <code class="font-mono">data-msg-minlength</code>, … on the field; otherwise the browser's own message is used.</li>
+			<li><code class="font-mono">data-match="#other"</code> makes a field match another one, e.g. confirm password.</li>
+			<li><code class="font-mono">data-show-valid</code> on the form marks valid, filled fields with <code class="font-mono">data-valid="true"</code>; an element <code class="font-mono">#&lt;id&gt;-success</code> is shown with it.</li>
+		</ul>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Server-side errors (CodeIgniter 4)</h2>
+			<p class="mt-1 text-sm text-muted">Render errors from the server with the same markup. The script treats them like its own errors and clears each one once the field is fixed.</p>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;?php $errors = validation_errors(); ?&gt;
+
+&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="email"&gt;Email&lt;/label&gt;
+  &lt;input class="form-control" id="email" name="email" type="email" required
+         value="&lt;?= esc(old('email')) ?&gt;"
+         &lt;?php if (isset($errors['email'])): ?&gt;aria-invalid="true" aria-describedby="email-error"&lt;?php endif ?&gt;&gt;
+  &lt;?php if (isset($errors['email'])): ?&gt;
+    &lt;p class="form-error" id="email-error"&gt;&lt;?= esc($errors['email']) ?&gt;&lt;/p&gt;
+  &lt;?php endif ?&gt;
+&lt;/div&gt;</code></pre>
+		<p class="text-sm text-muted">Use the same error id pattern, <code class="font-mono">&lt;field id&gt;-error</code>, so the script finds the server's message.</p>
+	</section>
+
+</div>

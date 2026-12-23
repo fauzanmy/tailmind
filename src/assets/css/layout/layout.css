@@ -1,0 +1,39 @@
+/**
+ * Layout: the dashboard grid, content column, main panel and footer.
+ * Add .layout-collapsed on .layout to collapse the sidebar.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+/* Grid for sidebar + content */
+.layout {
+	@apply grid grid-cols-1 h-screen transition-all duration-300 ease-in-out
+	lg:grid-cols-[260px_1fr];
+}
+
+.layout-collapsed {
+	@apply lg:grid-cols-1;
+}
+
+/* Scrollable content column */
+.app-content {
+	@apply overflow-y-auto h-screen;
+}
+
+/* Main panel */
+.app-main {
+	@apply space-y-4 p-4 md:p-6 lg:p-8 lg:mr-8 rounded-none lg:rounded-2xl
+	min-h-[calc(100vh-7rem)]
+	bg-surface;
+}
+
+.layout-collapsed .app-main {
+	@apply lg:mx-8;
+}
+
+/* Footer */
+.app-footer {
+	@apply px-4 py-4 md:px-6 lg:px-8 text-xs text-muted
+	flex items-center justify-between;
+}

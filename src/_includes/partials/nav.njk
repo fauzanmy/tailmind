@@ -1,0 +1,41 @@
+{#
+  Sidebar navigation, built from src/_data/navigation.json.
+  - Sections: { title, items }
+  - Item: { label, url, icon } or a group { label, icon, children: [{ label, url }] }
+  The link for the current page gets aria-current="page";
+  the group that contains it is rendered open.
+#}
+{% from "macros/icon.njk" import icon %}
+<nav class="sidebar-nav" aria-label="Main">
+	{%- for section in navigation %}
+	{%- set sectionId = "nav-" + (section.title | slugify) %}
+	<div class="nav-section">
+		<h2 id="{{ sectionId }}" class="nav-title">{{ section.title }}</h2>
+		<ul class="nav" aria-labelledby="{{ sectionId }}">
+			{%- for item in section.items %}
+			<li>
+				{%- if item.children %}
+				<details class="nav-group"{% if item.children | hasCurrent(page.url) %} open{% endif %}>
+					<summary class="nav-link">
+						{{ icon(item.icon) }}
+						<span>{{ item.label }}</span>
+						{{ icon("chevron-right", "nav-chevron") }}
+					</summary>
+					<ul class="nav-sub">
+						{%- for child in item.children %}
+						<li><a class="nav-sublink" href="{{ child.url }}"{% if child.url == page.url %} aria-current="page"{% endif %}>{{ child.label }}</a></li>
+						{%- endfor %}
+					</ul>
+				</details>
+				{%- else %}
+				<a class="nav-link" href="{{ item.url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>
+					{{ icon(item.icon) }}
+					<span>{{ item.label }}</span>
+				</a>
+				{%- endif %}
+			</li>
+			{%- endfor %}
+		</ul>
+	</div>
+	{%- endfor %}
+</nav>

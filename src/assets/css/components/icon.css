@@ -1,0 +1,10 @@
+/**
+ * Icon: inline SVG from the sprite (see _includes/macros/icon.njk). Override the size with size-*.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.icon {
+	@apply size-4 shrink-0 fill-current;
+}

@@ -1,0 +1,22 @@
+/**
+ * Overlay: shared backdrop behind a modal, or behind the sidebar on small screens.
+ * Shown and hidden by assets/js/utils/overlay.js; clicking it closes whatever opened it.
+ *
+ *   <div id="overlay" class="overlay hidden" aria-hidden="true"></div>
+ *
+ * Layers: header z-30 < overlay z-35 < sidebar and dropdowns z-40 < modal z-50.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.overlay {
+	@apply fixed inset-0 z-[35] bg-overlay;
+}
+
+/* Keep the page behind the overlay from scrolling (the content column scrolls, not the body) */
+.overlay-active,
+.overlay-active body,
+.overlay-active .app-content {
+	@apply overflow-hidden;
+}

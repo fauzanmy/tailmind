@@ -1,0 +1,86 @@
+[
+	{
+		"title": "Main",
+		"items": [
+			{ "label": "Dashboard", "url": "/", "icon": "speedometer" }
+		]
+	},
+	{
+		"title": "UI Elements",
+		"items": [
+			{
+				"label": "Components",
+				"icon": "collection",
+				"children": [
+					{ "label": "Alerts", "url": "/components/alerts/" },
+					{ "label": "Badges", "url": "/components/badges/" },
+					{ "label": "Buttons", "url": "/components/buttons/" },
+					{ "label": "Cards", "url": "/components/cards/" },
+					{ "label": "Dropdowns", "url": "/components/dropdowns/" },
+					{ "label": "Modals", "url": "/components/modals/" },
+					{ "label": "Tabs", "url": "/components/tabs/" }
+				]
+			},
+			{
+				"label": "Forms",
+				"icon": "ui-checks",
+				"children": [
+					{ "label": "Form Elements", "url": "/forms/elements/" },
+					{ "label": "Form Layouts", "url": "/forms/layouts/" },
+					{ "label": "Validation", "url": "/forms/validation/" }
+				]
+			},
+			{
+				"label": "Tables",
+				"icon": "table",
+				"children": [
+					{ "label": "Basic Tables", "url": "/tables/basic/" },
+					{ "label": "Data Tables", "url": "/tables/data/" }
+				]
+			},
+			{ "label": "Charts", "url": "/charts/", "icon": "bar-chart" },
+			{ "label": "Layouts", "url": "/layout/", "icon": "layout-sidebar" },
+			{ "label": "Media", "url": "/media/", "icon": "image" }
+		]
+	},
+	{
+		"title": "Pages",
+		"items": [
+			{
+				"label": "Account",
+				"icon": "person",
+				"children": [
+					{ "label": "Profile", "url": "/account/profile/" },
+					{ "label": "Settings", "url": "/account/settings/" }
+				]
+			},
+			{
+				"label": "Authentication",
+				"icon": "shield-lock",
+				"children": [
+					{ "label": "Login", "url": "/auth/login/" },
+					{ "label": "Register", "url": "/auth/register/" },
+					{ "label": "Forgot Password", "url": "/auth/forgot-password/" }
+				]
+			},
+			{
+				"label": "Utility",
+				"icon": "file",
+				"children": [
+					{ "label": "Blank Page", "url": "/blank/" },
+					{ "label": "Error 404", "url": "/404.html" }
+				]
+			}
+		]
+	},
+	{
+		"title": "Support",
+		"items": [
+			{ "label": "Documentation", "url": "/docs/", "icon": "book" },
+			{ "label": "Changelog", "url": "/changelog/", "icon": "archive" },
+			{ "label": "About", "url": "/about/", "icon": "info-circle" },
+			{ "label": "Contact", "url": "/contact/", "icon": "envelope" },
+			{ "label": "License", "url": "/license/", "icon": "file-earmark-text" }
+		]
+	}
+]

@@ -1,0 +1,128 @@
+---
+title: Modals
+---
+{% from "macros/icon.njk" import icon %}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Examples</h2>
+			<p class="mt-1 text-sm text-muted">A modal uses <code class="font-mono">bg-surface-raised</code>, the highest surface, with the shared <code class="font-mono">overlay</code> (<code class="font-mono">bg-overlay</code>) dimming the page behind it.</p>
+		</header>
+		<div class="flex flex-wrap gap-3">
+			<button class="btn btn-primary toggle-button" type="button" data-target="modal-form" aria-expanded="false" aria-controls="modal-form">Invite member</button>
+			<button class="btn btn-danger btn-outline toggle-button" type="button" data-target="modal-confirm" aria-expanded="false" aria-controls="modal-confirm">Delete project</button>
+			<button class="btn btn-neutral toggle-button" type="button" data-target="modal-long" aria-expanded="false" aria-controls="modal-long">Terms of service</button>
+		</div>
+		<p class="text-sm text-muted">Close a modal with its close or Cancel button, a click on the empty overlay, or <kbd class="badge font-mono">Esc</kbd>. While it is open, <kbd class="badge font-mono">Tab</kbd> stays inside the modal; when it closes, focus goes back to the button that opened it.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Overlay</h2>
+			<p class="mt-1 text-sm text-muted">One shared backdrop, <code class="font-mono">#overlay</code> in the base layout, for anything that dims the page.</p>
+		</header>
+		<ul class="list-disc pl-5 text-sm text-secondary space-y-1">
+			<li><strong class="text-primary">Modals:</strong> add <code class="font-mono">data-overlay</code> to the modal. <code class="font-mono">toggle.js</code> shows the overlay while it is open.</li>
+			<li><strong class="text-primary">Sidebar on small screens:</strong> opening the sidebar shows the overlay; tapping the overlay or pressing <kbd class="badge font-mono">Esc</kbd> closes it. Resize the window below 1024 px and open the menu to try it.</li>
+			<li><strong class="text-primary">Click on the empty overlay</strong> closes whatever opened it.</li>
+			<li><strong class="text-primary">No scrolling behind it:</strong> while the overlay is visible, <code class="font-mono">html.overlay-active</code> stops the page from scrolling.</li>
+			<li><strong class="text-primary">Several owners:</strong> the overlay stays until every part that asked for it has closed.</li>
+		</ul>
+		<p class="text-sm text-muted">Use the overlay from your own script:</p>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>import { showOverlay, hideOverlay, onOverlayClick } from '../utils/overlay.js';
+
+showOverlay(panel);                  // panel opens: overlay on
+hideOverlay(panel);                  // panel closes: overlay off (if no one else needs it)
+onOverlayClick(() =&gt; closePanel());  // click on the empty overlay</code></pre>
+		<p class="text-sm text-muted">Layers: header <code class="font-mono">z-30</code> &lt; overlay <code class="font-mono">z-35</code> &lt; sidebar and dropdowns <code class="font-mono">z-40</code> &lt; modal <code class="font-mono">z-50</code>.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;button class="btn btn-primary toggle-button" type="button"
+        data-target="my-modal" aria-expanded="false" aria-controls="my-modal"&gt;Open&lt;/button&gt;
+
+&lt;div id="my-modal" class="modal hidden" role="dialog" aria-modal="true"
+     aria-labelledby="my-modal-title" data-toggle-target data-overlay&gt;
+  &lt;header class="modal-header"&gt;
+    &lt;h2 id="my-modal-title" class="modal-title"&gt;Title&lt;/h2&gt;
+    &lt;button class="modal-close dismiss" type="button" data-target="my-modal" aria-label="Close"&gt;…&lt;/button&gt;
+  &lt;/header&gt;
+  &lt;div class="modal-body"&gt;…&lt;/div&gt;
+  &lt;footer class="modal-footer"&gt;
+    &lt;button class="btn btn-neutral dismiss" type="button" data-target="my-modal"&gt;Cancel&lt;/button&gt;
+    &lt;button class="btn btn-primary" type="button"&gt;Save&lt;/button&gt;
+  &lt;/footer&gt;
+&lt;/div&gt;</code></pre>
+		<p class="text-sm text-muted">
+			Parts: <code class="font-mono">modal-header</code>, <code class="font-mono">modal-title</code>, <code class="font-mono">modal-description</code>, <code class="font-mono">modal-close</code>, <code class="font-mono">modal-body</code>, <code class="font-mono">modal-footer</code>, <code class="font-mono">modal-icon</code>.
+			Size: <code class="font-mono">modal-sm</code>, <code class="font-mono">modal-lg</code>. Put <code class="font-mono">data-autofocus</code> on the field that should get focus first.
+		</p>
+	</section>
+
+</div>
+
+{#- Modals: kept at the end of the page, outside the content flow -#}
+
+<div id="modal-form" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-form-title" aria-describedby="modal-form-desc" data-toggle-target data-overlay>
+	<header class="modal-header">
+		<div>
+			<h2 id="modal-form-title" class="modal-title">Invite a team member</h2>
+			<p id="modal-form-desc" class="modal-description">They get an email with a link to join this dashboard.</p>
+		</div>
+		<button class="modal-close dismiss" type="button" data-target="modal-form" aria-label="Close">{{ icon("x-lg") }}</button>
+	</header>
+	<form class="contents" action="#" onsubmit="return false">
+		<div class="modal-body space-y-4">
+			<div class="form-group">
+				<label class="form-label" for="invite-email">Email</label>
+				<input class="form-control" id="invite-email" type="email" placeholder="name@example.com" autocomplete="off" data-autofocus>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="invite-note">Message <span class="form-optional">(optional)</span></label>
+				<textarea class="form-control" id="invite-note" rows="3" placeholder="Add a short note"></textarea>
+			</div>
+		</div>
+		<footer class="modal-footer">
+			<button class="btn btn-neutral dismiss" type="button" data-target="modal-form">Cancel</button>
+			<button class="btn btn-primary dismiss" type="submit" data-target="modal-form">{{ icon("envelope") }} Send invite</button>
+		</footer>
+	</form>
+</div>
+
+<div id="modal-confirm" class="modal modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="modal-confirm-title" aria-describedby="modal-confirm-desc" data-toggle-target data-overlay>
+	<div class="modal-body flex gap-4 pt-6">
+		<span class="modal-icon bg-danger-subtle text-danger">{{ icon("exclamation-triangle") }}</span>
+		<div>
+			<h2 id="modal-confirm-title" class="modal-title">Delete this project?</h2>
+			<p id="modal-confirm-desc" class="mt-2">All pages, files and settings in “Website redesign” will be deleted. This can't be undone.</p>
+		</div>
+	</div>
+	<footer class="modal-footer">
+		<button class="btn btn-neutral dismiss" type="button" data-target="modal-confirm" data-autofocus>Cancel</button>
+		<button class="btn btn-danger dismiss" type="button" data-target="modal-confirm">Delete project</button>
+	</footer>
+</div>
+
+<div id="modal-long" class="modal modal-lg hidden" role="dialog" aria-modal="true" aria-labelledby="modal-long-title" data-toggle-target data-overlay>
+	<header class="modal-header border-b">
+		<h2 id="modal-long-title" class="modal-title">Terms of service</h2>
+		<button class="modal-close dismiss" type="button" data-target="modal-long" aria-label="Close">{{ icon("x-lg") }}</button>
+	</header>
+	<div class="modal-body space-y-4 py-4">
+		{%- for n in range(1, 9) %}
+		<section>
+			<h3 class="font-semibold text-primary">{{ n }}. Section title</h3>
+			<p class="mt-1">The body scrolls inside the modal when the content is taller than the screen, so the header and footer stay in view. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+		</section>
+		{%- endfor %}
+	</div>
+	<footer class="modal-footer border-t">
+		<button class="btn btn-neutral dismiss" type="button" data-target="modal-long">Decline</button>
+		<button class="btn btn-primary dismiss" type="button" data-target="modal-long">Accept</button>
+	</footer>
+</div>

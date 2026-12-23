@@ -1,0 +1,12 @@
+/**
+ * Icon button: round, icon-only button (theme toggle, notifications).
+ * Inside a .group (e.g. .dropdown) it also highlights while the group is hovered.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.icon-btn {
+	@apply relative flex items-center justify-center size-9 lg:size-10 rounded-full cursor-pointer
+	hover:bg-primary/30 active:bg-primary/50 group-hover:bg-primary/25;
+}

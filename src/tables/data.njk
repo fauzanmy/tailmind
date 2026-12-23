@@ -1,0 +1,178 @@
+---
+title: Data Tables
+---
+{% from "macros/icon.njk" import icon %}
+
+{#- Sample data: 42 orders, generated so the page has enough rows to search, sort and page through -#}
+{%- set names = ["Rina Wulandari", "Budi Santoso", "Sari Dewi", "Andi Pratama", "Maya Putri", "Dimas Nugroho", "Lestari Ayu", "Fajar Hidayat", "Nadia Rahma", "Yoga Saputra", "Intan Permata", "Rizky Ananda", "Putri Amelia", "Agus Setiawan"] -%}
+{%- set cities = ["Jakarta", "Bandung", "Surabaya", "Yogyakarta", "Medan", "Makassar"] -%}
+{%- set statuses = [
+	{ key: "paid",      label: "Paid",             badge: "success" },
+	{ key: "pending",   label: "Awaiting payment", badge: "warning" },
+	{ key: "shipped",   label: "Shipped",          badge: "info" },
+	{ key: "paid",      label: "Paid",             badge: "success" },
+	{ key: "cancelled", label: "Cancelled",        badge: "danger" }
+] -%}
+{%- set months = ["Oct", "Nov", "Dec"] -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Orders</h2>
+			<p class="mt-1 text-sm text-muted">Search, filter, sort and page through the rows in the page. Built from <code class="font-mono">table-wrap</code>, <code class="font-mono">form-control</code>, <code class="font-mono">badge</code> and <code class="font-mono">pagination</code>, all on the surface tokens.</p>
+		</header>
+
+		<div class="data-table" data-table data-select>
+
+			<div class="data-table-toolbar">
+				<div class="form-group data-table-search">
+					<label class="form-label" for="dt-search">Search</label>
+					<div class="input-icon">
+						{{ icon("search") }}
+						<input class="form-control" id="dt-search" type="search" placeholder="Order, customer or city" data-table-search aria-controls="dt-table">
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="form-label" for="dt-status">Status</label>
+					<select class="form-control" id="dt-status" data-table-filter="status" aria-controls="dt-table">
+						<option value="">All statuses</option>
+						<option value="paid">Paid</option>
+						<option value="pending">Awaiting payment</option>
+						<option value="shipped">Shipped</option>
+						<option value="cancelled">Cancelled</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label class="form-label" for="dt-city">City</label>
+					<select class="form-control" id="dt-city" data-table-filter="city" aria-controls="dt-table">
+						<option value="">All cities</option>
+						{%- for c in cities %}
+						<option>{{ c }}</option>
+						{%- endfor %}
+					</select>
+				</div>
+				<button class="btn btn-neutral btn-ghost" type="button" data-table-reset>Reset</button>
+			</div>
+
+			<div class="hidden" data-select-bar role="region" aria-label="Bulk actions">
+				<div class="flex flex-wrap items-center gap-3 rounded-xl border bg-primary-subtle px-4 py-2">
+					<p class="text-sm font-semibold text-link" aria-live="polite"><span data-select-count>0</span> selected</p>
+					<div class="flex flex-wrap gap-2 ml-auto">
+						<button class="btn btn-neutral btn-sm" type="button">{{ icon("file") }} Export</button>
+						<button class="btn btn-danger btn-outline btn-sm" type="button">{{ icon("x-circle") }} Cancel orders</button>
+						<button class="btn btn-neutral btn-ghost btn-sm" type="button" data-select-clear>Clear</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="table-wrap table-hover">
+				<table id="dt-table">
+					<caption class="sr-only">Orders. Column headers with buttons sort the table.</caption>
+					<thead>
+						<tr>
+							<th scope="col" class="w-10"><label class="form-check"><input type="checkbox" data-select-all aria-label="Select all shown orders"></label></th>
+							<th scope="col"><button class="sort-button" type="button" data-sort="text">Order {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col"><button class="sort-button" type="button" data-sort="text">Customer {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col"><button class="sort-button" type="button" data-sort="text">City {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col" aria-sort="descending"><button class="sort-button" type="button" data-sort="date">Date {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col">Status</th>
+							<th scope="col" class="text-right"><button class="sort-button" type="button" data-sort="number">Total (Rp) {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col" class="w-12"><span class="sr-only">Actions</span></th>
+						</tr>
+					</thead>
+					<tbody>
+						{%- for n in range(1, 43) %}
+						{%- set name = names[(n * 5) % (names | length)] %}
+						{%- set city = cities[(n * 7) % (cities | length)] %}
+						{%- set status = statuses[(n * 3) % (statuses | length)] %}
+						{%- set day = (n * 11) % 28 + 1 %}
+						{%- set dd = ("0" ~ day) if day < 10 else (day | string) %}
+						{%- set monthIndex = 2 - ((n - 1) // 15) %}
+						{%- set total = ((n * 137) % 40 + 2) * 25000 %}
+						{%- set id = "#" ~ (1000 + n) %}
+						<tr data-status="{{ status.key }}" data-city="{{ city }}">
+							<td><label class="form-check"><input type="checkbox" data-select-row aria-label="Select order {{ id }}"{% if status.key == "cancelled" %} disabled{% endif %}></label></td>
+							<td class="font-mono">{{ id }}</td>
+							<td>
+								<div class="font-medium">{{ name }}</div>
+								<div class="cell-muted text-xs">{{ name | lower | replace(" ", ".") }}@example.com</div>
+							</td>
+							<td>{{ city }}</td>
+							<td class="whitespace-nowrap" data-value="2026-{{ 10 + monthIndex }}-{{ dd }}">{{ day }} {{ months[monthIndex] }} 2026</td>
+							<td><span class="badge badge-{{ status.badge }}"><span class="badge-dot"></span>{{ status.label }}</span></td>
+							<td class="text-right tabular-nums" data-value="{{ total }}">{{ total.toLocaleString("id-ID") }}</td>
+							<td>
+								<button class="btn btn-neutral btn-ghost btn-sm btn-square" type="button" aria-label="Open order {{ id }}">{{ icon("file") }}</button>
+							</td>
+						</tr>
+						{%- endfor %}
+						<tr class="hidden" data-table-empty>
+							<td class="table-empty" colspan="8">
+								<p class="font-medium text-primary">No orders match</p>
+								<p class="mt-1">Try another search, or clear the filters.</p>
+								<button class="btn btn-neutral btn-sm mt-4" type="button" data-table-reset>Clear filters</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="data-table-footer">
+				<div class="data-table-page-size">
+					<label for="dt-size">Rows per page</label>
+					<select class="form-control form-control-sm w-auto" id="dt-size" data-table-page-size aria-controls="dt-table">
+						<option>5</option>
+						<option selected>10</option>
+						<option>25</option>
+						<option>50</option>
+					</select>
+				</div>
+				<p data-table-info aria-live="polite"></p>
+				<nav class="pagination" aria-label="Table pages" data-table-pages></nav>
+			</div>
+
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">How it works</h2>
+		</header>
+		<ul class="list-disc pl-5 text-sm text-secondary space-y-1">
+			<li><code class="font-mono">data-table</code> on the container turns on <code class="font-mono">data-table.js</code>. The rows are normal HTML, so the table still shows everything without JavaScript.</li>
+			<li><strong class="text-primary">Search</strong> (<code class="font-mono">data-table-search</code>) shows rows that contain every word typed.</li>
+			<li><strong class="text-primary">Filters</strong> (<code class="font-mono">data-table-filter="status"</code>) match the row's <code class="font-mono">data-status</code> attribute.</li>
+			<li><strong class="text-primary">Sort</strong>: click a column header. Cells sort by <code class="font-mono">data-value</code> when present (numbers like <code class="font-mono">1.250.000</code>, dates), otherwise by their text. The header gets <code class="font-mono">aria-sort</code> and the arrow turns <code class="font-mono">text-link</code>.</li>
+			<li><strong class="text-primary">Pages</strong>: <code class="font-mono">data-table-page-size</code>, <code class="font-mono">data-table-info</code> and <code class="font-mono">data-table-pages</code>. The current page uses <code class="font-mono">bg-primary</code> with <code class="font-mono">text-on-primary</code>.</li>
+			<li><strong class="text-primary">Selection</strong>: with <code class="font-mono">data-select</code> on the same container, "select all" only touches the rows that are shown. Rows on other pages keep their selection.</li>
+		</ul>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Large data (CodeIgniter 4)</h2>
+			<p class="mt-1 text-sm text-muted">For more than a few hundred rows, search, sort and page on the server and keep the same markup. Leave out <code class="font-mono">data-table</code>, make the toolbar a <code class="font-mono">GET</code> form, and render the pager with the <code class="font-mono">pagination</code> classes.</p>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>// Controller
+$orders = model(OrderModel::class)
+    -&gt;like('customer', $this-&gt;request-&gt;getGet('q') ?? '')
+    -&gt;orderBy('created_at', 'DESC')
+    -&gt;paginate(10);
+
+return view('orders/index', [
+    'orders' =&gt; $orders,
+    'pager'  =&gt; model(OrderModel::class)-&gt;pager,
+]);
+
+// View: one link per page, with the Tailmind classes
+&lt;nav class="pagination" aria-label="Pages"&gt;
+  &lt;?php foreach ($pager-&gt;links() as $link): ?&gt;
+    &lt;a class="page-link" href="&lt;?= $link['uri'] ?&gt;"
+       &lt;?= $link['active'] ? 'aria-current="page"' : '' ?&gt;&gt;&lt;?= $link['title'] ?&gt;&lt;/a&gt;
+  &lt;?php endforeach ?&gt;
+&lt;/nav&gt;</code></pre>
+		<p class="text-sm text-muted">The pager loop above belongs in a custom pager template (set it in <code class="font-mono">Config\Pager::$templates</code>), where <code class="font-mono">$pager-&gt;links()</code> is available.</p>
+	</section>
+
+</div>

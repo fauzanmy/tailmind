@@ -1,0 +1,243 @@
+---
+title: Form Elements
+---
+{% from "macros/icon.njk" import icon %}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Text inputs</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-control</code> sits on <code class="font-mono">bg-surface-muted</code> with a <code class="font-mono">border-strong</code> edge, and shows the <code class="font-mono">focus-ring</code> when focused.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-2">
+			<div class="form-group">
+				<label class="form-label" for="fe-name">Full name</label>
+				<input class="form-control" id="fe-name" type="text" placeholder="Rina Wulandari" autocomplete="name">
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-email">Email</label>
+				<input class="form-control" id="fe-email" type="email" placeholder="name@example.com" autocomplete="email" aria-describedby="fe-email-hint">
+				<p class="form-hint" id="fe-email-hint">We send the invoice to this address.</p>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-password">Password</label>
+				<input class="form-control" id="fe-password" type="password" autocomplete="new-password" aria-describedby="fe-password-hint">
+				<p class="form-hint" id="fe-password-hint">At least 8 characters.</p>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-qty">Quantity</label>
+				<input class="form-control" id="fe-qty" type="number" min="1" value="1">
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-date">Delivery date</label>
+				<input class="form-control" id="fe-date" type="date">
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-search">Search</label>
+				<div class="input-icon">
+					{{ icon("search") }}
+					<input class="form-control" id="fe-search" type="search" placeholder="Search orders">
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Sizes</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-control-sm</code>, default and <code class="font-mono">form-control-lg</code>. Match them with <code class="font-mono">btn-sm</code> and <code class="font-mono">btn-lg</code> on the same row.</p>
+		</header>
+		<div class="space-y-3 max-w-md">
+			<input class="form-control form-control-sm" type="text" placeholder="Small" aria-label="Small input">
+			<input class="form-control" type="text" placeholder="Default" aria-label="Default input">
+			<input class="form-control form-control-lg" type="text" placeholder="Large" aria-label="Large input">
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Textarea and select</h2>
+		</header>
+		<div class="grid gap-6 md:grid-cols-2">
+			<div class="form-group">
+				<label class="form-label" for="fe-notes">Notes <span class="form-optional">(optional)</span></label>
+				<textarea class="form-control" id="fe-notes" rows="4" placeholder="Anything we should know about this order?"></textarea>
+			</div>
+			<div class="space-y-6">
+				<div class="form-group">
+					<label class="form-label" for="fe-status">Status</label>
+					<select class="form-control" id="fe-status">
+						<option>Draft</option>
+						<option selected>In review</option>
+						<option>Published</option>
+						<option>Archived</option>
+					</select>
+				</div>
+				<div class="form-group">
+					<label class="form-label" for="fe-tags">Tags</label>
+					<select class="form-control" id="fe-tags" multiple size="3" aria-describedby="fe-tags-hint">
+						<option selected>Design</option>
+						<option>Development</option>
+						<option selected>Marketing</option>
+						<option>Support</option>
+					</select>
+					<p class="form-hint" id="fe-tags-hint">Hold Ctrl (or ⌘) to pick more than one.</p>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Checkboxes, radios and switches</h2>
+			<p class="mt-1 text-sm text-muted">Checkboxes and radios use the native control with <code class="font-mono">accent-primary</code>. <code class="font-mono">form-switch</code> is a checkbox with <code class="font-mono">role="switch"</code>: <code class="font-mono">text-muted</code> track when off, <code class="font-mono">primary</code> when on.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-3">
+			<fieldset class="space-y-3">
+				<legend class="form-label mb-3">Email me about</legend>
+				<label class="form-check"><input type="checkbox" checked> New orders</label>
+				<label class="form-check"><input type="checkbox" checked> Weekly summary</label>
+				<label class="form-check"><input type="checkbox"> Product news</label>
+				<label class="form-check"><input type="checkbox" disabled> Security alerts (always on)</label>
+			</fieldset>
+			<fieldset class="space-y-3">
+				<legend class="form-label mb-3">Shipping</legend>
+				<label class="form-check"><input type="radio" name="fe-ship" checked>
+					<span>Regular <span class="block text-xs text-muted">3–5 days, free</span></span>
+				</label>
+				<label class="form-check"><input type="radio" name="fe-ship">
+					<span>Express <span class="block text-xs text-muted">1–2 days, Rp 25.000</span></span>
+				</label>
+				<label class="form-check"><input type="radio" name="fe-ship" disabled>
+					<span>Same day <span class="block text-xs">Not available in your area</span></span>
+				</label>
+			</fieldset>
+			<div class="space-y-3">
+				<p class="form-label mb-3">Settings</p>
+				<label class="form-switch"><input type="checkbox" role="switch" checked> Two-step verification</label>
+				<label class="form-switch"><input type="checkbox" role="switch"> Public profile</label>
+				<label class="form-switch"><input type="checkbox" role="switch" disabled> Beta features</label>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Input group</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">input-addon</code> before or after a control, on <code class="font-mono">bg-surface</code> with <code class="font-mono">text-muted</code>.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-3">
+			<div class="form-group">
+				<label class="form-label" for="fe-price">Price</label>
+				<div class="input-group">
+					<span class="input-addon">Rp</span>
+					<input class="form-control" id="fe-price" type="text" inputmode="numeric" placeholder="150.000">
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-domain">Domain</label>
+				<div class="input-group">
+					<input class="form-control" id="fe-domain" type="text" placeholder="tokosaya">
+					<span class="input-addon">.com</span>
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-coupon">Coupon</label>
+				<div class="flex gap-2">
+					<input class="form-control" id="fe-coupon" type="text" placeholder="HEMAT10">
+					<button class="btn btn-neutral h-10" type="button">Apply</button>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">File and range</h2>
+		</header>
+		<div class="grid gap-6 md:grid-cols-2">
+			<div class="form-group">
+				<label class="form-label" for="fe-file">Attachment</label>
+				<input class="form-file" id="fe-file" type="file" aria-describedby="fe-file-hint">
+				<p class="form-hint" id="fe-file-hint">PDF or image, up to 10 MB.</p>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-range">Volume</label>
+				<input class="form-range" id="fe-range" type="range" min="0" max="100" value="60">
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">States</h2>
+			<p class="mt-1 text-sm text-muted">Use the <code class="font-mono">disabled</code> and <code class="font-mono">readonly</code> attributes. For an error, set <code class="font-mono">aria-invalid="true"</code> and link a <code class="font-mono">form-error</code> with <code class="font-mono">aria-describedby</code>: the border turns <code class="font-mono">danger</code> and the message uses <code class="font-mono">text-danger</code>.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-3">
+			<div class="form-group">
+				<label class="form-label" for="fe-disabled">Disabled</label>
+				<input class="form-control" id="fe-disabled" type="text" value="Can't change this" disabled>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-readonly">Read only</label>
+				<input class="form-control" id="fe-readonly" type="text" value="INV-2026-0042" readonly>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fe-invalid">Phone</label>
+				<input class="form-control" id="fe-invalid" type="tel" value="0812" aria-invalid="true" aria-describedby="fe-invalid-error">
+				<p class="form-error" id="fe-invalid-error">{{ icon("x-circle") }} Enter a full phone number, e.g. 0812 3456 7890.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Fieldset</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-fieldset</code> groups related fields under a <code class="font-mono">legend</code>.</p>
+		</header>
+		<form class="max-w-2xl" action="#" onsubmit="return false">
+			<fieldset class="form-fieldset">
+				<legend>Billing address</legend>
+				<div class="grid gap-4 sm:grid-cols-2">
+					<div class="form-group sm:col-span-2">
+						<label class="form-label" for="fe-street">Street</label>
+						<input class="form-control" id="fe-street" type="text" autocomplete="street-address">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fe-city">City</label>
+						<input class="form-control" id="fe-city" type="text" autocomplete="address-level2">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fe-zip">Postal code</label>
+						<input class="form-control" id="fe-zip" type="text" inputmode="numeric" autocomplete="postal-code">
+					</div>
+				</div>
+				<label class="form-check"><input type="checkbox" checked> Use as shipping address</label>
+				<div class="flex justify-end gap-3 pt-2">
+					<button class="btn btn-neutral" type="reset">Reset</button>
+					<button class="btn btn-primary" type="submit">Save address</button>
+				</div>
+			</fieldset>
+		</form>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;div class="form-group"&gt;
+  &lt;label class="form-label" for="email"&gt;Email&lt;/label&gt;
+  &lt;input class="form-control" id="email" type="email" aria-describedby="email-hint"&gt;
+  &lt;p class="form-hint" id="email-hint"&gt;We never share your email.&lt;/p&gt;
+&lt;/div&gt;
+
+&lt;label class="form-check"&gt;&lt;input type="checkbox"&gt; Remember me&lt;/label&gt;
+&lt;label class="form-switch"&gt;&lt;input type="checkbox" role="switch"&gt; Dark mode&lt;/label&gt;</code></pre>
+		<p class="text-sm text-muted">
+			Field: <code class="font-mono">form-group</code>, <code class="font-mono">form-label</code>, <code class="font-mono">form-optional</code>, <code class="font-mono">form-hint</code>, <code class="font-mono">form-error</code>.
+			Controls: <code class="font-mono">form-control</code> (+ <code class="font-mono">-sm</code>, <code class="font-mono">-lg</code>), <code class="font-mono">form-check</code>, <code class="font-mono">form-switch</code>, <code class="font-mono">form-file</code>, <code class="font-mono">form-range</code>, <code class="font-mono">input-group</code>, <code class="font-mono">input-addon</code>, <code class="font-mono">input-icon</code>, <code class="font-mono">form-fieldset</code>.
+		</p>
+	</section>
+
+</div>

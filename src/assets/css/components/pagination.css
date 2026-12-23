@@ -1,0 +1,41 @@
+/**
+ * Pagination: page links for long lists and tables.
+ *
+ *   <nav class="pagination" aria-label="Pages">
+ *     <a class="page-link" href="?page=1" aria-label="Previous page">…</a>
+ *     <a class="page-link" href="?page=1">1</a>
+ *     <a class="page-link" href="?page=2" aria-current="page">2</a>
+ *     <span class="page-gap">…</span>
+ *     <a class="page-link" href="?page=9">9</a>
+ *   </nav>
+ *
+ * Works with links (server-side paging, e.g. CodeIgniter's pager) or buttons (data-table.js).
+ * The current page has aria-current="page" and uses bg-primary with text-on-primary.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.pagination {
+	@apply flex flex-wrap items-center gap-1;
+}
+
+.page-link {
+	@apply inline-flex items-center justify-center min-w-9 h-9 px-2.5 rounded-lg
+	text-sm font-medium text-secondary tabular-nums cursor-pointer
+	hover:bg-hover-overlay hover:text-primary
+	focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+}
+
+.page-link[aria-current="page"] {
+	@apply bg-primary text-on-primary hover:bg-primary-hover hover:text-on-primary;
+}
+
+.page-link:disabled,
+.page-link[aria-disabled="true"] {
+	@apply text-disabled cursor-not-allowed pointer-events-none;
+}
+
+.page-gap {
+	@apply inline-flex items-center justify-center min-w-9 h-9 text-sm text-muted;
+}

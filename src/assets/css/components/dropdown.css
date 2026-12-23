@@ -1,0 +1,102 @@
+/**
+ * Dropdown: panel under a trigger, opened on click (and on hover with group-hover:block).
+ * Click open/close is handled by assets/js/components/toggle.js (Tailwind's `hidden` class).
+ *
+ * <div class="dropdown group">
+ *   <button class="toggle-button btn" data-target="my-panel" aria-expanded="false" aria-controls="my-panel">…</button>
+ *   <div id="my-panel" class="dropdown-panel w-56 hidden" data-toggle-target>
+ *     <div class="dropdown-box">
+ *       <ul class="dropdown-menu">
+ *         <li><a class="dropdown-item" href="#">Edit</a></li>
+ *         <li class="dropdown-divider" role="separator"></li>
+ *         <li><button class="dropdown-item dropdown-item-danger dismiss" type="button">Delete</button></li>
+ *       </ul>
+ *     </div>
+ *   </div>
+ * </div>
+ *
+ * Panel: right-aligned by default; dropdown-panel-start aligns it to the trigger's left edge.
+ * Add group-hover:block to the panel to also open it on hover (as in the header).
+ * Parts: dropdown-header, dropdown-menu, dropdown-label, dropdown-item, dropdown-hint, dropdown-divider, dropdown-footer.
+ * Item states: aria-current="true" (selected), aria-disabled="true", dropdown-item-danger.
+ * Give menu items the dismiss class to close the dropdown after a click.
+ * Keyboard (toggle.js): Enter/Space or ArrowDown opens and focuses the first item, arrows/Home/End move,
+ * Escape closes and returns focus to the trigger, Tab out of the menu closes it.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.dropdown {
+	@apply relative;
+}
+
+.dropdown-panel {
+	@apply absolute right-0 left-auto top-full z-40 pt-3;
+}
+
+.dropdown-panel-start {
+	@apply left-0 right-auto;
+}
+
+.dropdown-box {
+	@apply overflow-hidden rounded-2xl border bg-surface-raised text-primary shadow-lg;
+}
+
+/* Parts */
+.dropdown-header {
+	@apply px-4 py-3 border-b;
+}
+
+.dropdown-footer {
+	@apply px-4 py-3 border-t bg-surface-muted text-sm;
+}
+
+.dropdown-menu {
+	@apply flex flex-col gap-0.5 p-1.5 text-sm;
+}
+
+.dropdown-label {
+	@apply px-3 pt-2 pb-1 text-xs font-semibold uppercase tracking-wider text-muted;
+}
+
+.dropdown-divider {
+	@apply my-1 -mx-1.5 border-t;
+}
+
+.dropdown-item {
+	@apply flex w-full items-center gap-3 rounded-md px-3 py-2 text-left whitespace-nowrap cursor-pointer
+	text-primary hover:bg-hover-overlay
+	focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring;
+}
+
+.dropdown-item .icon {
+	@apply text-secondary;
+}
+
+.dropdown-hint {
+	@apply ml-auto pl-4 text-xs text-muted;
+}
+
+/* Item states */
+.dropdown-item[aria-current="true"] {
+	@apply bg-selected text-link font-semibold;
+}
+
+.dropdown-item[aria-current="true"] .icon {
+	@apply text-link;
+}
+
+.dropdown-item-danger,
+.dropdown-item-danger .icon {
+	@apply text-danger;
+}
+
+.dropdown-item-danger:hover {
+	@apply bg-danger-subtle;
+}
+
+.dropdown-item[aria-disabled="true"],
+.dropdown-item[aria-disabled="true"] .icon {
+	@apply text-disabled cursor-not-allowed pointer-events-none;
+}

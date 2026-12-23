@@ -1,12 +1,12 @@
 {
     "name": "tailmind",
     "private": true,
-    "version": "0.1.0",
+    "version": "0.2.0",
     "type": "module",
     "description": "Tailmind is a modern admin dashboard template built with Tailwind CSS. It's designed for developers who want a clean, responsive, and easily customizable UI.",
     "scripts": {
         "dev": "npm-run-all --parallel dev:*",
-        "dev:css": "tailwindcss -i ./src/assets/css/tailwind.css -o ./_site/assets/css/tailwind.css --watch",
+        "dev:css": "tailwindcss -i ./src/assets/css/tailwind.css -o ./_site/assets/css/tailwind.css --watch=always",
         "dev:11ty": "eleventy --serve --quiet",
         "build": "npm-run-all clean build:*",
         "build:11ty": "eleventy",

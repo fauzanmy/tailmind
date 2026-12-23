@@ -1,0 +1,169 @@
+/**
+ * Button: built on the primary and status color tokens.
+ *
+ *   <button class="btn btn-primary" type="button">Save</button>
+ *   <button class="btn btn-danger btn-outline" type="button">Delete</button>
+ *   <a class="btn btn-neutral btn-sm" href="/">Cancel</a>
+ *
+ * Color: btn-neutral (default), btn-primary, btn-success, btn-info, btn-warning, btn-danger.
+ * Style: solid (default), btn-subtle, btn-outline, btn-ghost.
+ * Size:  btn-sm, default, btn-lg. Add btn-square for an icon-only button (give it an aria-label).
+ * State: the disabled attribute (or aria-disabled="true" on a link); btn-spinner inside for loading.
+ *
+ * Each color class only sets the --btn-* palette below; the style classes decide which of it is used.
+ * Hover darkens in light mode and lightens in dark mode through the --hover-overlay token.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.btn {
+	/* Palette: neutral by default, replaced by the color classes */
+	--btn-solid: var(--surface-raised);
+	--btn-on: var(--text-primary);
+	--btn-subtle: var(--surface-muted);
+	--btn-text: var(--text-primary);
+	--btn-text-hover: var(--btn-text);
+	--btn-border: var(--border-strong);
+
+	/* Style: solid by default, replaced by the style classes */
+	--btn-bg: var(--btn-solid);
+	--btn-fg: var(--btn-on);
+
+	background-color: var(--btn-bg);
+	color: var(--btn-fg);
+	border-color: var(--btn-border);
+
+	@apply inline-flex items-center justify-center gap-2 h-9 px-4 rounded-lg border
+	text-sm font-semibold whitespace-nowrap cursor-pointer select-none
+	transition-colors
+	focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+}
+
+.btn .icon {
+	@apply size-4;
+}
+
+/* Colors */
+.btn-neutral {
+	--btn-solid: var(--surface-raised);
+	--btn-on: var(--text-primary);
+	--btn-subtle: var(--surface-muted);
+	--btn-text: var(--text-primary);
+	--btn-border: var(--border-strong);
+}
+
+.btn-primary {
+	--btn-solid: var(--primary);
+	--btn-on: var(--on-primary);
+	--btn-subtle: var(--primary-subtle);
+	--btn-text: var(--link);
+	--btn-text-hover: var(--primary-hover);
+	--btn-border: transparent;
+}
+
+.btn-success {
+	--btn-solid: var(--success);
+	--btn-on: var(--on-success);
+	--btn-subtle: var(--success-subtle);
+	--btn-text: var(--success-text);
+	--btn-border: transparent;
+}
+
+.btn-info {
+	--btn-solid: var(--info);
+	--btn-on: var(--on-info);
+	--btn-subtle: var(--info-subtle);
+	--btn-text: var(--info-text);
+	--btn-border: transparent;
+}
+
+.btn-warning {
+	--btn-solid: var(--warning);
+	--btn-on: var(--on-warning);
+	--btn-subtle: var(--warning-subtle);
+	--btn-text: var(--warning-text);
+	--btn-border: transparent;
+}
+
+.btn-danger {
+	--btn-solid: var(--danger);
+	--btn-on: var(--on-danger);
+	--btn-subtle: var(--danger-subtle);
+	--btn-text: var(--danger-text);
+	--btn-border: transparent;
+}
+
+/* Styles (after the colors, so they win) */
+.btn-subtle {
+	--btn-bg: var(--btn-subtle);
+	--btn-fg: var(--btn-text);
+	--btn-border: transparent;
+}
+
+.btn-outline {
+	--btn-bg: transparent;
+	--btn-fg: var(--btn-text);
+	--btn-border: currentColor;
+}
+
+.btn-outline.btn-neutral,
+.btn-outline:not(.btn-primary, .btn-success, .btn-info, .btn-warning, .btn-danger) {
+	--btn-border: var(--border-strong);
+}
+
+.btn-ghost {
+	--btn-bg: transparent;
+	--btn-fg: var(--btn-text);
+	--btn-border: transparent;
+}
+
+/* Hover */
+.btn:hover:not(:disabled, [aria-disabled="true"]) {
+	background-image: linear-gradient(var(--hover-overlay), var(--hover-overlay));
+}
+
+.btn-primary:not(.btn-subtle, .btn-outline, .btn-ghost):hover:not(:disabled, [aria-disabled="true"]) {
+	--btn-bg: var(--primary-hover);
+	background-image: none;
+}
+
+.btn:is(.btn-subtle, .btn-outline, .btn-ghost):hover:not(:disabled, [aria-disabled="true"]) {
+	--btn-fg: var(--btn-text-hover);
+}
+
+.btn:is(.btn-outline, .btn-ghost):hover:not(:disabled, [aria-disabled="true"]) {
+	--btn-bg: var(--btn-subtle);
+	background-image: none;
+}
+
+/* Sizes */
+.btn-sm {
+	@apply h-8 px-3 text-xs gap-1.5 rounded-md;
+}
+
+.btn-lg {
+	@apply h-11 px-5 text-base;
+}
+
+.btn-lg .icon {
+	@apply size-5;
+}
+
+.btn-square {
+	@apply aspect-square px-0;
+}
+
+/* States */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+	@apply opacity-50 cursor-not-allowed;
+}
+
+.btn[aria-disabled="true"] {
+	@apply pointer-events-none;
+}
+
+.btn-spinner {
+	@apply size-4 shrink-0 rounded-full border-2 border-current border-r-transparent animate-spin;
+}

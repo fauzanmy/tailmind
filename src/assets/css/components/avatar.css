@@ -1,0 +1,14 @@
+/**
+ * Avatar: round user picture. Size it with size-* on the element.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.avatar {
+	@apply flex items-center size-full cursor-pointer;
+}
+
+.avatar img {
+	@apply rounded-full w-full h-full active:opacity-75;
+}

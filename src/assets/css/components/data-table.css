@@ -1,0 +1,68 @@
+/**
+ * Data table: a table-wrap table with a toolbar (search, filters), sortable columns,
+ * and a footer with the row count and pagination. Behaviour comes from data-table.js.
+ *
+ *   <div class="data-table" data-table>
+ *     <div class="data-table-toolbar">…search and filters…</div>
+ *     <div class="table-wrap table-hover">
+ *       <table>
+ *         <thead><tr><th scope="col" aria-sort="none"><button class="sort-button" type="button" data-sort="text">Name …</button></th></tr></thead>
+ *         <tbody>…</tbody>
+ *       </table>
+ *     </div>
+ *     <div class="data-table-footer">…info and pagination…</div>
+ *   </div>
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.data-table {
+	@apply flex flex-col gap-3;
+}
+
+.data-table-toolbar {
+	@apply flex flex-wrap items-end gap-3;
+}
+
+.data-table-search {
+	@apply grow min-w-56 max-w-sm;
+}
+
+.data-table-footer {
+	@apply flex flex-wrap items-center justify-between gap-3 text-sm text-muted;
+}
+
+.data-table-page-size {
+	@apply flex items-center gap-2;
+}
+
+/* Sortable header: the whole header text is a button; the arrow follows aria-sort on the <th> */
+.sort-button {
+	@apply -mx-1.5 -my-1 inline-flex items-center gap-1.5 rounded-md px-1.5 py-1
+	uppercase tracking-wider cursor-pointer
+	hover:bg-hover-overlay hover:text-primary
+	focus-visible:outline-2 focus-visible:outline-focus-ring;
+}
+
+th.text-right .sort-button {
+	@apply flex-row-reverse;
+}
+
+.sort-icon {
+	@apply size-3 opacity-40 transition-transform;
+}
+
+th[aria-sort="ascending"] .sort-icon,
+th[aria-sort="descending"] .sort-icon {
+	@apply opacity-100 text-link;
+}
+
+th[aria-sort="ascending"] .sort-icon {
+	@apply rotate-180;
+}
+
+th[aria-sort="ascending"],
+th[aria-sort="descending"] {
+	@apply text-primary;
+}

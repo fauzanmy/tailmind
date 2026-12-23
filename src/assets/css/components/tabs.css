@@ -1,0 +1,114 @@
+/**
+ * Tabs: switch between panels of content, built on the surface tokens.
+ * Behaviour (click, arrow keys, ARIA state) comes from assets/js/components/tabs.js.
+ *
+ *   <div class="tabs">
+ *     <div class="tab-list" role="tablist" aria-label="Account">
+ *       <button class="tab" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
+ *       <button class="tab" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false">Security</button>
+ *     </div>
+ *     <div class="tab-panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile">…</div>
+ *     <div class="tab-panel hidden" role="tabpanel" id="panel-security" aria-labelledby="tab-security">…</div>
+ *   </div>
+ *
+ * Style: underline (default), tabs-pills, tabs-boxed. Add tabs-vertical for tabs beside the panel.
+ * The active tab is the one with aria-selected="true"; other panels carry the hidden class.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.tabs {
+	@apply flex flex-col gap-4;
+}
+
+/* The line under the tabs is an inset shadow, so the active tab's border can sit on it
+   without spilling out of the scroll area */
+.tab-list {
+	@apply flex gap-1 overflow-x-auto shadow-[inset_0_-1px_0_var(--border)];
+}
+
+.tab {
+	@apply relative inline-flex items-center gap-2 shrink-0 px-3 py-2
+	border-b-2 border-transparent
+	text-sm font-medium text-secondary whitespace-nowrap cursor-pointer
+	transition-colors
+	hover:text-primary hover:border-strong
+	focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring focus-visible:rounded-md;
+}
+
+.tab[aria-selected="true"] {
+	@apply text-link border-primary;
+}
+
+.tab:disabled,
+.tab[aria-disabled="true"] {
+	@apply text-disabled cursor-not-allowed hover:border-transparent;
+}
+
+.tab .icon {
+	@apply size-4;
+}
+
+.tab .badge {
+	@apply px-1.5 py-0 leading-4;
+}
+
+.tab-panel {
+	@apply text-sm text-secondary;
+}
+
+.tab-panel:focus-visible {
+	@apply outline-2 outline-offset-4 outline-focus-ring rounded-md;
+}
+
+/* Pills: active tab filled with primary-subtle */
+.tabs-pills .tab-list {
+	@apply shadow-none gap-2;
+}
+
+.tabs-pills .tab {
+	@apply border-0 rounded-lg hover:bg-hover-overlay;
+}
+
+.tabs-pills .tab[aria-selected="true"] {
+	@apply bg-primary-subtle text-link;
+}
+
+/* Boxed (segmented): tabs inside a muted track, active tab on a raised surface */
+.tabs-boxed .tab-list {
+	@apply self-start max-w-full shadow-none rounded-xl bg-surface-muted p-1 gap-1;
+}
+
+.tabs-boxed .tab {
+	@apply border-0 rounded-lg px-4 py-1.5 hover:bg-hover-overlay;
+}
+
+.tabs-boxed .tab[aria-selected="true"] {
+	@apply bg-surface-raised text-primary shadow-sm hover:bg-surface-raised;
+}
+
+/* Vertical: tab list beside the panel on wider screens */
+.tabs-vertical {
+	@apply md:flex-row md:gap-8;
+}
+
+.tabs-vertical .tab-list {
+	@apply md:flex-col md:shrink-0 md:w-52 md:overflow-visible md:shadow-[inset_-1px_0_0_var(--border)];
+}
+
+.tabs-vertical .tab {
+	@apply md:border-b-0 md:border-r-2 md:justify-start;
+}
+
+.tabs-vertical .tab-panel {
+	@apply grow min-w-0;
+}
+
+.tabs-vertical.tabs-pills .tab-list {
+	@apply md:shadow-none;
+}
+
+.tabs-vertical.tabs-pills .tab {
+	@apply md:border-r-0;
+}

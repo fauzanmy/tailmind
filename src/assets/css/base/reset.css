@@ -1,0 +1,28 @@
+/**
+ * Element defaults.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+/* Borders use the --border token unless a utility says otherwise */
+*,
+::before,
+::after,
+::backdrop,
+::file-selector-button {
+	border-color: var(--border);
+}
+
+/* Hide the default <summary> marker (Chrome/Safari and Firefox) */
+summary::marker {
+	@apply hidden;
+}
+
+summary {
+	@apply list-none;
+}
+
+hr {
+	@apply mx-4;
+}

@@ -1,16 +1,15 @@
-<aside
-	class="tmd-sidebar bg-blaga-100 text-blaga-900 dark:bg-blaga-950 dark:text-blaga-100 shadow-md lg:shadow-none">
+<aside class="sidebar">
 
-	<!--TMD SIDEBAR CONTAINER -->
-	<div class="sidebar-container flex flex-col justify-between h-screen overflow-y-auto">
+	<!--SIDEBAR CONTAINER -->
+	<div class="sidebar-inner">
 
-		<!-- TMD SIDEBAR MAIN -->
-		<div class="sidebar-main flex-grow">
+		<!-- SIDEBAR MAIN -->
+		<div class="grow">
 
-			<!-- TMD SIDEBAR HEADER -->
-			<div class="sidebar-header flex items-center space-x-4">
+			<!-- SIDEBAR HEADER -->
+			<div class="sidebar-header">
 
-				<div class="logo">
+				<div class="sidebar-logo">
 					<svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="currentColor"
 						class="bi bi-tornado" viewBox="0 0 16 16">
 						<path
@@ -18,31 +17,29 @@
 					</svg>
 				</div>
 
-				<h1 class="brand"><a href="/">{{ site.name }}</a></h1>
+				<h1 class="sidebar-brand"><a href="/">{{ site.name }}</a></h1>
 
-				{% include "partials/dark-mode.njk" %}
+				{% include "partials/theme-toggle.njk" %}
 
 			</div>
-			<!-- /TMD SIDEBAR HEADER -->
+			<!-- /SIDEBAR HEADER -->
 
-			<!-- TMD SIDEBAR NAV MENU -->
-			<nav class="sidebar-menu-container">
-				{% set items = site.menus.pages %}{% include "menus/page.njk" %}
-			</nav>
-			<!-- /TMD SIDEBAR NAV MENU -->
+			<!-- SIDEBAR NAV MENU -->
+			{% include "partials/nav.njk" %}
+			<!-- /SIDEBAR NAV MENU -->
 
 		</div>
-		<!-- /TMD SIDEBAR MAIN -->
+		<!-- /SIDEBAR MAIN -->
 
-		<!-- TMD SIDEBAR FOOTER -->
-		<div class="sidebar-footer text-blaga-500/75">
-			<small>Dashmind v{{ site.version }}</small>
+		<!-- SIDEBAR FOOTER -->
+		<div class="sidebar-footer">
+			<small>Tailmind v{{ site.version }}</small>
 		</div>
-		<!-- /TMD SIDEBAR FOOTER -->
+		<!-- /SIDEBAR FOOTER -->
 
 	</div>
-	<!--/TMD SIDEBAR CONTAINER -->
+	<!--/SIDEBAR CONTAINER -->
 
 </aside>
-<!-- /TMD SIDEBAR -->
+<!-- /SIDEBAR -->
 

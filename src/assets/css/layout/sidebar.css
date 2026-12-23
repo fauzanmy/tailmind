@@ -1,0 +1,40 @@
+/**
+ * Sidebar: slide-in panel on small screens, static column on large screens.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.sidebar {
+	@apply fixed inset-y-0 left-0 z-40 transform -translate-x-full transition-transform duration-200 ease-in-out
+	lg:translate-x-0 lg:static
+	bg-bg text-primary shadow-md lg:shadow-none;
+}
+
+.layout-collapsed .sidebar {
+	@apply translate-x-0 lg:-translate-x-full lg:fixed;
+}
+
+.sidebar-inner {
+	@apply flex flex-col justify-between h-screen overflow-y-auto;
+}
+
+.sidebar-header {
+	@apply flex items-center space-x-4 py-3 px-4;
+}
+
+.sidebar-logo {
+	@apply rounded-full flex items-center bg-brand p-1 text-white;
+}
+
+.sidebar-brand {
+	@apply font-semibold text-lg;
+}
+
+.sidebar-nav {
+	@apply space-y-6 pb-4;
+}
+
+.sidebar-footer {
+	@apply px-4 py-3 mt-4 text-muted;
+}

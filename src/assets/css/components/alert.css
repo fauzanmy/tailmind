@@ -1,0 +1,99 @@
+/**
+ * Alert: status message built on the status color tokens.
+ *
+ *   <div class="alert alert-success" role="status">
+ *     {{ icon("check-circle", "alert-icon") }}
+ *     <div class="alert-body">
+ *       <p class="alert-title">Saved</p>
+ *       <p>Your changes have been saved.</p>
+ *     </div>
+ *     <button class="alert-close" type="button" aria-label="Close">{{ icon("x-lg") }}</button>
+ *   </div>
+ *
+ * Status: alert-success, alert-warning, alert-danger, alert-info.
+ * Default style is subtle (tinted background); add alert-solid for a solid fill.
+ * The close button is optional; alert-dismiss.js removes the alert when it is clicked.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.alert {
+	@apply flex items-start gap-3 rounded-lg border px-4 py-3 text-sm text-primary;
+}
+
+.alert-icon {
+	@apply size-5 mt-px;
+}
+
+.alert-body {
+	@apply grow min-w-0 space-y-1;
+}
+
+.alert-title {
+	@apply font-semibold;
+}
+
+.alert-close {
+	@apply -my-1 -mr-2 p-2 rounded-md cursor-pointer opacity-70
+	hover:opacity-100 hover:bg-hover-overlay
+	focus-visible:outline-2 focus-visible:outline-focus-ring;
+}
+
+/* Subtle: tinted background, icon and title in the readable status color */
+.alert-success {
+	@apply bg-success-subtle border-success/30;
+}
+
+.alert-warning {
+	@apply bg-warning-subtle border-warning/40;
+}
+
+.alert-danger {
+	@apply bg-danger-subtle border-danger/30;
+}
+
+.alert-info {
+	@apply bg-info-subtle border-info/30;
+}
+
+.alert-success :is(.alert-icon, .alert-title) {
+	@apply text-success;
+}
+
+.alert-warning :is(.alert-icon, .alert-title) {
+	@apply text-warning;
+}
+
+.alert-danger :is(.alert-icon, .alert-title) {
+	@apply text-danger;
+}
+
+.alert-info :is(.alert-icon, .alert-title) {
+	@apply text-info;
+}
+
+/* Solid: status fill with its on- text color */
+.alert-solid {
+	@apply border-transparent;
+}
+
+.alert-solid.alert-success {
+	@apply bg-success text-on-success;
+}
+
+.alert-solid.alert-warning {
+	@apply bg-warning text-on-warning;
+}
+
+.alert-solid.alert-danger {
+	@apply bg-danger text-on-danger;
+}
+
+.alert-solid.alert-info {
+	@apply bg-info text-on-info;
+}
+
+.alert-solid :is(.alert-icon, .alert-title) {
+	color: inherit;
+}

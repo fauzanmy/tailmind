@@ -1,0 +1,25 @@
+/**
+ * Header: sticky top bar with the sidebar toggle, page title and actions.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.app-header {
+	@apply sticky top-0 z-30 py-3
+	bg-bg/69 text-primary
+	shadow-md lg:shadow-none;
+}
+
+.app-header-inner {
+	@apply relative flex items-center justify-between px-4 md:px-6 lg:px-8;
+}
+
+.app-header-start,
+.app-header-end {
+	@apply flex items-center space-x-2;
+}
+
+.app-header-end {
+	@apply space-x-5;
+}

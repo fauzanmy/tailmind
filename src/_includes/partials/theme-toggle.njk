@@ -1,0 +1,9 @@
+{#
+  Dark / light mode toggle.
+  The <html data-theme> value is set by the inline script in <head> (no flash);
+  assets/js/features/theme-toggles.js switches it and swaps the icon (moon in light, sun in dark).
+#}
+{% from "macros/icon.njk" import icon %}
+<button class="theme-toggle icon-btn ml-auto" type="button" aria-label="Dark mode" aria-pressed="false">
+	{{ icon("moon", "size-5 text-primary") }}
+</button>

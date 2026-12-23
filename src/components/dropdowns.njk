@@ -1,0 +1,160 @@
+---
+title: Dropdowns
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- macro actionsMenu() -%}
+<ul class="dropdown-menu">
+	<li class="dropdown-label">Document</li>
+	<li><a class="dropdown-item" href="#">{{ icon("file") }} Open <span class="dropdown-hint">Enter</span></a></li>
+	<li><button class="dropdown-item dismiss" type="button">{{ icon("link-45deg") }} Copy link <span class="dropdown-hint">Ctrl C</span></button></li>
+	<li><button class="dropdown-item dismiss" type="button">{{ icon("envelope") }} Send by email</button></li>
+	<li><button class="dropdown-item" type="button" aria-disabled="true">{{ icon("collection") }} Duplicate</button></li>
+	<li class="dropdown-divider" role="separator"></li>
+	<li><button class="dropdown-item dismiss" type="button">{{ icon("archive") }} Archive</button></li>
+	<li><button class="dropdown-item dropdown-item-danger dismiss" type="button">{{ icon("x-circle") }} Delete</button></li>
+</ul>
+{%- endmacro -%}
+
+{%- macro sortMenu() -%}
+<ul class="dropdown-menu">
+	<li class="dropdown-label">Sort by</li>
+	<li><button class="dropdown-item dismiss" type="button" aria-current="true">Newest first {{ icon("check", "ml-auto") }}</button></li>
+	<li><button class="dropdown-item dismiss" type="button">Oldest first</button></li>
+	<li><button class="dropdown-item dismiss" type="button">Name A–Z</button></li>
+	<li><button class="dropdown-item dismiss" type="button">Largest total</button></li>
+</ul>
+{%- endmacro -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Menu parts</h2>
+			<p class="mt-1 text-sm text-muted">Shown open so every part is visible. <code class="font-mono">dropdown-box</code> uses <code class="font-mono">bg-surface-raised</code>: in dark mode it is lighter than the page, so it reads as floating above it.</p>
+		</header>
+		<div class="flex flex-wrap items-start gap-6">
+			<div class="dropdown-box w-64">{{ actionsMenu() }}</div>
+			<div class="dropdown-box w-56">{{ sortMenu() }}</div>
+		</div>
+		<ul class="list-disc pl-5 text-sm text-secondary space-y-1">
+			<li><code class="font-mono">dropdown-label</code>: group title in <code class="font-mono">text-muted</code>.</li>
+			<li><code class="font-mono">dropdown-item</code>: hover with <code class="font-mono">hover-overlay</code>; <code class="font-mono">dropdown-hint</code> for a shortcut or count.</li>
+			<li><code class="font-mono">aria-current="true"</code>: selected item in <code class="font-mono">bg-selected</code> with <code class="font-mono">text-link</code>.</li>
+			<li><code class="font-mono">dropdown-item-danger</code>: <code class="font-mono">text-danger</code> with <code class="font-mono">bg-danger-subtle</code> on hover.</li>
+			<li><code class="font-mono">aria-disabled="true"</code>: <code class="font-mono">text-disabled</code>, not clickable.</li>
+			<li><code class="font-mono">dropdown-divider</code>: the default <code class="font-mono">border</code> token.</li>
+		</ul>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Interactive</h2>
+			<p class="mt-1 text-sm text-muted">Click a trigger to open its menu. Clicking outside, or on an item with the <code class="font-mono">dismiss</code> class, closes it.</p>
+		</header>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Key</th>
+						<th scope="col">Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td><kbd class="badge font-mono">Enter</kbd> <kbd class="badge font-mono">Space</kbd></td><td>On the trigger: open the menu and focus the first item. On an item: activate it.</td></tr>
+					<tr><td><kbd class="badge font-mono">↓</kbd> <kbd class="badge font-mono">↑</kbd></td><td>On the trigger: open the menu at the first or last item. In the menu: next or previous item (wraps around).</td></tr>
+					<tr><td><kbd class="badge font-mono">Home</kbd> <kbd class="badge font-mono">End</kbd></td><td>First or last item.</td></tr>
+					<tr><td><kbd class="badge font-mono">Esc</kbd></td><td>Close the menu and return focus to the trigger.</td></tr>
+					<tr><td><kbd class="badge font-mono">Tab</kbd></td><td>Leave the menu; it closes.</td></tr>
+				</tbody>
+			</table>
+		</div>
+		<p class="text-sm text-muted">Disabled items (<code class="font-mono">aria-disabled="true"</code>) are skipped by the arrow keys. Keyboard support comes from <code class="font-mono">toggle.js</code> and works for any panel that holds <code class="font-mono">dropdown-item</code> elements.</p>
+		<div class="flex flex-wrap items-center gap-3 rounded-lg border bg-surface-muted p-4">
+
+			<div class="dropdown">
+				<button class="btn btn-neutral toggle-button" type="button" data-target="dd-actions" aria-expanded="false" aria-controls="dd-actions">
+					Actions {{ icon("chevron-down") }}
+				</button>
+				<div id="dd-actions" class="dropdown-panel dropdown-panel-start w-64 hidden" data-toggle-target>
+					<div class="dropdown-box">{{ actionsMenu() }}</div>
+				</div>
+			</div>
+
+			<div class="dropdown">
+				<button class="btn btn-neutral btn-outline toggle-button" type="button" data-target="dd-sort" aria-expanded="false" aria-controls="dd-sort">
+					Sort: Newest first {{ icon("chevron-down") }}
+				</button>
+				<div id="dd-sort" class="dropdown-panel dropdown-panel-start w-56 hidden" data-toggle-target>
+					<div class="dropdown-box">{{ sortMenu() }}</div>
+				</div>
+			</div>
+
+			<div class="dropdown group">
+				<button class="btn btn-primary btn-subtle toggle-button" type="button" data-target="dd-hover" aria-expanded="false" aria-controls="dd-hover">
+					Opens on hover {{ icon("chevron-down") }}
+				</button>
+				<div id="dd-hover" class="dropdown-panel dropdown-panel-start w-56 hidden group-hover:block" data-toggle-target>
+					<div class="dropdown-box">
+						<ul class="dropdown-menu">
+							<li><a class="dropdown-item" href="/docs/">{{ icon("book") }} Documentation</a></li>
+							<li><a class="dropdown-item" href="/changelog/">{{ icon("file-earmark-text") }} Changelog</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+
+			<div class="dropdown ml-auto">
+				<button class="btn btn-neutral btn-ghost btn-square toggle-button" type="button" data-target="dd-row" aria-expanded="false" aria-controls="dd-row" aria-label="More actions">
+					{{ icon("three-dots-vertical") }}
+				</button>
+				<div id="dd-row" class="dropdown-panel w-64 hidden" data-toggle-target>
+					<div class="dropdown-box">{{ actionsMenu() }}</div>
+				</div>
+			</div>
+
+		</div>
+		<p class="text-sm text-muted">The first three panels use <code class="font-mono">dropdown-panel-start</code>; the menu on the right keeps the default right alignment so it stays on screen. Add <code class="font-mono">group</code> on the wrapper and <code class="font-mono">group-hover:block</code> on the panel to open on hover too.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">With header and footer</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">dropdown-header</code> and <code class="font-mono">dropdown-footer</code> frame the menu; the footer uses <code class="font-mono">bg-surface-muted</code>.</p>
+		</header>
+		<div class="dropdown-box w-72">
+			<div class="dropdown-header">
+				<p class="font-semibold">Jonathan Doe</p>
+				<p class="text-sm text-muted">jonathan@example.com</p>
+			</div>
+			<ul class="dropdown-menu">
+				<li><a class="dropdown-item" href="/account/profile/">{{ icon("person") }} My profile</a></li>
+				<li><a class="dropdown-item" href="/account/settings/">{{ icon("ui-checks") }} Settings <span class="dropdown-hint"><span class="badge badge-primary">New</span></span></a></li>
+				<li class="dropdown-divider" role="separator"></li>
+				<li><a class="dropdown-item dropdown-item-danger" href="/auth/login/">{{ icon("power") }} Sign out</a></li>
+			</ul>
+			<div class="dropdown-footer text-muted">Tailmind v{{ site.version }}</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;div class="dropdown"&gt;
+  &lt;button class="btn btn-neutral toggle-button" type="button"
+          data-target="my-menu" aria-expanded="false" aria-controls="my-menu"&gt;Actions&lt;/button&gt;
+  &lt;div id="my-menu" class="dropdown-panel dropdown-panel-start w-56 hidden" data-toggle-target&gt;
+    &lt;div class="dropdown-box"&gt;
+      &lt;ul class="dropdown-menu"&gt;
+        &lt;li&gt;&lt;a class="dropdown-item" href="#"&gt;Open&lt;/a&gt;&lt;/li&gt;
+        &lt;li class="dropdown-divider" role="separator"&gt;&lt;/li&gt;
+        &lt;li&gt;&lt;button class="dropdown-item dropdown-item-danger dismiss" type="button"&gt;Delete&lt;/button&gt;&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+		<p class="text-sm text-muted">Each panel needs a unique <code class="font-mono">id</code> that matches the trigger's <code class="font-mono">data-target</code> and <code class="font-mono">aria-controls</code>.</p>
+	</section>
+
+</div>

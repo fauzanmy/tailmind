@@ -1,0 +1,258 @@
+/**
+ * Form elements, built on the surface, text, border and status tokens.
+ *
+ *   <div class="form-group">
+ *     <label class="form-label" for="email">Email</label>
+ *     <input class="form-control" id="email" type="email" aria-describedby="email-hint">
+ *     <p class="form-hint" id="email-hint">We never share your email.</p>
+ *   </div>
+ *
+ * Field:    form-group, form-label (form-optional inside for "(optional)"), form-hint,
+ *           form-error, form-success, form-warning.
+ * Controls: form-control on <input>, <select> and <textarea>; form-control-sm / form-control-lg.
+ * Choice:   form-check around a checkbox or radio and its label; form-switch for an on/off switch.
+ * Other:    form-file, form-range, input-group + input-addon, input-icon, form-fieldset.
+ * States:   disabled and readonly attributes; aria-invalid="true" plus a form-error for errors;
+ *           data-valid="true" (green border) plus an optional form-success. form-validation.js sets these.
+ * Layout:   form-stack, form-grid, form-horizontal, form-inline, form-section, form-actions.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+/* Field */
+.form-group {
+	@apply flex flex-col gap-1.5;
+}
+
+.form-label {
+	@apply text-sm font-medium text-primary;
+}
+
+.form-optional {
+	@apply font-normal text-muted;
+}
+
+.form-hint {
+	@apply text-xs text-muted;
+}
+
+.form-error {
+	@apply flex items-center gap-1.5 text-xs font-medium text-danger;
+}
+
+.form-success {
+	@apply flex items-center gap-1.5 text-xs font-medium text-success;
+}
+
+.form-warning {
+	@apply flex items-center gap-1.5 text-xs font-medium text-warning;
+}
+
+.form-error .icon,
+.form-success .icon,
+.form-warning .icon {
+	@apply size-3.5;
+}
+
+/* Text input, select, textarea */
+.form-control {
+	@apply block w-full h-10 px-3 rounded-lg border border-strong bg-surface-muted
+	text-sm text-primary placeholder:text-muted
+	transition-colors
+	focus:outline-2 focus:-outline-offset-1 focus:outline-focus-ring focus:border-transparent;
+}
+
+textarea.form-control {
+	@apply h-auto min-h-24 py-2 leading-6;
+}
+
+select.form-control[multiple] {
+	@apply h-auto py-1.5;
+}
+
+.form-control-sm {
+	@apply h-8 px-2.5 text-xs rounded-md;
+}
+
+.form-control-lg {
+	@apply h-12 px-4 text-base;
+}
+
+.form-control:disabled {
+	@apply text-disabled placeholder:text-disabled border-border cursor-not-allowed;
+}
+
+.form-control[readonly] {
+	@apply bg-transparent border-dashed;
+}
+
+.form-control[aria-invalid="true"] {
+	@apply border-danger focus:outline-danger;
+}
+
+.form-control[data-valid="true"] {
+	@apply border-success focus:outline-success;
+}
+
+/* Checkbox or radio in error */
+.form-check:has(input[aria-invalid="true"]) input {
+	@apply accent-danger outline-1 outline-offset-1 outline-danger rounded-sm;
+}
+
+/* Checkbox and radio */
+.form-check {
+	@apply flex items-start gap-2.5 text-sm text-primary;
+}
+
+.form-check input {
+	@apply mt-0.5 size-4 shrink-0 accent-primary cursor-pointer
+	focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+}
+
+.form-check input:disabled,
+.form-check:has(input:disabled) {
+	@apply text-disabled cursor-not-allowed;
+}
+
+/* Switch: <label class="form-switch"><input type="checkbox" role="switch"> Label</label> */
+.form-switch {
+	@apply inline-flex items-center gap-3 text-sm text-primary cursor-pointer;
+}
+
+.form-switch input {
+	@apply h-5 w-9 shrink-0 appearance-none rounded-full cursor-pointer transition-[background-color,background-position]
+	focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring;
+
+	/* Track in text-muted, knob in surface; on: track primary, knob on-primary */
+	background-color: var(--text-muted);
+	background-image: radial-gradient(circle, var(--surface) 0 7px, transparent 7.5px);
+	background-size: 20px 20px;
+	background-repeat: no-repeat;
+	background-position: left center;
+}
+
+.form-switch input:checked {
+	background-color: var(--primary);
+	background-image: radial-gradient(circle, var(--on-primary) 0 7px, transparent 7.5px);
+	background-position: right center;
+}
+
+.form-switch:has(input:disabled) {
+	@apply opacity-50 cursor-not-allowed;
+}
+
+.form-switch input:disabled {
+	@apply cursor-not-allowed;
+}
+
+/* File and range */
+.form-file {
+	@apply block w-full text-sm text-secondary cursor-pointer
+	file:mr-3 file:h-10 file:px-4 file:rounded-lg file:border file:border-strong
+	file:bg-surface-raised file:text-sm file:font-semibold file:text-primary file:cursor-pointer
+	hover:file:bg-surface-muted
+	focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring focus-visible:rounded-lg;
+}
+
+.form-range {
+	@apply w-full accent-primary cursor-pointer;
+}
+
+/* Input group: addons before/after a control, e.g. "Rp" or ".com" */
+.input-group {
+	@apply flex items-stretch;
+}
+
+.input-group > .form-control {
+	@apply min-w-0 rounded-none first:rounded-l-lg last:rounded-r-lg focus:z-10;
+}
+
+.input-addon {
+	@apply flex items-center shrink-0 px-3 border border-strong bg-surface text-sm text-muted
+	first:rounded-l-lg first:border-r-0 last:rounded-r-lg last:border-l-0;
+}
+
+/* Input with an icon inside, on the left */
+.input-icon {
+	@apply relative;
+}
+
+.input-icon > .icon {
+	@apply absolute left-3 top-1/2 -translate-y-1/2 text-muted pointer-events-none;
+}
+
+.input-icon > .form-control {
+	@apply pl-9;
+}
+
+/* Fieldset */
+.form-fieldset {
+	@apply rounded-xl border p-5 space-y-4;
+}
+
+.form-fieldset legend {
+	@apply px-1.5 -ml-1.5 text-sm font-semibold text-primary;
+}
+
+/* Layout: fields stacked with even spacing */
+.form-stack {
+	@apply flex flex-col gap-5;
+}
+
+/* Layout: responsive columns; form-span-full makes a field take the whole row */
+.form-grid {
+	@apply grid gap-5 sm:grid-cols-2;
+}
+
+.form-grid-3 {
+	@apply lg:grid-cols-3;
+}
+
+.form-span-full {
+	@apply sm:col-span-full;
+}
+
+/* Layout: label beside the control from md up; hints and errors line up under the control */
+.form-horizontal {
+	@apply flex flex-col gap-5;
+}
+
+.form-horizontal > .form-group {
+	@apply md:grid md:grid-cols-[12rem_minmax(0,1fr)] md:items-start md:gap-x-6 md:gap-y-1.5;
+}
+
+.form-horizontal > .form-group > .form-label {
+	@apply md:pt-2.5;
+}
+
+.form-horizontal > .form-group > :not(.form-label) {
+	@apply md:col-start-2;
+}
+
+/* Layout: fields in one row that wraps, e.g. a filter bar above a table */
+.form-inline {
+	@apply flex flex-wrap items-end gap-3;
+}
+
+.form-inline > .form-group {
+	@apply min-w-40 flex-1;
+}
+
+/* Layout: settings page section, description on the left and fields on the right */
+.form-section {
+	@apply grid gap-x-8 gap-y-4 lg:grid-cols-[18rem_minmax(0,1fr)];
+}
+
+.form-section-title {
+	@apply text-base font-semibold text-primary;
+}
+
+.form-section-description {
+	@apply mt-1 text-sm text-muted;
+}
+
+/* Buttons at the end of a form */
+.form-actions {
+	@apply flex flex-wrap items-center justify-end gap-3;
+}

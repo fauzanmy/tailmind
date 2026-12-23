@@ -1,0 +1,175 @@
+---
+title: Cards
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set stats = [
+	{ label: "Revenue",       value: "Rp 48,2 jt", change: "+12,5%", status: "success", icon: "bar-chart" },
+	{ label: "Orders",        value: "1.284",      change: "+4,1%",  status: "success", icon: "archive" },
+	{ label: "Open tickets",  value: "37",         change: "+8",     status: "warning", icon: "envelope" },
+	{ label: "Refunds",       value: "Rp 1,9 jt",  change: "−2,3%",  status: "danger",  icon: "file" }
+] -%}
+
+{%- set links = [
+	{ title: "Documentation", text: "Guides for layout, tokens and components.", icon: "book",        href: "/docs/" },
+	{ title: "Changelog",     text: "What changed in each Tailmind release.",    icon: "file-earmark-text", href: "/changelog/" },
+	{ title: "Account",       text: "Profile, password and notification settings.", icon: "person",   href: "/account/profile/" }
+] -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Basic</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">card</code> uses <code class="font-mono">bg-surface</code> with the default <code class="font-mono">border</code>. Header, body and footer are all optional.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-2">
+			<article class="card">
+				<header class="card-header">
+					<div>
+						<h3 class="card-title">Team members</h3>
+						<p class="card-subtitle">5 of 10 seats used</p>
+					</div>
+					<span class="badge badge-primary">Pro plan</span>
+				</header>
+				<div class="card-body">
+					<p>Invite people to work on this dashboard with you. New members get read-only access until you change their role.</p>
+				</div>
+				<footer class="card-footer">
+					<button class="btn btn-neutral btn-ghost btn-sm" type="button">Manage roles</button>
+					<button class="btn btn-primary btn-sm ml-auto" type="button">{{ icon("envelope") }} Invite</button>
+				</footer>
+			</article>
+
+			<article class="card">
+				<div class="card-body">
+					<h3 class="card-title">Body only</h3>
+					<p class="mt-2">A card can be just a body. Use it for short blocks of content, like a note or a summary.</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Surfaces</h2>
+			<p class="mt-1 text-sm text-muted">Pick the surface by role. In dark mode depth comes from brightness: <code class="font-mono">bg</code> → <code class="font-mono">surface</code> → <code class="font-mono">surface-raised</code>.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-3">
+			<article class="card">
+				<div class="card-body">
+					<h3 class="card-title">card</h3>
+					<p class="mt-2"><code class="font-mono">bg-surface</code>. The default for content on the page.</p>
+				</div>
+			</article>
+			<article class="card card-muted">
+				<div class="card-body">
+					<h3 class="card-title">card-muted</h3>
+					<p class="mt-2"><code class="font-mono">bg-surface-muted</code>. Secondary content: tips, empty states, side info.</p>
+				</div>
+			</article>
+			<article class="card card-raised">
+				<div class="card-body">
+					<h3 class="card-title">card-raised</h3>
+					<p class="mt-2"><code class="font-mono">bg-surface-raised</code> with a shadow. Content that floats: a pinned panel, a popover-like card.</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Stat cards</h2>
+			<p class="mt-1 text-sm text-muted">A body-only card with a badge for the trend. The badge text says the change, so the color is not the only signal.</p>
+		</header>
+		<div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+			{%- for s in stats %}
+			<article class="card">
+				<div class="card-body space-y-3">
+					<div class="flex items-center justify-between">
+						<h3 class="text-sm font-medium text-muted">{{ s.label }}</h3>
+						<span class="flex size-9 items-center justify-center rounded-lg bg-primary-subtle text-link">{{ icon(s.icon, "size-5") }}</span>
+					</div>
+					<p class="text-2xl font-bold text-primary">{{ s.value }}</p>
+					<p class="flex items-center gap-2 text-xs text-muted">
+						<span class="badge badge-{{ s.status }}">{{ s.change }}</span> vs last month
+					</p>
+				</div>
+			</article>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">With media</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">card-media</code> holds an image (<code class="font-mono">&lt;img&gt;</code> is cropped to fill) or an illustration.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+			<article class="card">
+				<div class="card-media">{{ icon("image", "size-10") }}</div>
+				<header class="card-header">
+					<h3 class="card-title">Product photos</h3>
+					<span class="badge badge-success"><span class="badge-dot"></span>Published</span>
+				</header>
+				<div class="card-body">
+					<p>24 images, last updated 2 days ago.</p>
+				</div>
+				<footer class="card-footer">
+					<button class="btn btn-neutral btn-sm" type="button">Edit</button>
+					<button class="btn btn-danger btn-ghost btn-sm ml-auto" type="button">Unpublish</button>
+				</footer>
+			</article>
+
+			<article class="card">
+				<div class="card-media bg-primary-subtle text-link">{{ icon("bar-chart", "size-10") }}</div>
+				<header class="card-header">
+					<h3 class="card-title">Monthly report</h3>
+					<span class="badge badge-warning"><span class="badge-dot"></span>Draft</span>
+				</header>
+				<div class="card-body">
+					<p>Sales, refunds and new customers for December.</p>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Clickable</h2>
+			<p class="mt-1 text-sm text-muted">Add <code class="font-mono">card-link</code>: the card's one link covers the whole card, with hover and focus states. Don't put other buttons or links inside.</p>
+		</header>
+		<div class="grid gap-6 md:grid-cols-3">
+			{%- for l in links %}
+			<article class="card card-link">
+				<div class="card-body flex items-start gap-4">
+					<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-secondary">{{ icon(l.icon, "size-5") }}</span>
+					<div>
+						<h3 class="card-title"><a href="{{ l.href }}">{{ l.title }}</a></h3>
+						<p class="mt-1">{{ l.text }}</p>
+					</div>
+				</div>
+			</article>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;article class="card"&gt;
+  &lt;header class="card-header"&gt;
+    &lt;h3 class="card-title"&gt;Revenue&lt;/h3&gt;
+    &lt;p class="card-subtitle"&gt;Last 30 days&lt;/p&gt;
+  &lt;/header&gt;
+  &lt;div class="card-body"&gt;…&lt;/div&gt;
+  &lt;footer class="card-footer"&gt;…&lt;/footer&gt;
+&lt;/article&gt;</code></pre>
+		<p class="text-sm text-muted">
+			Parts: <code class="font-mono">card-header</code>, <code class="font-mono">card-title</code>, <code class="font-mono">card-subtitle</code>, <code class="font-mono">card-body</code>, <code class="font-mono">card-footer</code>, <code class="font-mono">card-media</code>.
+			Surface: <code class="font-mono">card-muted</code>, <code class="font-mono">card-raised</code>. Clickable: <code class="font-mono">card-link</code>.
+		</p>
+	</section>
+
+</div>

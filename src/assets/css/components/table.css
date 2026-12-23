@@ -1,0 +1,102 @@
+/**
+ * Table: data table on the surface tokens. Style a plain <table> by wrapping it in .table-wrap.
+ *
+ *   <div class="table-wrap table-hover">
+ *     <table>
+ *       <caption>Recent orders</caption>
+ *       <thead><tr><th scope="col">Order</th><th scope="col" class="text-right">Total</th></tr></thead>
+ *       <tbody><tr><td>#1042</td><td class="text-right">Rp 1.250.000</td></tr></tbody>
+ *     </table>
+ *   </div>
+ *
+ * The wrapper scrolls sideways on small screens and holds the border and rounded corners.
+ * Variants on the wrapper: table-striped, table-hover, table-compact, table-bordered, table-sticky.
+ * Rows: aria-selected="true" marks a selected row (set by table-select.js from row checkboxes).
+ *
+ * The class names avoid Tailwind's own table utilities (table, table-caption, table-row, …).
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.table-wrap {
+	@apply w-full overflow-x-auto rounded-xl border bg-surface;
+}
+
+.table-wrap table {
+	@apply w-full border-collapse text-left text-sm text-primary;
+}
+
+.table-wrap caption {
+	@apply px-4 py-3 text-left text-sm font-semibold text-primary border-b;
+}
+
+.table-wrap thead th {
+	@apply bg-surface-muted px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-secondary whitespace-nowrap;
+}
+
+.table-wrap td,
+.table-wrap tbody th {
+	@apply px-4 py-3 align-middle;
+}
+
+.table-wrap tbody th {
+	@apply font-semibold;
+}
+
+.table-wrap tbody tr + tr,
+.table-wrap tfoot tr {
+	@apply border-t;
+}
+
+.table-wrap tfoot td,
+.table-wrap tfoot th {
+	@apply bg-surface-muted px-4 py-3 font-semibold;
+}
+
+/* Secondary text in a cell, e.g. an email under a name */
+.table-wrap .cell-muted {
+	@apply text-muted;
+}
+
+/* Selected row */
+.table-wrap tr[aria-selected="true"] {
+	@apply bg-selected;
+}
+
+/* Variants */
+.table-striped tbody tr:nth-child(even):not([aria-selected="true"]) {
+	@apply bg-surface-muted/60;
+}
+
+.table-hover tbody tr:hover {
+	background-image: linear-gradient(var(--hover-overlay), var(--hover-overlay));
+}
+
+.table-compact thead th {
+	@apply py-2;
+}
+
+.table-compact td,
+.table-compact tbody th,
+.table-compact tfoot td {
+	@apply px-3 py-1.5;
+}
+
+.table-bordered :is(th, td) + :is(th, td) {
+	@apply border-l;
+}
+
+/* Sticky header: give the wrapper a max height (e.g. max-h-80) and the header stays in view */
+.table-sticky {
+	@apply overflow-y-auto;
+}
+
+.table-sticky thead th {
+	@apply sticky top-0 z-10;
+}
+
+/* Empty state row: <tr><td class="table-empty" colspan="4">No orders yet.</td></tr> */
+.table-wrap .table-empty {
+	@apply py-10 text-center text-muted;
+}

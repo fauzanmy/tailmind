@@ -1,0 +1,87 @@
+/**
+ * Badge: short label for a status, category or count.
+ *
+ *   <span class="badge badge-success">Active</span>
+ *   <span class="badge badge-solid badge-danger">Overdue</span>
+ *   <span class="badge badge-warning"><span class="badge-dot"></span>Pending</span>
+ *
+ * Color: badge-neutral (default), badge-primary, badge-success, badge-info, badge-warning, badge-danger.
+ * Default style is subtle (tinted background); add badge-solid for a solid fill.
+ *
+ * Counter on an icon button (position it with utilities):
+ *   <span class="badge-count absolute right-0 top-0">12</span>
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.badge {
+	@apply inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5
+	text-xs font-medium leading-5 whitespace-nowrap
+	bg-surface-muted text-secondary;
+}
+
+.badge-dot {
+	@apply size-1.5 shrink-0 rounded-full bg-current;
+}
+
+/* Subtle: tinted background with the readable color */
+.badge-neutral {
+	@apply bg-surface-muted text-secondary;
+}
+
+.badge-primary {
+	@apply bg-primary-subtle text-link border-primary/30;
+}
+
+.badge-success {
+	@apply bg-success-subtle text-success border-success/30;
+}
+
+.badge-info {
+	@apply bg-info-subtle text-info border-info/30;
+}
+
+.badge-warning {
+	@apply bg-warning-subtle text-warning border-warning/40;
+}
+
+.badge-danger {
+	@apply bg-danger-subtle text-danger border-danger/30;
+}
+
+/* Solid: fill with its on- text color */
+.badge-solid {
+	@apply border-transparent;
+}
+
+.badge-solid.badge-neutral {
+	background-color: var(--text-secondary);
+	color: var(--surface);
+}
+
+.badge-solid.badge-primary {
+	@apply bg-primary text-on-primary;
+}
+
+.badge-solid.badge-success {
+	@apply bg-success text-on-success;
+}
+
+.badge-solid.badge-info {
+	@apply bg-info text-on-info;
+}
+
+.badge-solid.badge-warning {
+	@apply bg-warning text-on-warning;
+}
+
+.badge-solid.badge-danger {
+	@apply bg-danger text-on-danger;
+}
+
+/* Counter: small round number, e.g. unread notifications */
+.badge-count {
+	@apply min-w-4 h-4 px-1 flex items-center justify-center rounded-full
+	bg-danger text-[8px] text-on-danger leading-none;
+}

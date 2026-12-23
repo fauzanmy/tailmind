@@ -1,0 +1,111 @@
+---
+title: Alerts
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set statuses = [
+	{ name: "success", icon: "check-circle",         title: "Changes saved",      text: "Your profile has been updated." },
+	{ name: "info",    icon: "info-circle",          title: "New version",        text: "Tailmind 0.2 is available. See the changelog for details." },
+	{ name: "warning", icon: "exclamation-triangle", title: "Storage almost full", text: "You have used 90% of your storage. Remove old files to free up space." },
+	{ name: "danger",  icon: "x-circle",             title: "Payment failed",     text: "We could not charge your card. Check the card details and try again." }
+] -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Subtle</h2>
+			<p class="mt-1 text-sm text-muted">Default style: <code class="font-mono">bg-&lt;status&gt;-subtle</code> with the icon and title in <code class="font-mono">text-&lt;status&gt;</code>.</p>
+		</header>
+		{%- for s in statuses %}
+		<div class="alert alert-{{ s.name }}" role="{{ 'alert' if s.name == 'danger' else 'status' }}">
+			{{ icon(s.icon, "alert-icon") }}
+			<div class="alert-body">
+				<p><span class="alert-title">{{ s.title }}.</span> {{ s.text }}</p>
+			</div>
+		</div>
+		{%- endfor %}
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Solid</h2>
+			<p class="mt-1 text-sm text-muted">Add <code class="font-mono">alert-solid</code>: <code class="font-mono">bg-&lt;status&gt;</code> with <code class="font-mono">text-on-&lt;status&gt;</code>. Use it for messages that must stand out.</p>
+		</header>
+		{%- for s in statuses %}
+		<div class="alert alert-solid alert-{{ s.name }}" role="{{ 'alert' if s.name == 'danger' else 'status' }}">
+			{{ icon(s.icon, "alert-icon") }}
+			<div class="alert-body">
+				<p><span class="alert-title">{{ s.title }}.</span> {{ s.text }}</p>
+			</div>
+		</div>
+		{%- endfor %}
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">With title and description</h2>
+			<p class="mt-1 text-sm text-muted">Put the title in its own <code class="font-mono">alert-title</code> line for longer messages.</p>
+		</header>
+		<div class="alert alert-warning" role="status">
+			{{ icon("exclamation-triangle", "alert-icon") }}
+			<div class="alert-body">
+				<p class="alert-title">Your trial ends in 3 days</p>
+				<p>After the trial, the dashboard switches to read-only. Choose a plan to keep adding data.</p>
+				<ul class="list-disc pl-5">
+					<li>Your data stays available</li>
+					<li>You can upgrade at any time</li>
+				</ul>
+			</div>
+		</div>
+		<div class="alert alert-solid alert-info" role="status">
+			{{ icon("info-circle", "alert-icon") }}
+			<div class="alert-body">
+				<p class="alert-title">Scheduled maintenance</p>
+				<p>The service will be unavailable on Sunday from 01:00 to 03:00.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Dismissible</h2>
+			<p class="mt-1 text-sm text-muted">Add an <code class="font-mono">alert-close</code> button. Clicking it removes the alert. Reload the page to see them again.</p>
+		</header>
+		<div class="alert alert-success" role="status">
+			{{ icon("check-circle", "alert-icon") }}
+			<div class="alert-body">
+				<p><span class="alert-title">Invitation sent.</span> We emailed the new team member a sign-up link.</p>
+			</div>
+			<button class="alert-close" type="button" aria-label="Close">{{ icon("x-lg") }}</button>
+		</div>
+		<div class="alert alert-solid alert-danger" role="alert">
+			{{ icon("x-circle", "alert-icon") }}
+			<div class="alert-body">
+				<p><span class="alert-title">Upload failed.</span> The file is larger than 10 MB.</p>
+			</div>
+			<button class="alert-close" type="button" aria-label="Close">{{ icon("x-lg") }}</button>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>{% raw %}{% from "macros/icon.njk" import icon %}
+
+&lt;div class="alert alert-success" role="status"&gt;
+  {{ icon("check-circle", "alert-icon") }}
+  &lt;div class="alert-body"&gt;
+    &lt;p class="alert-title"&gt;Changes saved&lt;/p&gt;
+    &lt;p&gt;Your profile has been updated.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;button class="alert-close" type="button" aria-label="Close"&gt;{{ icon("x-lg") }}&lt;/button&gt;
+&lt;/div&gt;{% endraw %}</code></pre>
+		<p class="text-sm text-muted">
+			Status: <code class="font-mono">alert-success</code>, <code class="font-mono">alert-info</code>, <code class="font-mono">alert-warning</code>, <code class="font-mono">alert-danger</code>.
+			Use <code class="font-mono">role="alert"</code> only for urgent errors; use <code class="font-mono">role="status"</code> for everything else.
+		</p>
+	</section>
+
+</div>

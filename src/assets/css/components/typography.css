@@ -1,0 +1,18 @@
+/**
+ * Text styles for page titles and headings.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.page-title {
+	@apply text-xl font-bold;
+}
+
+.page-subtitle {
+	@apply text-lg font-semibold;
+}
+
+.section-heading {
+	@apply text-lg font-bold;
+}

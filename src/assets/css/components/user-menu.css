@@ -1,0 +1,15 @@
+/**
+ * User menu: account info (avatar, name, role) at the top of the account dropdown.
+ * Use it with dropdown-header; the menu items are dropdown-item (see dropdown.css).
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.user-menu-info {
+	@apply flex items-center gap-2 p-4;
+}
+
+.user-menu-info img {
+	@apply size-14 rounded-full;
+}

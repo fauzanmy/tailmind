@@ -1,0 +1,241 @@
+---
+title: Form Layouts
+---
+{% from "macros/icon.njk" import icon %}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Stacked</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-stack</code>: one field per row with even spacing. Use it for short forms such as sign-in, in a <code class="font-mono">card</code> on <code class="font-mono">bg-surface</code>.</p>
+		</header>
+		<div class="card max-w-md">
+			<div class="card-body">
+				<form class="form-stack" action="#" onsubmit="return false">
+					<div class="form-group">
+						<label class="form-label" for="fl-signin-email">Email</label>
+						<input class="form-control" id="fl-signin-email" type="email" autocomplete="email" placeholder="name@example.com">
+					</div>
+					<div class="form-group">
+						<div class="flex items-center justify-between">
+							<label class="form-label" for="fl-signin-password">Password</label>
+							<a class="text-xs text-link hover:underline" href="/auth/forgot-password/">Forgot password?</a>
+						</div>
+						<input class="form-control" id="fl-signin-password" type="password" autocomplete="current-password">
+					</div>
+					<label class="form-check"><input type="checkbox"> Keep me signed in</label>
+					<button class="btn btn-primary w-full" type="submit">Sign in</button>
+				</form>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Grid</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-grid</code>: two columns from <code class="font-mono">sm</code>, three with <code class="font-mono">form-grid-3</code>. <code class="font-mono">form-span-full</code> makes a field take the whole row. The buttons go in the <code class="font-mono">card-footer</code> on <code class="font-mono">bg-surface-muted</code>.</p>
+		</header>
+		<form class="card" action="#" onsubmit="return false">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">New customer</h3>
+					<p class="card-subtitle">Fields marked optional can be filled in later.</p>
+				</div>
+			</header>
+			<div class="card-body">
+				<div class="form-grid form-grid-3">
+					<div class="form-group">
+						<label class="form-label" for="fl-first">First name</label>
+						<input class="form-control" id="fl-first" type="text" autocomplete="given-name">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-last">Last name</label>
+						<input class="form-control" id="fl-last" type="text" autocomplete="family-name">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-type">Customer type</label>
+						<select class="form-control" id="fl-type">
+							<option>Individual</option>
+							<option>Business</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-email">Email</label>
+						<input class="form-control" id="fl-email" type="email" autocomplete="email">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-phone">Phone</label>
+						<input class="form-control" id="fl-phone" type="tel" autocomplete="tel">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-npwp">Tax number <span class="form-optional">(optional)</span></label>
+						<input class="form-control" id="fl-npwp" type="text" inputmode="numeric">
+					</div>
+					<div class="form-group form-span-full">
+						<label class="form-label" for="fl-address">Address</label>
+						<textarea class="form-control" id="fl-address" rows="2" autocomplete="street-address"></textarea>
+					</div>
+				</div>
+			</div>
+			<footer class="card-footer form-actions">
+				<button class="btn btn-neutral" type="reset">Clear</button>
+				<button class="btn btn-primary" type="submit">Save customer</button>
+			</footer>
+		</form>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Horizontal</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-horizontal</code>: the label sits beside the control from <code class="font-mono">md</code>, and hints and errors line up under the control. On small screens the fields stack.</p>
+		</header>
+		<form class="card" action="#" onsubmit="return false">
+			<div class="card-body">
+				<div class="form-horizontal">
+					<div class="form-group">
+						<label class="form-label" for="fl-store">Store name</label>
+						<input class="form-control" id="fl-store" type="text" value="Toko Rina">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-url">Store address</label>
+						<div class="input-group">
+							<span class="input-addon">tailmind.app/</span>
+							<input class="form-control" id="fl-url" type="text" value="toko-rina" aria-describedby="fl-url-hint">
+						</div>
+						<p class="form-hint" id="fl-url-hint">Letters, numbers and hyphens only.</p>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-currency">Currency</label>
+						<select class="form-control" id="fl-currency">
+							<option selected>IDR — Indonesian Rupiah</option>
+							<option>USD — US Dollar</option>
+							<option>SGD — Singapore Dollar</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="fl-contact">Support email</label>
+						<input class="form-control" id="fl-contact" type="email" value="halo@toko" aria-invalid="true" aria-describedby="fl-contact-error">
+						<p class="form-error" id="fl-contact-error">{{ icon("x-circle") }} Enter a full email address, e.g. halo@tokorina.com.</p>
+					</div>
+					<div class="form-group">
+						<span class="form-label" id="fl-open-label">Open for orders</span>
+						<label class="form-switch md:pt-2"><input type="checkbox" role="switch" checked aria-describedby="fl-open-label"> Customers can place orders</label>
+					</div>
+				</div>
+			</div>
+			<footer class="card-footer form-actions">
+				<button class="btn btn-neutral" type="reset">Cancel</button>
+				<button class="btn btn-primary" type="submit">Save changes</button>
+			</footer>
+		</form>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Inline</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-inline</code>: fields in one row that wraps on small screens. Use it as a filter bar above a table, on <code class="font-mono">bg-surface-muted</code>.</p>
+		</header>
+		<form class="form-inline rounded-xl border bg-surface-muted p-4" action="#" onsubmit="return false" role="search" aria-label="Filter orders">
+			<div class="form-group grow-[2]">
+				<label class="form-label" for="fl-q">Search</label>
+				<div class="input-icon">
+					{{ icon("search") }}
+					<input class="form-control bg-surface" id="fl-q" type="search" placeholder="Order number or customer">
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fl-status">Status</label>
+				<select class="form-control bg-surface" id="fl-status">
+					<option>All</option>
+					<option>Paid</option>
+					<option>Awaiting payment</option>
+					<option>Shipped</option>
+					<option>Cancelled</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="fl-from">From</label>
+				<input class="form-control bg-surface" id="fl-from" type="date">
+			</div>
+			<div class="flex gap-2">
+				<button class="btn btn-neutral btn-ghost h-10" type="reset">Reset</button>
+				<button class="btn btn-primary h-10" type="submit">Apply</button>
+			</div>
+		</form>
+		<p class="text-sm text-muted">On a <code class="font-mono">bg-surface-muted</code> bar, give the controls <code class="font-mono">bg-surface</code> so they stand out from it.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Settings sections</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">form-section</code>: a title and description on the left, the fields in a card on the right. On smaller screens the description goes on top.</p>
+		</header>
+		<form class="space-y-8" action="#" onsubmit="return false">
+			<div class="form-section">
+				<div>
+					<h3 class="form-section-title">Profile</h3>
+					<p class="form-section-description">Shown to other members of your team.</p>
+				</div>
+				<div class="card">
+					<div class="card-body">
+						<div class="form-grid">
+							<div class="form-group">
+								<label class="form-label" for="fl-p-name">Display name</label>
+								<input class="form-control" id="fl-p-name" type="text" value="Rina">
+							</div>
+							<div class="form-group">
+								<label class="form-label" for="fl-p-role">Job title <span class="form-optional">(optional)</span></label>
+								<input class="form-control" id="fl-p-role" type="text">
+							</div>
+							<div class="form-group form-span-full">
+								<label class="form-label" for="fl-p-bio">Bio</label>
+								<textarea class="form-control" id="fl-p-bio" rows="3" aria-describedby="fl-p-bio-hint"></textarea>
+								<p class="form-hint" id="fl-p-bio-hint">Up to 160 characters.</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="form-section border-t pt-8">
+				<div>
+					<h3 class="form-section-title">Notifications</h3>
+					<p class="form-section-description">Choose what we email you about. Security alerts are always sent.</p>
+				</div>
+				<div class="card">
+					<div class="card-body space-y-4">
+						<label class="form-switch"><input type="checkbox" role="switch" checked> New orders</label>
+						<label class="form-switch"><input type="checkbox" role="switch" checked> Weekly summary</label>
+						<label class="form-switch"><input type="checkbox" role="switch"> Product news</label>
+					</div>
+				</div>
+			</div>
+
+			<div class="form-actions border-t pt-6">
+				<button class="btn btn-neutral" type="reset">Discard</button>
+				<button class="btn btn-primary" type="submit">Save settings</button>
+			</div>
+		</form>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;form class="form-grid"&gt;
+  &lt;div class="form-group"&gt;…&lt;/div&gt;
+  &lt;div class="form-group"&gt;…&lt;/div&gt;
+  &lt;div class="form-group form-span-full"&gt;…&lt;/div&gt;
+  &lt;div class="form-actions form-span-full"&gt;
+    &lt;button class="btn btn-neutral" type="reset"&gt;Cancel&lt;/button&gt;
+    &lt;button class="btn btn-primary" type="submit"&gt;Save&lt;/button&gt;
+  &lt;/div&gt;
+&lt;/form&gt;</code></pre>
+		<p class="text-sm text-muted">
+			Layout: <code class="font-mono">form-stack</code>, <code class="font-mono">form-grid</code> (+ <code class="font-mono">form-grid-3</code>, <code class="font-mono">form-span-full</code>), <code class="font-mono">form-horizontal</code>, <code class="font-mono">form-inline</code>, <code class="font-mono">form-section</code> (+ <code class="font-mono">form-section-title</code>, <code class="font-mono">form-section-description</code>), <code class="font-mono">form-actions</code>.
+			Fields and controls: see <a class="text-link hover:underline" href="/forms/elements/">Form Elements</a>.
+		</p>
+	</section>
+
+</div>

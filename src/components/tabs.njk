@@ -1,0 +1,132 @@
+---
+title: Tabs
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set accountTabs = [
+	{ key: "profile",  label: "Profile",       icon: "person",      text: "Your name, photo and contact details. These are shown to other members of the team." },
+	{ key: "security", label: "Security",      icon: "shield-lock", text: "Change your password and turn on two-step verification for this account." },
+	{ key: "inbox",    label: "Notifications", icon: "envelope",    count: 3, text: "Choose which emails you get: mentions, weekly summary and product news." },
+	{ key: "billing",  label: "Billing",       icon: "file",        disabled: true, text: "" }
+] -%}
+
+{#- One tab set. prefix keeps ids unique; cls adds a style; vertical sets aria-orientation. -#}
+{%- macro tabset(prefix, cls = "", label = "Account settings", vertical = false, icons = false) -%}
+<div class="tabs{% if cls %} {{ cls }}{% endif %}">
+	<div class="tab-list" role="tablist" aria-label="{{ label }}"{% if vertical %} aria-orientation="vertical"{% endif %}>
+		{%- for t in accountTabs %}
+		<button class="tab" type="button" role="tab" id="{{ prefix }}-tab-{{ t.key }}"{% if not t.disabled %} aria-controls="{{ prefix }}-panel-{{ t.key }}"{% endif %} aria-selected="{{ 'true' if loop.first else 'false' }}"{% if t.disabled %} disabled{% endif %}>
+			{%- if icons %}{{ icon(t.icon) }}{% endif %}
+			{{ t.label }}
+			{%- if t.count %} <span class="badge badge-primary">{{ t.count }}</span>{% endif %}
+		</button>
+		{%- endfor %}
+	</div>
+	{%- for t in accountTabs %}{% if not t.disabled %}
+	<div class="tab-panel{% if not loop.first %} hidden{% endif %}" role="tabpanel" id="{{ prefix }}-panel-{{ t.key }}" aria-labelledby="{{ prefix }}-tab-{{ t.key }}">
+		<h3 class="font-semibold text-primary">{{ t.label }}</h3>
+		<p class="mt-1">{{ t.text }}</p>
+	</div>
+	{%- endif %}{% endfor %}
+</div>
+{%- endmacro -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Underline</h2>
+			<p class="mt-1 text-sm text-muted">Default style. The active tab gets <code class="font-mono">text-link</code> with a <code class="font-mono">border-primary</code> line on the <code class="font-mono">border</code> divider. Use it for sections of a page.</p>
+		</header>
+		{{ tabset("underline") }}
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">With icons and counts</h2>
+			<p class="mt-1 text-sm text-muted">Put an <code class="font-mono">icon()</code> or a <code class="font-mono">badge</code> inside the tab. Billing is <code class="font-mono">disabled</code>: it shows in <code class="font-mono">text-disabled</code> and the arrow keys skip it.</p>
+		</header>
+		{{ tabset("icons", icons = true) }}
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Pills</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">tabs-pills</code>: the active tab is filled with <code class="font-mono">bg-primary-subtle</code>. Use it for filters above a list.</p>
+		</header>
+		{{ tabset("pills", "tabs-pills", icons = true) }}
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Boxed</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">tabs-boxed</code>: tabs in a <code class="font-mono">bg-surface-muted</code> track, the active one on <code class="font-mono">bg-surface-raised</code>. Use it to switch views of the same data.</p>
+		</header>
+		<div class="tabs tabs-boxed">
+			<div class="tab-list" role="tablist" aria-label="Report period">
+				<button class="tab" type="button" role="tab" id="boxed-tab-day" aria-controls="boxed-panel-day" aria-selected="false">Day</button>
+				<button class="tab" type="button" role="tab" id="boxed-tab-week" aria-controls="boxed-panel-week" aria-selected="true">Week</button>
+				<button class="tab" type="button" role="tab" id="boxed-tab-month" aria-controls="boxed-panel-month" aria-selected="false">Month</button>
+				<button class="tab" type="button" role="tab" id="boxed-tab-year" aria-controls="boxed-panel-year" aria-selected="false">Year</button>
+			</div>
+			<div class="tab-panel hidden" role="tabpanel" id="boxed-panel-day" aria-labelledby="boxed-tab-day"><p>Orders today: <strong class="text-primary">42</strong></p></div>
+			<div class="tab-panel" role="tabpanel" id="boxed-panel-week" aria-labelledby="boxed-tab-week"><p>Orders this week: <strong class="text-primary">318</strong></p></div>
+			<div class="tab-panel hidden" role="tabpanel" id="boxed-panel-month" aria-labelledby="boxed-tab-month"><p>Orders this month: <strong class="text-primary">1.284</strong></p></div>
+			<div class="tab-panel hidden" role="tabpanel" id="boxed-panel-year" aria-labelledby="boxed-tab-year"><p>Orders this year: <strong class="text-primary">14.902</strong></p></div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Vertical</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">tabs-vertical</code> with <code class="font-mono">aria-orientation="vertical"</code>: the tabs sit beside the panel from the <code class="font-mono">md</code> breakpoint, and in a row on small screens. Works with the underline and pills styles.</p>
+		</header>
+		<div class="card">
+			<div class="card-body">
+				{{ tabset("vertical", "tabs-vertical tabs-pills", vertical = true, icons = true) }}
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Keyboard</h2>
+		</header>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Key</th>
+						<th scope="col">Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><td><kbd class="badge font-mono">Tab</kbd></td><td>Move to the active tab, then into its panel. Only the active tab is in the Tab order.</td></tr>
+					<tr><td><kbd class="badge font-mono">←</kbd> <kbd class="badge font-mono">→</kbd></td><td>Previous or next tab, shown right away (wraps around). Vertical lists also take <kbd class="badge font-mono">↑</kbd> <kbd class="badge font-mono">↓</kbd>.</td></tr>
+					<tr><td><kbd class="badge font-mono">Home</kbd> <kbd class="badge font-mono">End</kbd></td><td>First or last tab.</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;div class="tabs"&gt;
+  &lt;div class="tab-list" role="tablist" aria-label="Account"&gt;
+    &lt;button class="tab" type="button" role="tab" id="tab-profile"
+            aria-controls="panel-profile" aria-selected="true"&gt;Profile&lt;/button&gt;
+    &lt;button class="tab" type="button" role="tab" id="tab-security"
+            aria-controls="panel-security" aria-selected="false"&gt;Security&lt;/button&gt;
+  &lt;/div&gt;
+  &lt;div class="tab-panel" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile"&gt;…&lt;/div&gt;
+  &lt;div class="tab-panel hidden" role="tabpanel" id="panel-security" aria-labelledby="tab-security"&gt;…&lt;/div&gt;
+&lt;/div&gt;</code></pre>
+		<p class="text-sm text-muted">
+			Style: underline (default), <code class="font-mono">tabs-pills</code>, <code class="font-mono">tabs-boxed</code>; add <code class="font-mono">tabs-vertical</code> to put the tabs beside the panel.
+			Each tab's <code class="font-mono">aria-controls</code> must match its panel's <code class="font-mono">id</code>. Behaviour comes from <code class="font-mono">tabs.js</code>.
+		</p>
+	</section>
+
+</div>

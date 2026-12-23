@@ -1,0 +1,125 @@
+---
+title: Badges
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set colors = [
+	{ name: "neutral", label: "Draft" },
+	{ name: "primary", label: "New" },
+	{ name: "success", label: "Active" },
+	{ name: "info",    label: "In review" },
+	{ name: "warning", label: "Pending" },
+	{ name: "danger",  label: "Overdue" }
+] -%}
+
+{%- set orders = [
+	{ id: "#1042", customer: "Rina Wulandari", total: "Rp 1.250.000", status: "success", label: "Paid" },
+	{ id: "#1041", customer: "Budi Santoso",   total: "Rp 480.000",   status: "warning", label: "Awaiting payment" },
+	{ id: "#1040", customer: "Sari Dewi",      total: "Rp 2.100.000", status: "info",    label: "Shipped" },
+	{ id: "#1039", customer: "Andi Pratama",   total: "Rp 320.000",   status: "danger",  label: "Cancelled" }
+] -%}
+
+<div class="space-y-10">
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Subtle</h2>
+			<p class="mt-1 text-sm text-muted">Default style: <code class="font-mono">bg-&lt;status&gt;-subtle</code> with <code class="font-mono">text-&lt;status&gt;</code>. Use it in tables and lists.</p>
+		</header>
+		<div class="flex flex-wrap gap-2">
+			{%- for c in colors %}
+			<span class="badge badge-{{ c.name }}">{{ c.label }}</span>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Solid</h2>
+			<p class="mt-1 text-sm text-muted">Add <code class="font-mono">badge-solid</code>: <code class="font-mono">bg-&lt;status&gt;</code> with <code class="font-mono">text-on-&lt;status&gt;</code>. Use it sparingly, for labels that must stand out.</p>
+		</header>
+		<div class="flex flex-wrap gap-2">
+			{%- for c in colors %}
+			<span class="badge badge-solid badge-{{ c.name }}">{{ c.label }}</span>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">With dot</h2>
+			<p class="mt-1 text-sm text-muted">Add <code class="font-mono">&lt;span class="badge-dot"&gt;</code> before the label. The dot takes the badge's text color.</p>
+		</header>
+		<div class="flex flex-wrap gap-2">
+			{%- for c in colors %}
+			<span class="badge badge-{{ c.name }}"><span class="badge-dot"></span>{{ c.label }}</span>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">In a table</h2>
+			<p class="mt-1 text-sm text-muted">Status badges keep the color meaning consistent across pages.</p>
+		</header>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Order</th>
+						<th scope="col">Customer</th>
+						<th scope="col" class="text-right">Total</th>
+						<th scope="col">Status</th>
+					</tr>
+				</thead>
+				<tbody>
+					{%- for o in orders %}
+					<tr>
+						<td class="font-mono">{{ o.id }}</td>
+						<td>{{ o.customer }}</td>
+						<td class="text-right">{{ o.total }}</td>
+						<td><span class="badge badge-{{ o.status }}"><span class="badge-dot"></span>{{ o.label }}</span></td>
+					</tr>
+					{%- endfor %}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Counter</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">badge-count</code> is a small round number. Position it with utilities, as on the notification button in the header.</p>
+		</header>
+		<div class="flex flex-wrap items-center gap-6">
+			<span class="relative inline-flex size-10 items-center justify-center rounded-full bg-surface-muted text-secondary">
+				{{ icon("envelope", "size-5") }}
+				<span class="badge-count absolute right-0 top-0">3</span>
+				<span class="sr-only">3 unread messages</span>
+			</span>
+			<span class="relative inline-flex size-10 items-center justify-center rounded-full bg-surface-muted text-secondary">
+				{{ icon("archive", "size-5") }}
+				<span class="badge-count absolute right-0 top-0">99+</span>
+				<span class="sr-only">More than 99 archived items</span>
+			</span>
+			<span class="inline-flex items-center gap-2 text-sm">
+				Inbox <span class="badge badge-solid badge-primary">24</span>
+			</span>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;span class="badge badge-success"&gt;Active&lt;/span&gt;
+&lt;span class="badge badge-solid badge-danger"&gt;Overdue&lt;/span&gt;
+&lt;span class="badge badge-warning"&gt;&lt;span class="badge-dot"&gt;&lt;/span&gt;Pending&lt;/span&gt;
+&lt;span class="badge-count absolute right-0 top-0"&gt;12&lt;/span&gt;</code></pre>
+		<p class="text-sm text-muted">
+			Color: <code class="font-mono">badge-neutral</code> (default), <code class="font-mono">badge-primary</code>, <code class="font-mono">badge-success</code>, <code class="font-mono">badge-info</code>, <code class="font-mono">badge-warning</code>, <code class="font-mono">badge-danger</code>.
+			Don't rely on color alone: the label text must say the status.
+		</p>
+	</section>
+
+</div>
