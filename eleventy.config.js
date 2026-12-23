@@ -4,11 +4,12 @@
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { compile } from "@tailwindcss/node";
+import { compile, optimize } from "@tailwindcss/node";
 import { Scanner } from "@tailwindcss/oxide";
 
 const CSS_INPUT = "src/assets/css/tailwind.css";
 const CSS_OUTPUT = "assets/css/style.css";
+const CSS_OUTPUT_MIN = "assets/css/style.min.css";
 
 /** Header comment for the compiled stylesheet, from package.json */
 async function cssBanner() {
@@ -22,7 +23,10 @@ async function cssBanner() {
 `;
 }
 
-/** Compile Tailwind the same way @tailwindcss/cli does: compile, scan the sources, build */
+/**
+ * Compile Tailwind the same way @tailwindcss/cli does: compile, scan the sources, build.
+ * Writes style.css (readable) and style.min.css (minified, for production), both with the banner.
+ */
 async function buildCss(outputDir) {
 	const input = path.resolve(CSS_INPUT);
 	const base = path.dirname(input);
@@ -34,9 +38,12 @@ async function buildCss(outputDir) {
 	const scanner = new Scanner({ sources: [...root, ...compiler.sources] });
 	const css = compiler.build(scanner.scan());
 
-	const output = path.join(outputDir, CSS_OUTPUT);
-	await mkdir(path.dirname(output), { recursive: true });
-	await writeFile(output, (await cssBanner()) + css);
+	const min = optimize(css, { file: input, minify: true }).code;
+
+	const banner = await cssBanner();
+	await mkdir(path.join(outputDir, path.dirname(CSS_OUTPUT)), { recursive: true });
+	await writeFile(path.join(outputDir, CSS_OUTPUT), banner + css);
+	await writeFile(path.join(outputDir, CSS_OUTPUT_MIN), banner + min);
 }
 
 export default function (eleventyConfig) {
@@ -52,6 +59,11 @@ export default function (eleventyConfig) {
 		"node_modules/chart.js/dist/chart.umd.min.js": "assets/vendor/chart.js/chart.umd.min.js",
 		"node_modules/chart.js/LICENSE.md": "assets/vendor/chart.js/LICENSE.md",
 	});
+
+	// Stylesheet the pages load: readable style.css on the dev server, style.min.css in a build
+	eleventyConfig.addGlobalData("stylesheet", () =>
+		"/" + (process.env.ELEVENTY_RUN_MODE === "serve" ? CSS_OUTPUT : CSS_OUTPUT_MIN),
+	);
 
 	// Current year, e.g. for the copyright line
 	eleventyConfig.addGlobalData("year", () => new Date().getFullYear());

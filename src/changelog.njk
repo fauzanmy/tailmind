@@ -38,7 +38,8 @@ title: Changelog
 				"Documentation page, including a guide for CodeIgniter 4.",
 				"About, Contact (form and FAQ), License and Changelog pages; the License page reads the LICENSE file at build time.",
 				"404 page with links to popular pages, and a Blank Page to start new pages from.",
-				"README sections listing every component, page, script and third-party project."
+				"README sections listing every component, page, script and third-party project.",
+				"Component and script data in src/_data/components.json and scripts.json: one list for the Documentation tables and the About page counts, updated at build time."
 			],
 			changed: [
 				"Build stack moved from Vite to Eleventy 3 with Nunjucks; Tailwind CSS 4.3 compiled by @tailwindcss/cli.",
@@ -48,13 +49,15 @@ title: Changelog
 				"Sidebar links moved from /page.html to /page/, and the menu is generated from navigation.json.",
 				"Icons come from one Bootstrap Icons SVG sprite through an icon() macro, including the logo.",
 				"Header dropdowns (notifications, account) use dropdown items, so they work with the arrow keys.",
-				"Dashboard and auth layouts share one head partial."
+				"Dashboard and auth layouts share one head partial.",
+				"The About page counts components, pages and scripts at build time instead of using fixed numbers."
 			],
 			fixed: [
 				"Notification badge text now has enough contrast in dark mode.",
 				"Input borders reach 3:1 contrast in light and dark mode.",
 				"Success text is darker in light mode, so it stays readable on hover.",
-				"package.json now states the MIT license, matching the LICENSE file."
+				"package.json now states the MIT license, matching the LICENSE file.",
+				"The README component count now matches the component list (20+)."
 			],
 			removed: [
 				"The blaga and blawu color palettes, replaced by the tokens.",

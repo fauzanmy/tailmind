@@ -2,6 +2,8 @@
 
 Tailmind is a modern admin dashboard template built with Tailwind CSS. It's designed for developers who want a clean, responsive, and easily customizable UI.
 
+**🔗 Live demo: [tailmind.gui.my.id](https://tailmind.gui.my.id/)**
+
 ## 🚀 Key Features
 - ⚡️ Built with Tailwind CSS v4 and Eleventy + Nunjucks; plain HTML, CSS and JavaScript, no framework
 - 🎨 Role-based color tokens: re-brand an app by changing one file
@@ -22,7 +24,7 @@ pnpm build    # production build to _site/
 pnpm preview  # serve the built _site/
 ```
 
-Eleventy compiles Tailwind itself (see `eleventy.config.js`) into `_site/assets/css/style.css`, with the Tailmind header comment (version, author and license from `package.json`). So `pnpm build` and a plain `npx @11ty/eleventy` give the same output.
+Eleventy compiles Tailwind itself (see `eleventy.config.js`) into `_site/assets/css/style.css` (readable) and `style.min.css` (minified, for production), both with the Tailmind header comment (version, author and license from `package.json`). Built pages load `style.min.css`; the dev server loads `style.css`. So `pnpm build` and a plain `npx @11ty/eleventy` give the same output.
 
 ### Deploy (Cloudflare Pages)
 
@@ -39,6 +41,8 @@ src/
 ├── _data/
 │   ├── site.json            # site name, version, language
 │   ├── navigation.json      # sidebar menu (sections, links, groups)
+│   ├── components.json      # component list: Documentation table, About count
+│   ├── scripts.json         # script list: Documentation table, About count
 │   └── license.js           # LICENSE file text, for the License page
 ├── _includes/
 │   ├── layouts/             # base.njk (dashboard), auth.njk (sign-in pages, no sidebar)
@@ -46,7 +50,7 @@ src/
 │   └── macros/icon.njk      # {{ icon("name") }} from the SVG sprite
 ├── assets/
 │   ├── css/
-│   │   ├── tailwind.css     # entry: imports only (compiled by Eleventy into style.css)
+│   │   ├── tailwind.css     # entry: imports only (compiled by Eleventy into style.css + style.min.css)
 │   │   ├── theme/           # fonts, font stacks (tokens.css), color tokens (semantic.css)
 │   │   ├── base/            # element defaults
 │   │   ├── layout/          # dashboard grid, sidebar, header, page blocks, auth layout
@@ -169,6 +173,8 @@ Check new values against WCAG AA (contrast ≥ 4.5:1). Check text tokens, `link`
 
 Every component has a demo page with live examples and its markup. Class names use single hyphens and no prefix; they avoid Tailwind's own utility names.
 
+**Adding a component:** add its CSS file to `src/assets/css/tailwind.css` and an entry to [`src/_data/components.json`](src/_data/components.json) (`name`, `classes`, `js`, `url`). The Documentation page table and the component count on the About page are built from that file. Update the table below by hand.
+
 | Component | CSS file | Main classes | Script | Demo |
 |---|---|---|---|---|
 | Alert | `components/alert.css` | `alert`, `alert-success` … `alert-danger`, `alert-solid`, `alert-close` | `alert-dismiss.js` | `/components/alerts/` |
@@ -218,6 +224,8 @@ Every component has a demo page with live examples and its markup. Class names u
 ## ⚙️ JavaScript
 
 `src/assets/js/main-module.js` is the only script tag; it loads every module below once the page is ready. A module does nothing on a page without its markup, and each uses one delegated listener per event, so elements added later work too. Remove a line from `main-module.js` to leave a feature out.
+
+**Adding a script:** import it in `main-module.js` and add an entry to [`src/_data/scripts.json`](src/_data/scripts.json) (`file`, `does`). The Documentation page table and the script count on the About page are built from that file.
 
 | Module | Turned on by | Does |
 |---|---|---|

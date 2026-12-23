@@ -36,7 +36,7 @@ title: Documentation
 pnpm dev      # Eleventy dev server (rebuilds the CSS on every change)
 pnpm build    # production build into _site/
 pnpm preview  # serve the built _site/</code></pre>
-				<p>Eleventy compiles Tailwind from <code>src/assets/css/tailwind.css</code> into <code>_site/assets/css/style.css</code> on every build (see <code>eleventy.config.js</code>). It also builds the pages and copies scripts, fonts, icons and vendor files (Chart.js) into <code>_site/assets/</code>.</p>
+				<p>Eleventy compiles Tailwind from <code>src/assets/css/tailwind.css</code> into <code>_site/assets/css/style.css</code> and the minified <code>style.min.css</code> on every build. Built pages load <code>style.min.css</code>, the dev server loads <code>style.css</code> (see <code>eleventy.config.js</code>). It also builds the pages and copies scripts, fonts, icons and vendor files (Chart.js) into <code>_site/assets/</code>.</p>
 
 				<h2 id="doc-structure">Project structure</h2>
 				<pre><code>src/
@@ -179,7 +179,7 @@ title: Orders
 @source "../../public/assets/js";
 
 /* …then the same theme, base, layout and component imports as Tailmind's tailwind.css */</code></pre>
-				<p>Build it into the public folder, for example <code>npx @tailwindcss/cli -i resources/css/tailwind.css -o public/assets/css/style.css --minify</code>.</p>
+				<p>Build it into the public folder, for example <code>npx @tailwindcss/cli -i resources/css/tailwind.css -o public/assets/css/style.min.css --minify</code>.</p>
 
 				<h3>3. Layout and pages</h3>
 				<p>Turn <code>layouts/base.njk</code> into a view layout and the partials into view includes:</p>
