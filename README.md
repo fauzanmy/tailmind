@@ -6,7 +6,7 @@ Tailmind is a modern admin dashboard template built with Tailwind CSS. It's desi
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="src/assets/images/dashboard-tailmind-dark.webp">
-  <img src="src/assets/images/dashboard-tailmind-light.webp" alt="Tailmind dashboard: sidebar, stat cards with sparklines, revenue and order status charts" width="1280" height="762">
+  <img src="src/assets/images/dashboard-tailmind-light.webp" alt="Tailmind dashboard: sidebar, stat cards with sparklines, revenue and order status charts" width="100%">
 </picture>
 
 <details>
