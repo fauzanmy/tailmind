@@ -4,6 +4,20 @@ Tailmind is a modern admin dashboard template built with Tailwind CSS. It's desi
 
 **🔗 Live demo: [tailmind.gui.my.id](https://tailmind.gui.my.id/)**
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="src/assets/images/dashboard-tailmind-dark.webp">
+  <img src="src/assets/images/dashboard-tailmind-light.webp" alt="Tailmind dashboard: sidebar, stat cards with sparklines, revenue and order status charts" width="1280" height="762">
+</picture>
+
+<details>
+<summary>Light and dark mode side by side</summary>
+
+| Light | Dark |
+|---|---|
+| ![Tailmind dashboard in light mode](src/assets/images/dashboard-tailmind-light.webp) | ![Tailmind dashboard in dark mode](src/assets/images/dashboard-tailmind-dark.webp) |
+
+</details>
+
 ## 🚀 Key Features
 - ⚡️ Built with Tailwind CSS v4 and Eleventy + Nunjucks; plain HTML, CSS and JavaScript, no framework
 - 🎨 Role-based color tokens: re-brand an app by changing one file
@@ -57,10 +71,10 @@ src/
 │   │   └── components/      # one file per component (see Components below)
 │   ├── fonts/               # self-hosted Roboto (woff2)
 │   ├── icons/icons.svg      # Bootstrap Icons sprite
+│   ├── images/              # favicon.png and the README screenshots
 │   └── js/                  # ES modules (main-module.js → features/, components/, utils/)
 ├── src.11tydata.json        # default layout for all pages
 ├── index.njk, 404.njk, …    # pages (one .njk per sidebar link)
-public/                      # static files copied to the site root
 ```
 
 Vendor files are copied from `node_modules` at build time: Chart.js goes to `_site/assets/vendor/chart.js/` (see `eleventy.config.js`).
@@ -250,8 +264,10 @@ Every component has a demo page with live examples and its markup. Class names u
 | [Tailwind CSS](https://tailwindcss.com) | MIT | Styles and utilities |
 | [Eleventy](https://www.11ty.dev) | MIT | Builds the demo pages (build only) |
 | [Chart.js](https://www.chartjs.org) | MIT | Charts, served from `assets/vendor/chart.js/` |
-| [Bootstrap Icons](https://icons.getbootstrap.com) | MIT | Icon sprite |
+| [Bootstrap Icons](https://icons.getbootstrap.com) | MIT | Icon sprite, and the Tailmind logo: the [wind](https://icons.getbootstrap.com/icons/wind/) icon |
 | [Roboto](https://fonts.google.com/specimen/Roboto) | OFL-1.1 | Self-hosted typeface |
+
+The Tailmind logo and `favicon.png` are the Bootstrap Icons [wind](https://icons.getbootstrap.com/icons/wind/) icon (© The Bootstrap Authors, MIT) on the primary color.
 
 ## 📄 License
 

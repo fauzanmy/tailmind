@@ -48,10 +48,10 @@ async function buildCss(outputDir) {
 
 export default function (eleventyConfig) {
 	// Static assets
-	eleventyConfig.addPassthroughCopy({ public: "/" });
 	eleventyConfig.addPassthroughCopy("src/assets/js");
 	eleventyConfig.addPassthroughCopy("src/assets/fonts");
 	eleventyConfig.addPassthroughCopy("src/assets/icons");
+	eleventyConfig.addPassthroughCopy("src/assets/images");
 
 	// Vendor libraries from node_modules, served from /assets/vendor
 	// Chart.js (MIT): loaded only on pages with charts, by assets/js/components/charts.js
