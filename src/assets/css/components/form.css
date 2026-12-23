@@ -11,7 +11,8 @@
  *           form-error, form-success, form-warning.
  * Controls: form-control on <input>, <select> and <textarea>; form-control-sm / form-control-lg.
  * Choice:   form-check around a checkbox or radio and its label; form-switch for an on/off switch.
- * Other:    form-file, form-range, input-group + input-addon, input-icon, form-fieldset.
+ * Other:    form-file, form-range, input-group + input-addon, input-icon, form-fieldset,
+ *           choice-card (a radio or checkbox shown as a selectable card).
  * States:   disabled and readonly attributes; aria-invalid="true" plus a form-error for errors;
  *           data-valid="true" (green border) plus an optional form-success. form-validation.js sets these.
  * Layout:   form-stack, form-grid, form-horizontal, form-inline, form-section, form-actions.
@@ -255,4 +256,26 @@ select.form-control[multiple] {
 /* Buttons at the end of a form */
 .form-actions {
 	@apply flex flex-wrap items-center justify-end gap-3;
+}
+
+/* Choice card: <label class="choice-card"><input type="radio" …> …content…</label> */
+.choice-card {
+	@apply relative flex cursor-pointer flex-col gap-3 rounded-xl border bg-surface p-3 text-sm text-primary
+	transition-colors hover:border-strong;
+}
+
+.choice-card:has(input:checked) {
+	@apply border-primary bg-primary-subtle;
+}
+
+.choice-card:has(input:focus-visible) {
+	@apply outline-2 outline-offset-2 outline-focus-ring;
+}
+
+.choice-card:has(input:disabled) {
+	@apply cursor-not-allowed opacity-50;
+}
+
+.choice-card input {
+	@apply accent-primary;
 }

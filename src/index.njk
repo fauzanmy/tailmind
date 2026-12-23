@@ -1,3 +1,215 @@
 ---
 title: Dashboard
 ---
+{% from "macros/icon.njk" import icon %}
+
+{%- set stats = [
+	{ id: "dash-spark-revenue", label: "Revenue",      value: "Rp 48,2 jt", change: "+12,5%", note: "vs last month", status: "success", icon: "bar-chart", data: "[31, 34, 33, 38, 36, 41, 40, 44, 43, 48]" },
+	{ id: "dash-spark-orders",  label: "Orders",       value: "1.284",      change: "+4,1%",  note: "vs last month", status: "success", icon: "archive",   data: "[96, 102, 99, 108, 112, 109, 118, 121, 119, 128]" },
+	{ id: "dash-spark-tickets", label: "Open tickets", value: "37",         change: "+8",     note: "since Monday",  status: "warning", icon: "envelope",  data: "[22, 25, 24, 28, 27, 31, 30, 33, 35, 37]" },
+	{ id: "dash-spark-refunds", label: "Refunds",      value: "Rp 1,9 jt",  change: "−2,3%",  note: "vs last month", status: "success", icon: "file",      data: "[2.6, 2.4, 2.5, 2.3, 2.2, 2.3, 2.1, 2.0, 2.0, 1.9]" }
+] -%}
+
+{%- set orders = [
+	{ id: "#1042", name: "Rina Wulandari", initials: "RW", time: "10:12", total: "1.250.000", status: "success", label: "Paid" },
+	{ id: "#1041", name: "Budi Santoso",   initials: "BS", time: "09:40", total: "480.000",   status: "warning", label: "Awaiting payment" },
+	{ id: "#1040", name: "Sari Dewi",      initials: "SD", time: "09:05", total: "2.100.000", status: "info",    label: "Shipped" },
+	{ id: "#1039", name: "Andi Pratama",   initials: "AP", time: "08:47", total: "320.000",   status: "danger",  label: "Cancelled" },
+	{ id: "#1038", name: "Maya Putri",     initials: "MP", time: "08:20", total: "760.000",   status: "success", label: "Paid" }
+] -%}
+
+{%- set products = [
+	{ name: "Kopi Arabika 250 g",  sold: 412, share: 100 },
+	{ name: "French Press 600 ml", sold: 268, share: 65 },
+	{ name: "Teh Melati 100 g",    sold: 231, share: 56 },
+	{ name: "Kopi Robusta 250 g",  sold: 187, share: 45 },
+	{ name: "Cokelat Bubuk 200 g", sold: 104, share: 25 }
+] -%}
+
+<div class="space-y-6">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">Good morning, Jonathan</h2>
+			<p class="page-description">Here's how the store is doing this month.</p>
+		</div>
+		<div class="page-actions">
+			<label class="sr-only" for="dash-range">Period</label>
+			<select class="form-control w-auto" id="dash-range">
+				<option>Last 7 days</option>
+				<option selected>This month</option>
+				<option>Last 3 months</option>
+				<option>This year</option>
+			</select>
+			<button class="btn btn-neutral" type="button">{{ icon("file") }} Export</button>
+			<a class="btn btn-primary" href="/tables/data/">{{ icon("archive") }} View orders</a>
+		</div>
+	</header>
+
+	<div class="alert alert-warning" role="status">
+		{{ icon("exclamation-triangle", "alert-icon") }}
+		<div class="alert-body">
+			<p><span class="alert-title">2 products are low on stock.</span> Teh Melati 100 g (12 left) and French Press 600 ml (9 left). <a class="font-medium underline underline-offset-2" href="/tables/basic/">Check stock</a></p>
+		</div>
+		<button class="alert-close" type="button" aria-label="Dismiss">{{ icon("x-lg") }}</button>
+	</div>
+
+	{#- Stats -#}
+	<section aria-label="Key numbers" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+		{%- for s in stats %}
+		<article class="card">
+			<div class="card-body space-y-3">
+				<div class="flex items-center justify-between">
+					<h3 class="text-sm font-medium text-muted">{{ s.label }}</h3>
+					<span class="flex size-9 items-center justify-center rounded-lg bg-primary-subtle text-link">{{ icon(s.icon, "size-5") }}</span>
+				</div>
+				<p class="text-2xl font-bold text-primary">{{ s.value }}</p>
+				<p class="flex items-center gap-2 text-xs text-muted"><span class="badge badge-{{ s.status }}">{{ s.change }}</span> {{ s.note }}</p>
+				<div class="chart chart-sm">
+					<canvas data-chart="{{ s.id }}" role="img" aria-label="{{ s.label }} over the last 10 weeks, {{ s.change }}"></canvas>
+				</div>
+				<script type="application/json" id="{{ s.id }}">
+					{ "type": "sparkline", "labels": ["W1","W2","W3","W4","W5","W6","W7","W8","W9","W10"],
+					  "datasets": [{ "label": "{{ s.label }}", "data": {{ s.data | safe }}, "color": "{{ s.status }}" }] }
+				</script>
+			</div>
+		</article>
+		{%- endfor %}
+	</section>
+
+	{#- Charts -#}
+	<section class="grid gap-6 xl:grid-cols-3" aria-label="Charts">
+		<figure class="card xl:col-span-2">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Revenue</h3>
+					<p class="card-subtitle">Per month, 2026 compared with 2025</p>
+				</div>
+				<a class="text-sm font-medium text-link hover:underline" href="/charts/">All charts</a>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="dash-revenue" role="img" aria-label="Line chart: revenue per month in 2026 and 2025. 2026 rises from 18 to 48 million rupiah; 2025 from 15 to 36 million."></canvas>
+				</div>
+				<div data-chart-table="dash-revenue"></div>
+			</div>
+			<script type="application/json" id="dash-revenue">
+				{ "type": "line", "format": "currency", "locale": "id-ID", "labelHeading": "Month",
+				  "labels": ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],
+				  "datasets": [
+					{ "label": "2026", "color": "primary", "fill": true,
+					  "data": [18000000, 21000000, 20500000, 24000000, 27500000, 26000000, 30500000, 33000000, 35500000, 39000000, 43500000, 48200000] },
+					{ "label": "2025", "color": "muted", "dashed": true,
+					  "data": [15000000, 16500000, 17000000, 19000000, 20000000, 21500000, 23000000, 25000000, 27000000, 29500000, 32000000, 36000000] }
+				  ] }
+			</script>
+		</figure>
+
+		<figure class="card">
+			<header class="card-header">
+				<div>
+					<h3 class="card-title">Order status</h3>
+					<p class="card-subtitle">1.284 orders this month</p>
+				</div>
+			</header>
+			<div class="card-body space-y-4">
+				<div class="chart">
+					<canvas data-chart="dash-status" role="img" aria-label="Doughnut chart: 58% paid, 22% shipped, 13% awaiting payment, 7% cancelled."></canvas>
+				</div>
+				<div data-chart-table="dash-status"></div>
+			</div>
+			<script type="application/json" id="dash-status">
+				{ "type": "doughnut", "format": "percent", "labelHeading": "Status",
+				  "labels": ["Paid", "Shipped", "Awaiting payment", "Cancelled"],
+				  "datasets": [{ "label": "Share", "data": [58, 22, 13, 7], "colors": ["success", "info", "warning", "danger"] }] }
+			</script>
+		</figure>
+	</section>
+
+	<div class="grid gap-6 xl:grid-cols-3">
+
+		{#- Recent orders -#}
+		<section class="card xl:col-span-2" aria-labelledby="dash-orders-title">
+			<header class="card-header">
+				<div>
+					<h3 id="dash-orders-title" class="card-title">Recent orders</h3>
+					<p class="card-subtitle">Today</p>
+				</div>
+				<a class="btn btn-neutral btn-sm" href="/tables/data/">View all {{ icon("chevron-right") }}</a>
+			</header>
+			<div class="card-body">
+				<div class="table-wrap table-hover">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Order</th>
+								<th scope="col">Customer</th>
+								<th scope="col">Status</th>
+								<th scope="col" class="text-right">Total (Rp)</th>
+							</tr>
+						</thead>
+						<tbody>
+							{%- for o in orders %}
+							<tr>
+								<td><span class="font-mono">{{ o.id }}</span><span class="cell-muted block text-xs">{{ o.time }}</span></td>
+								<td>
+									<span class="flex items-center gap-3">
+										<span class="avatar-initials avatar-sm" aria-hidden="true">{{ o.initials }}</span>
+										<span class="font-medium">{{ o.name }}</span>
+									</span>
+								</td>
+								<td><span class="badge badge-{{ o.status }}"><span class="badge-dot"></span>{{ o.label }}</span></td>
+								<td class="text-right tabular-nums">{{ o.total }}</td>
+							</tr>
+							{%- endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</section>
+
+		<div class="space-y-6">
+
+			{#- Top products -#}
+			<section class="card" aria-labelledby="dash-products-title">
+				<header class="card-header">
+					<h3 id="dash-products-title" class="card-title">Top products</h3>
+					<span class="text-xs text-muted">Units sold</span>
+				</header>
+				<div class="card-body">
+					<ol class="space-y-4">
+						{%- for p in products %}
+						<li class="space-y-1.5">
+							<div class="flex items-center justify-between gap-3 text-sm">
+								<span class="truncate text-primary">{{ p.name }}</span>
+								<span class="tabular-nums font-medium text-primary">{{ p.sold }}</span>
+							</div>
+							<div class="progress progress-sm" role="progressbar" aria-valuenow="{{ p.sold }}" aria-valuemin="0" aria-valuemax="412" aria-label="{{ p.name }}: {{ p.sold }} sold">
+								<div class="progress-bar" style="width: {{ p.share }}%"></div>
+							</div>
+						</li>
+						{%- endfor %}
+					</ol>
+				</div>
+			</section>
+
+			{#- Activity -#}
+			<section class="card" aria-labelledby="dash-activity-title">
+				<header class="card-header">
+					<h3 id="dash-activity-title" class="card-title">Activity</h3>
+					<a class="text-sm font-medium text-link hover:underline" href="/account/profile/">See all</a>
+				</header>
+				<div class="card-body">
+					<ol class="timeline">
+						<li><span class="timeline-dot bg-success"></span><div><p><span class="font-medium text-primary">Payment received</span> for #1042</p><p class="text-xs text-muted">10:12</p></div></li>
+						<li><span class="timeline-dot bg-info"></span><div><p><span class="font-medium text-primary">Order #1040 shipped</span> to Surabaya</p><p class="text-xs text-muted">09:05</p></div></li>
+						<li><span class="timeline-dot bg-warning"></span><div><p><span class="font-medium text-primary">Low stock</span>: French Press 600 ml</p><p class="text-xs text-muted">08:55</p></div></li>
+						<li><span class="timeline-dot bg-danger"></span><div><p><span class="font-medium text-primary">Order #1039 cancelled</span> by the customer</p><p class="text-xs text-muted">08:47</p></div></li>
+					</ol>
+				</div>
+			</section>
+
+		</div>
+	</div>
+
+</div>

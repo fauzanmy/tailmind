@@ -1,4 +1,97 @@
 ---
 title: Register
+layout: layouts/auth.njk
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+<div>
+	<h1 class="auth-title">Create an account</h1>
+	<p class="auth-subtitle">Free for 14 days. No card needed.</p>
+</div>
+
+<form class="form-stack" action="/" method="post" data-validate data-demo novalidate>
+	{#- In CodeIgniter, add <?= csrf_field() ?> here -#}
+
+	<div class="alert alert-danger hidden" role="alert" tabindex="-1" data-error-summary>
+		{{ icon("x-circle", "alert-icon") }}
+		<div class="alert-body">
+			<p class="alert-title">Fix <span data-error-count>0</span> field(s) to continue</p>
+			<ul class="list-disc pl-5 [&_a]:underline [&_a]:underline-offset-2" data-error-list></ul>
+		</div>
+	</div>
+
+	<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+		{{ icon("check-circle", "alert-icon") }}
+		<div class="alert-body">
+			<p><span class="alert-title">All set.</span> In a real app your account is created now and we send a confirmation email; this demo stops here.</p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="form-label" for="reg-name">Full name</label>
+		<input class="form-control" id="reg-name" name="name" type="text" autocomplete="name" required minlength="3" autofocus
+			data-msg-required="Enter your full name." data-msg-minlength="Use at least 3 characters.">
+	</div>
+
+	<div class="form-group">
+		<label class="form-label" for="reg-store">Store name <span class="form-optional">(optional)</span></label>
+		<input class="form-control" id="reg-store" name="store" type="text" autocomplete="organization">
+	</div>
+
+	<div class="form-group">
+		<label class="form-label" for="reg-email">Work email</label>
+		<div class="input-icon">
+			{{ icon("envelope") }}
+			<input class="form-control" id="reg-email" name="email" type="email" autocomplete="email" inputmode="email" required
+				placeholder="name@example.com" aria-describedby="reg-email-hint"
+				data-msg-required="Enter your email." data-msg-type="Enter a valid email, e.g. name@example.com.">
+		</div>
+		<p class="form-hint" id="reg-email-hint">We send a link to confirm it.</p>
+	</div>
+
+	<div class="form-group">
+		<label class="form-label" for="reg-password">Password</label>
+		<div class="input-group">
+			<input class="form-control" id="reg-password" name="password" type="password" autocomplete="new-password" required minlength="8"
+				aria-describedby="reg-password-strength"
+				data-msg-required="Choose a password." data-msg-minlength="Use at least 8 characters.">
+			<button class="input-addon cursor-pointer font-medium text-secondary hover:text-primary focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" type="button"
+				data-password-toggle="#reg-password" aria-controls="reg-password"><span data-password-label>Show</span><span class="sr-only"> password</span></button>
+		</div>
+		<div class="space-y-1.5" id="reg-password-strength" data-password-strength="#reg-password">
+			<div class="progress progress-sm" aria-hidden="true"><div class="progress-bar" style="width: 0%"></div></div>
+			<p class="form-hint" data-strength-text aria-live="polite">Use at least 8 characters, with a mix of letters, numbers and symbols.</p>
+		</div>
+	</div>
+
+	<fieldset class="space-y-3">
+		<legend class="form-label mb-2">What will you use Tailmind for?</legend>
+		<div class="grid gap-3 sm:grid-cols-2">
+			<label class="choice-card flex-row items-start">
+				<input class="mt-0.5" type="radio" name="use" value="store" checked>
+				<span><span class="block font-medium">My own store</span><span class="text-xs text-muted">Orders, stock and customers</span></span>
+			</label>
+			<label class="choice-card flex-row items-start">
+				<input class="mt-0.5" type="radio" name="use" value="clients">
+				<span><span class="block font-medium">Client projects</span><span class="text-xs text-muted">Dashboards for other teams</span></span>
+			</label>
+		</div>
+	</fieldset>
+
+	<div class="space-y-2">
+		<label class="form-check"><input id="reg-terms" name="terms" type="checkbox" required data-msg-required="Accept the terms to create an account.">
+			<span>I agree to the <a class="text-link underline underline-offset-2" href="/license/">terms</a> and the <a class="text-link underline underline-offset-2" href="/license/">privacy policy</a></span>
+		</label>
+		<label class="form-check"><input name="newsletter" type="checkbox" value="1"> Send me product news, about once a month</label>
+	</div>
+
+	<button class="btn btn-primary btn-lg w-full" type="submit">Create account</button>
+</form>
+
+<p class="auth-divider">or</p>
+
+<button class="btn btn-neutral w-full" type="button">{{ icon("shield-lock") }} Sign up with single sign-on (SSO)</button>
+
+<p class="text-center text-sm text-muted">
+	Already have an account? <a class="font-medium text-link hover:underline" href="/auth/login/">Sign in</a>
+</p>

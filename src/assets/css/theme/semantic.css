@@ -22,7 +22,9 @@
  */
 
 @layer base {
-	:root {
+	/* [data-theme="light"] also works on any element, e.g. a light preview inside a dark page */
+	:root,
+	[data-theme="light"] {
 		color-scheme: light;
 
 		/* Surface */

@@ -1,4 +1,161 @@
 ---
 title: Profile
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{%- set user = {
+	name: "Jonathan Doe",
+	initials: "JD",
+	role: "Administrator",
+	email: "jonathan@example.com",
+	phone: "0812 3456 7890",
+	city: "Bandung, Indonesia",
+	joined: "March 2024",
+	timezone: "WIB (UTC+7)",
+	bio: "Runs the online store and the support team. Likes clean dashboards, good coffee and short meetings."
+} -%}
+
+{%- set team = [
+	{ initials: "RW", name: "Rina Wulandari", role: "Store manager", tint: "" },
+	{ initials: "BS", name: "Budi Santoso",   role: "Warehouse",     tint: "bg-success-subtle text-success" },
+	{ initials: "SD", name: "Sari Dewi",      role: "Support",       tint: "bg-warning-subtle text-warning" },
+	{ initials: "AP", name: "Andi Pratama",   role: "Finance",       tint: "bg-info-subtle text-info" }
+] -%}
+
+<div class="space-y-6">
+
+	{#- Profile header: cover, avatar, name and actions -#}
+	<section class="card" aria-labelledby="profile-name">
+		<div class="h-28 bg-linear-to-r from-primary-subtle via-info-subtle to-surface-muted sm:h-36" aria-hidden="true"></div>
+		<div class="card-body pt-0">
+			<div class="-mt-10 flex flex-wrap items-end justify-between gap-4 sm:-mt-12">
+				<div class="flex items-end gap-4">
+					<span class="avatar-initials size-20 text-2xl ring-4 ring-surface sm:size-24" role="img" aria-label="{{ user.name }}">{{ user.initials }}</span>
+					<div class="pb-1">
+						<h2 id="profile-name" class="page-title text-primary">{{ user.name }}</h2>
+						<p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted">
+							<span class="badge badge-primary">{{ user.role }}</span>
+							<span>{{ user.city }}</span>
+						</p>
+					</div>
+				</div>
+				<div class="page-actions pb-1">
+					<button class="btn btn-neutral" type="button">{{ icon("link-45deg") }} Copy profile link</button>
+					<a class="btn btn-primary" href="/account/settings/">Edit profile</a>
+				</div>
+			</div>
+
+			<dl class="mt-6 grid grid-cols-2 gap-4 border-t pt-5 sm:grid-cols-4">
+				<div><dt class="text-xs text-muted">Orders handled</dt><dd class="text-xl font-bold text-primary">1.284</dd></div>
+				<div><dt class="text-xs text-muted">Tickets closed</dt><dd class="text-xl font-bold text-primary">312</dd></div>
+				<div><dt class="text-xs text-muted">Avg. response</dt><dd class="text-xl font-bold text-primary">1 h 42 m</dd></div>
+				<div><dt class="text-xs text-muted">Satisfaction</dt><dd class="flex items-center gap-2 text-xl font-bold text-primary">96% <span class="badge badge-success text-xs font-medium">+3%</span></dd></div>
+			</dl>
+		</div>
+	</section>
+
+	<div class="content-split">
+
+		{#- Main column: tabs with overview, activity and team -#}
+		<div class="card">
+			<div class="card-body">
+				<div class="tabs">
+					<div class="tab-list" role="tablist" aria-label="Profile">
+						<button class="tab" type="button" role="tab" id="profile-tab-overview" aria-controls="profile-panel-overview" aria-selected="true">{{ icon("person") }} Overview</button>
+						<button class="tab" type="button" role="tab" id="profile-tab-activity" aria-controls="profile-panel-activity" aria-selected="false">{{ icon("bar-chart") }} Activity</button>
+						<button class="tab" type="button" role="tab" id="profile-tab-team" aria-controls="profile-panel-team" aria-selected="false">{{ icon("collection") }} Team <span class="badge badge-primary">{{ team | length }}</span></button>
+					</div>
+
+					<div class="tab-panel space-y-6" role="tabpanel" id="profile-panel-overview" aria-labelledby="profile-tab-overview">
+						<div>
+							<h3 class="font-semibold text-primary">About</h3>
+							<p class="mt-2">{{ user.bio }}</p>
+						</div>
+						<div>
+							<h3 class="font-semibold text-primary">Skills</h3>
+							<ul class="mt-2 flex flex-wrap gap-2" aria-label="Skills">
+								{%- for s in ["Customer support", "Inventory", "Reporting", "CodeIgniter", "Tailwind CSS"] %}
+								<li class="badge">{{ s }}</li>
+								{%- endfor %}
+							</ul>
+						</div>
+						<div>
+							<h3 class="font-semibold text-primary">Recent uploads</h3>
+							<ul class="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6">
+								{%- for t in ["from-primary-subtle", "from-warning-subtle", "from-success-subtle", "from-info-subtle", "from-danger-subtle", "from-primary-subtle"] %}
+								<li class="media-thumb bg-linear-to-br {{ t }} to-surface-muted">{{ icon("image", "size-5") }}<span class="sr-only">Product photo {{ loop.index }}</span></li>
+								{%- endfor %}
+							</ul>
+						</div>
+					</div>
+
+					<div class="tab-panel hidden" role="tabpanel" id="profile-panel-activity" aria-labelledby="profile-tab-activity">
+						<ol class="timeline">
+							<li><span class="timeline-dot bg-success"></span><div><p><span class="font-medium text-primary">Refunded order #1039</span> to Andi Pratama</p><p class="text-xs text-muted">Today, 10:12</p></div></li>
+							<li><span class="timeline-dot bg-info"></span><div><p><span class="font-medium text-primary">Replied to ticket #T-588</span> about a late delivery</p><p class="text-xs text-muted">Today, 09:40</p></div></li>
+							<li><span class="timeline-dot bg-warning"></span><div><p><span class="font-medium text-primary">Flagged low stock</span> for Teh Melati 100 g (12 left)</p><p class="text-xs text-muted">Yesterday, 16:05</p></div></li>
+							<li><span class="timeline-dot bg-primary"></span><div><p><span class="font-medium text-primary">Invited Andi Pratama</span> to the Finance team</p><p class="text-xs text-muted">20 Dec 2026</p></div></li>
+							<li><span class="timeline-dot bg-danger"></span><div><p><span class="font-medium text-primary">Cancelled order #1031</span>: payment not received</p><p class="text-xs text-muted">18 Dec 2026</p></div></li>
+						</ol>
+					</div>
+
+					<div class="tab-panel hidden" role="tabpanel" id="profile-panel-team" aria-labelledby="profile-tab-team">
+						<ul class="divide-y">
+							{%- for m in team %}
+							<li class="media-object items-center py-3 first:pt-0 last:pb-0">
+								<span class="avatar-initials {{ m.tint }}" aria-hidden="true">{{ m.initials }}</span>
+								<div class="media-object-body">
+									<p class="media-object-title">{{ m.name }}</p>
+									<p class="text-xs text-muted">{{ m.role }}</p>
+								</div>
+								<button class="btn btn-neutral btn-ghost btn-sm" type="button">Message</button>
+							</li>
+							{%- endfor %}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		{#- Aside: contact details and profile completeness -#}
+		<aside class="content-aside" aria-label="Profile details">
+			<div class="card">
+				<header class="card-header"><h3 class="card-title">Details</h3></header>
+				<div class="card-body">
+					<dl class="detail-list">
+						<div><dt>Email</dt><dd><a class="text-link hover:underline" href="mailto:{{ user.email }}">{{ user.email }}</a></dd></div>
+						<div><dt>Phone</dt><dd>{{ user.phone }}</dd></div>
+						<div><dt>Location</dt><dd>{{ user.city }}</dd></div>
+						<div><dt>Time zone</dt><dd>{{ user.timezone }}</dd></div>
+						<div><dt>Member since</dt><dd>{{ user.joined }}</dd></div>
+					</dl>
+				</div>
+			</div>
+
+			<div class="card card-muted">
+				<div class="card-body space-y-3">
+					<div class="flex items-center justify-between">
+						<h3 class="card-title">Profile 80% complete</h3>
+						<span class="text-sm font-semibold text-link">4 / 5</span>
+					</div>
+					<div class="progress" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100" aria-label="Profile completeness"><div class="progress-bar" style="width: 80%"></div></div>
+					<ul class="space-y-2">
+						<li class="flex items-center gap-2"><span class="text-success">{{ icon("check-circle") }}</span> Photo or initials</li>
+						<li class="flex items-center gap-2"><span class="text-success">{{ icon("check-circle") }}</span> Contact details</li>
+						<li class="flex items-center gap-2"><span class="text-success">{{ icon("check-circle") }}</span> About</li>
+						<li class="flex items-center gap-2"><span class="text-success">{{ icon("check-circle") }}</span> Skills</li>
+						<li class="flex items-center gap-2"><span class="text-muted">{{ icon("info-circle") }}</span> <a class="text-link hover:underline" href="/account/settings/">Turn on two-step verification</a></li>
+					</ul>
+				</div>
+			</div>
+
+			<div class="alert alert-info" role="status">
+				{{ icon("shield-lock", "alert-icon") }}
+				<div class="alert-body">
+					<p><span class="alert-title">Last sign-in:</span> today at 08:55 from Bandung (Chrome on Linux).</p>
+				</div>
+			</div>
+		</aside>
+
+	</div>
+</div>

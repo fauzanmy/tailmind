@@ -1,0 +1,41 @@
+/**
+ * Progress bar on the surface and status tokens.
+ *
+ *   <div class="progress" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading photo.jpg">
+ *     <div class="progress-bar" style="width: 64%"></div>
+ *   </div>
+ *
+ * Color: primary by default; progress-success, progress-warning, progress-danger, progress-info.
+ * Size: progress-sm (thin), default.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.progress {
+	@apply h-2 w-full overflow-hidden rounded-full bg-surface-muted;
+}
+
+.progress-sm {
+	@apply h-1;
+}
+
+.progress-bar {
+	@apply h-full rounded-full bg-primary transition-[width] duration-300;
+}
+
+.progress-success .progress-bar {
+	@apply bg-success;
+}
+
+.progress-warning .progress-bar {
+	@apply bg-warning;
+}
+
+.progress-danger .progress-bar {
+	@apply bg-danger;
+}
+
+.progress-info .progress-bar {
+	@apply bg-info;
+}

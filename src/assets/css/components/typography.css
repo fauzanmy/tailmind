@@ -16,3 +16,56 @@
 .section-heading {
 	@apply text-lg font-bold;
 }
+
+/*
+ * Doc content: long-form text such as documentation, help pages or terms.
+ * Styles the plain elements inside it, so CMS or Markdown output needs no classes.
+ */
+.doc-content {
+	@apply max-w-3xl text-sm leading-7 text-secondary;
+}
+
+.doc-content > * + * {
+	@apply mt-4;
+}
+
+.doc-content h2 {
+	@apply mt-12 scroll-mt-24 border-t pt-8 text-xl font-bold text-primary;
+}
+
+/* The first heading needs no line above it */
+.doc-content > h2:first-child {
+	@apply mt-0;
+}
+
+.doc-content h3 {
+	@apply mt-8 scroll-mt-24 text-base font-semibold text-primary;
+}
+
+.doc-content a {
+	@apply font-medium text-link underline underline-offset-2 hover:no-underline;
+}
+
+.doc-content strong {
+	@apply font-semibold text-primary;
+}
+
+.doc-content ul {
+	@apply list-disc space-y-1 pl-5;
+}
+
+.doc-content ol {
+	@apply list-decimal space-y-1 pl-5;
+}
+
+.doc-content :not(pre) > code {
+	@apply rounded bg-surface-muted px-1.5 py-0.5 font-mono text-[0.8125rem] text-primary;
+}
+
+.doc-content pre {
+	@apply overflow-x-auto rounded-lg border bg-surface-muted p-4 font-mono text-xs leading-6 text-secondary;
+}
+
+.doc-content kbd {
+	@apply rounded border border-strong bg-surface-raised px-1.5 py-0.5 font-mono text-xs text-primary;
+}

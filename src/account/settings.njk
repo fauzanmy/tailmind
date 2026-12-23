@@ -1,4 +1,334 @@
 ---
 title: Settings
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{%- set sections = [
+	{ id: "settings-profile",       label: "Profile",       icon: "person" },
+	{ id: "settings-account",       label: "Account",       icon: "envelope" },
+	{ id: "settings-security",      label: "Security",      icon: "shield-lock" },
+	{ id: "settings-notifications", label: "Notifications", icon: "info-circle" },
+	{ id: "settings-appearance",    label: "Appearance",    icon: "sun" },
+	{ id: "settings-sessions",      label: "Sessions",      icon: "laptop" },
+	{ id: "settings-danger",        label: "Delete account", icon: "x-circle" }
+] -%}
+
+{#- Mini dashboard drawn with the tokens of the theme it sits in -#}
+{%- macro themePreview(theme) -%}
+<div class="grid h-20 grid-cols-[1.25rem_minmax(0,1fr)] gap-1.5 overflow-hidden rounded-lg border bg-bg p-1.5" data-theme="{{ theme }}" aria-hidden="true">
+	<div class="space-y-1"><div class="size-3 rounded-full bg-brand"></div><div class="h-1 rounded bg-surface-muted"></div><div class="h-1 rounded bg-primary-subtle"></div><div class="h-1 rounded bg-surface-muted"></div></div>
+	<div class="space-y-1.5 rounded bg-surface p-1.5"><div class="h-1.5 w-1/2 rounded bg-[var(--text-primary)]"></div><div class="h-1 w-3/4 rounded bg-surface-muted"></div><div class="h-3 w-8 rounded bg-primary"></div></div>
+</div>
+{%- endmacro -%}
+
+<div class="content-split content-split-start">
+
+	{#- Section navigation -#}
+	<aside class="content-aside" aria-label="Settings sections">
+		<nav class="card">
+			<ul class="nav p-2">
+				{%- for s in sections %}
+				<li><a class="nav-link{% if s.id == 'settings-danger' %} text-danger{% endif %}" href="#{{ s.id }}">{{ icon(s.icon) }} {{ s.label }}</a></li>
+				{%- endfor %}
+			</ul>
+		</nav>
+	</aside>
+
+	<div class="space-y-6">
+
+		{#- Profile -#}
+		<form class="card scroll-mt-24" id="settings-profile" action="#" data-validate data-demo aria-labelledby="settings-profile-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-profile-title" class="card-title">Profile</h2>
+					<p class="card-subtitle">Shown to other members of your team.</p>
+				</div>
+			</header>
+			<div class="card-body space-y-5">
+				<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+					{{ icon("check-circle", "alert-icon") }}
+					<div class="alert-body"><p><span class="alert-title">Profile saved.</span></p></div>
+				</div>
+				<div class="flex flex-wrap items-center gap-4">
+					<span class="avatar-initials avatar-lg" role="img" aria-label="Current photo: initials JD">JD</span>
+					<div class="space-y-1">
+						<label class="form-label" for="st-photo">Photo</label>
+						<input class="form-file" id="st-photo" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="st-photo-hint">
+						<p class="form-hint" id="st-photo-hint">Square image, at least 256 × 256 px.</p>
+					</div>
+				</div>
+				<div class="form-grid">
+					<div class="form-group">
+						<label class="form-label" for="st-name">Full name</label>
+						<input class="form-control" id="st-name" name="name" type="text" value="Jonathan Doe" autocomplete="name" required data-msg-required="Enter your name.">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-title">Job title <span class="form-optional">(optional)</span></label>
+						<input class="form-control" id="st-title" name="title" type="text" value="Administrator">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-city">Location</label>
+						<input class="form-control" id="st-city" name="city" type="text" value="Bandung, Indonesia" autocomplete="address-level2">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-phone">Phone</label>
+						<input class="form-control" id="st-phone" name="phone" type="tel" value="0812 3456 7890" autocomplete="tel">
+					</div>
+					<div class="form-group form-span-full">
+						<label class="form-label" for="st-bio">Bio</label>
+						<textarea class="form-control" id="st-bio" name="bio" rows="3" maxlength="160" aria-describedby="st-bio-hint">Runs the online store and the support team.</textarea>
+						<p class="form-hint" id="st-bio-hint">Up to 160 characters.</p>
+					</div>
+				</div>
+			</div>
+			<footer class="card-footer form-actions">
+				<button class="btn btn-neutral" type="reset">Cancel</button>
+				<button class="btn btn-primary" type="submit">Save profile</button>
+			</footer>
+		</form>
+
+		{#- Account -#}
+		<form class="card scroll-mt-24" id="settings-account" action="#" data-validate data-demo aria-labelledby="settings-account-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-account-title" class="card-title">Account</h2>
+					<p class="card-subtitle">Sign-in email, username, language and time zone.</p>
+				</div>
+			</header>
+			<div class="card-body space-y-5">
+				<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+					{{ icon("check-circle", "alert-icon") }}
+					<div class="alert-body"><p><span class="alert-title">Account saved.</span></p></div>
+				</div>
+				<div class="form-grid">
+					<div class="form-group">
+						<label class="form-label" for="st-email">Email</label>
+						<input class="form-control" id="st-email" name="email" type="email" value="jonathan@example.com" autocomplete="email" required
+							aria-describedby="st-email-hint" data-msg-required="Enter your email." data-msg-type="Enter a valid email, e.g. name@example.com.">
+						<p class="form-hint" id="st-email-hint">We send a link to confirm a new address.</p>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-username">Username</label>
+						<div class="input-group">
+							<span class="input-addon">@</span>
+							<input class="form-control" id="st-username" name="username" type="text" value="jonathan" required pattern="[a-z0-9\-]{3,20}"
+								data-msg-required="Choose a username." data-msg-pattern="Use 3–20 lowercase letters, numbers or hyphens.">
+						</div>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-lang">Language</label>
+						<select class="form-control" id="st-lang" name="language">
+							<option value="id">Bahasa Indonesia</option>
+							<option value="en" selected>English</option>
+						</select>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-tz">Time zone</label>
+						<select class="form-control" id="st-tz" name="timezone">
+							<option selected>WIB (UTC+7), Jakarta</option>
+							<option>WITA (UTC+8), Makassar</option>
+							<option>WIT (UTC+9), Jayapura</option>
+						</select>
+					</div>
+				</div>
+			</div>
+			<footer class="card-footer form-actions">
+				<button class="btn btn-neutral" type="reset">Cancel</button>
+				<button class="btn btn-primary" type="submit">Save account</button>
+			</footer>
+		</form>
+
+		{#- Security -#}
+		<form class="card scroll-mt-24" id="settings-security" action="#" data-validate data-demo aria-labelledby="settings-security-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-security-title" class="card-title">Security</h2>
+					<p class="card-subtitle">Change your password and protect your account.</p>
+				</div>
+			</header>
+			<div class="card-body space-y-5">
+				<div class="alert alert-danger hidden" role="alert" tabindex="-1" data-error-summary>
+					{{ icon("x-circle", "alert-icon") }}
+					<div class="alert-body">
+						<p class="alert-title">Fix <span data-error-count>0</span> field(s) to continue</p>
+						<ul class="list-disc pl-5 [&_a]:underline [&_a]:underline-offset-2" data-error-list></ul>
+					</div>
+				</div>
+				<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+					{{ icon("check-circle", "alert-icon") }}
+					<div class="alert-body"><p><span class="alert-title">Password changed.</span> Other devices stay signed in until you sign them out below.</p></div>
+				</div>
+				<div class="form-grid form-grid-3">
+					<div class="form-group">
+						<label class="form-label" for="st-pass-current">Current password</label>
+						<input class="form-control" id="st-pass-current" name="current_password" type="password" autocomplete="current-password" required data-msg-required="Enter your current password.">
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-pass-new">New password</label>
+						<input class="form-control" id="st-pass-new" name="password" type="password" autocomplete="new-password" required minlength="8"
+							aria-describedby="st-pass-new-hint" data-msg-required="Enter a new password." data-msg-minlength="Use at least 8 characters.">
+						<p class="form-hint" id="st-pass-new-hint">At least 8 characters.</p>
+					</div>
+					<div class="form-group">
+						<label class="form-label" for="st-pass-confirm">Confirm new password</label>
+						<input class="form-control" id="st-pass-confirm" name="password_confirm" type="password" autocomplete="new-password" required data-match="#st-pass-new"
+							data-msg-required="Enter the new password again." data-msg-match="The passwords don't match.">
+					</div>
+				</div>
+				<div class="flex flex-wrap items-center justify-between gap-4 rounded-xl border bg-surface-muted p-4">
+					<div>
+						<p class="font-medium text-primary">Two-step verification</p>
+						<p class="text-sm text-muted">Ask for a code from an authenticator app when signing in on a new device.</p>
+					</div>
+					<label class="form-switch"><input type="checkbox" role="switch" name="two_factor"> <span class="sr-only">Two-step verification</span></label>
+				</div>
+			</div>
+			<footer class="card-footer form-actions">
+				<button class="btn btn-neutral" type="reset">Cancel</button>
+				<button class="btn btn-primary" type="submit">Update password</button>
+			</footer>
+		</form>
+
+		{#- Notifications -#}
+		<form class="card scroll-mt-24" id="settings-notifications" action="#" onsubmit="return false" aria-labelledby="settings-notifications-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-notifications-title" class="card-title">Notifications</h2>
+					<p class="card-subtitle">Choose where we tell you about each kind of event.</p>
+				</div>
+			</header>
+			<div class="card-body">
+				<div class="table-wrap">
+					<table>
+						<thead>
+							<tr>
+								<th scope="col">Event</th>
+								<th scope="col" class="w-24 text-center">Email</th>
+								<th scope="col" class="w-24 text-center">In app</th>
+							</tr>
+						</thead>
+						<tbody>
+							{%- for n in [
+								{ key: "orders",  label: "New orders",          note: "When a customer places an order", email: true,  app: true },
+								{ key: "stock",   label: "Low stock",           note: "When a product drops below 15",   email: true,  app: true },
+								{ key: "tickets", label: "Support tickets",     note: "New tickets and replies",         email: false, app: true },
+								{ key: "summary", label: "Weekly summary",      note: "Every Monday at 08:00",           email: true,  app: false },
+								{ key: "news",    label: "Product news",        note: "New Tailmind features",           email: false, app: false }
+							] %}
+							<tr>
+								<th scope="row">
+									<span class="block font-medium text-primary">{{ n.label }}</span>
+									<span class="cell-muted text-xs font-normal">{{ n.note }}</span>
+								</th>
+								<td class="text-center"><label class="form-check justify-center"><input type="checkbox" name="notify[{{ n.key }}][email]"{% if n.email %} checked{% endif %} aria-label="{{ n.label }} by email"></label></td>
+								<td class="text-center"><label class="form-check justify-center"><input type="checkbox" name="notify[{{ n.key }}][app]"{% if n.app %} checked{% endif %} aria-label="{{ n.label }} in the app"></label></td>
+							</tr>
+							{%- endfor %}
+						</tbody>
+					</table>
+				</div>
+			</div>
+			<footer class="card-footer form-actions">
+				<button class="btn btn-primary" type="submit">Save notifications</button>
+			</footer>
+		</form>
+
+		{#- Appearance: these radios switch the theme right away (theme-toggles.js) -#}
+		<section class="card scroll-mt-24" id="settings-appearance" aria-labelledby="settings-appearance-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-appearance-title" class="card-title">Appearance</h2>
+					<p class="card-subtitle">Applies right away and is saved in this browser.</p>
+				</div>
+			</header>
+			<div class="card-body">
+				<fieldset>
+					<legend class="form-label mb-3">Theme</legend>
+					<div class="grid gap-4 sm:grid-cols-3">
+						<label class="choice-card">
+							{{ themePreview("light") }}
+							<span class="flex items-center gap-2"><input type="radio" name="theme" value="light" data-theme-choice> Light</span>
+						</label>
+						<label class="choice-card">
+							{{ themePreview("dark") }}
+							<span class="flex items-center gap-2"><input type="radio" name="theme" value="dark" data-theme-choice> Dark</span>
+						</label>
+						<label class="choice-card">
+							<div class="grid grid-cols-2 gap-1.5" aria-hidden="true">
+								{{ themePreview("light") }}
+								{{ themePreview("dark") }}
+							</div>
+							<span class="flex items-center gap-2"><input type="radio" name="theme" value="system" data-theme-choice> System <span class="text-xs text-muted">(follows your device)</span></span>
+						</label>
+					</div>
+				</fieldset>
+			</div>
+		</section>
+
+		{#- Sessions -#}
+		<section class="card scroll-mt-24" id="settings-sessions" aria-labelledby="settings-sessions-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-sessions-title" class="card-title">Sessions</h2>
+					<p class="card-subtitle">Devices signed in to your account.</p>
+				</div>
+				<button class="btn btn-danger btn-outline btn-sm" type="button">Sign out other sessions</button>
+			</header>
+			<div class="card-body">
+				<ul class="file-list">
+					<li class="file-item">
+						<span class="file-icon">{{ icon("laptop") }}</span>
+						<div class="file-body">
+							<p class="file-name">Chrome on Linux <span class="badge badge-success ml-1">This device</span></p>
+							<p class="file-meta">Bandung · Active now</p>
+						</div>
+					</li>
+					<li class="file-item">
+						<span class="file-icon">{{ icon("phone") }}</span>
+						<div class="file-body">
+							<p class="file-name">Safari on iPhone</p>
+							<p class="file-meta">Bandung · 2 hours ago</p>
+						</div>
+						<button class="btn btn-neutral btn-sm" type="button">{{ icon("power") }} Sign out</button>
+					</li>
+					<li class="file-item">
+						<span class="file-icon">{{ icon("laptop") }}</span>
+						<div class="file-body">
+							<p class="file-name">Firefox on Windows</p>
+							<p class="file-meta">Jakarta · 5 days ago · <span class="text-warning font-medium">New location</span></p>
+						</div>
+						<button class="btn btn-neutral btn-sm" type="button">{{ icon("power") }} Sign out</button>
+					</li>
+				</ul>
+			</div>
+		</section>
+
+		{#- Danger zone -#}
+		<section class="card border-danger/40 scroll-mt-24" id="settings-danger" aria-labelledby="settings-danger-title">
+			<header class="card-header">
+				<div>
+					<h2 id="settings-danger-title" class="card-title text-danger">Delete account</h2>
+					<p class="card-subtitle">Removes your profile and signs you out everywhere. Orders and invoices you created stay with the store.</p>
+				</div>
+			</header>
+			<div class="card-body">
+				<button class="btn btn-danger toggle-button" type="button" data-target="modal-delete-account" aria-expanded="false" aria-controls="modal-delete-account">{{ icon("x-circle") }} Delete my account</button>
+			</div>
+		</section>
+
+	</div>
+</div>
+
+<div id="modal-delete-account" class="modal modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="modal-delete-title" aria-describedby="modal-delete-desc" data-toggle-target data-overlay>
+	<div class="modal-body flex gap-4 pt-6">
+		<span class="modal-icon bg-danger-subtle text-danger">{{ icon("exclamation-triangle") }}</span>
+		<div>
+			<h2 id="modal-delete-title" class="modal-title">Delete your account?</h2>
+			<p id="modal-delete-desc" class="mt-2">You will be signed out and won't be able to sign in again. This can't be undone.</p>
+		</div>
+	</div>
+	<footer class="modal-footer">
+		<button class="btn btn-neutral dismiss" type="button" data-target="modal-delete-account" data-autofocus>Keep my account</button>
+		<button class="btn btn-danger dismiss" type="button" data-target="modal-delete-account">Delete account</button>
+	</footer>
+</div>

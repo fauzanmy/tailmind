@@ -1,4 +1,257 @@
 ---
 title: Documentation
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{%- set toc = [
+	{ id: "doc-intro",      label: "Introduction" },
+	{ id: "doc-start",      label: "Getting started" },
+	{ id: "doc-structure",  label: "Project structure" },
+	{ id: "doc-pages",      label: "Pages and layouts" },
+	{ id: "doc-tokens",     label: "Color tokens" },
+	{ id: "doc-components", label: "Components" },
+	{ id: "doc-demo",       label: "Demo pages" },
+	{ id: "doc-js",         label: "JavaScript" },
+	{ id: "doc-icons",      label: "Icons" },
+	{ id: "doc-ci4",        label: "Using with CodeIgniter 4" },
+	{ id: "doc-a11y",       label: "Accessibility" },
+	{ id: "doc-browsers",   label: "Browser support" }
+] -%}
+
+
+
+<div class="content-split">
+
+	<article class="card">
+		<div class="card-body p-6 sm:p-8">
+			<div class="doc-content">
+
+				<h2 id="doc-intro" class="border-t-0 pt-0">Introduction</h2>
+				<p><strong>Tailmind</strong> is an admin dashboard template built with Tailwind CSS v4 and Eleventy. It gives you the dashboard layout, a set of components and a few small scripts, all styled with <strong>role-based color tokens</strong>, so one template can carry the branding of many apps.</p>
+				<p>It is plain HTML, CSS and JavaScript: no framework, no bundler. The pages in this template are written in Nunjucks, but the same markup works in PHP views, for example in a CodeIgniter 4 app.</p>
+
+				<h2 id="doc-start">Getting started</h2>
+				<p>You need <strong>Node.js</strong> (a current LTS release) and <strong>pnpm</strong>.</p>
+				<pre><code>pnpm install
+pnpm dev      # Eleventy dev server + Tailwind in watch mode
+pnpm build    # production build into _site/
+pnpm preview  # serve the built _site/</code></pre>
+				<p>Tailwind is compiled by <code>@tailwindcss/cli</code> from <code>src/assets/css/tailwind.css</code>. Eleventy builds the pages and copies scripts, fonts, icons and vendor files (Chart.js) into <code>_site/assets/</code>.</p>
+
+				<h2 id="doc-structure">Project structure</h2>
+				<pre><code>src/
+├── _data/
+│   ├── site.json          name, version, language
+│   ├── navigation.json    sidebar menu
+│   └── license.js         LICENSE text for the License page
+├── _includes/
+│   ├── layouts/           base.njk (dashboard), auth.njk (sign-in pages)
+│   ├── partials/          head, sidebar, nav, header, footer, theme-toggle …
+│   └── macros/icon.njk    {{ '{{' }} icon("name") {{ '}}' }}
+├── assets/
+│   ├── css/
+│   │   ├── tailwind.css   entry: imports only
+│   │   ├── theme/         fonts, font stacks, semantic color tokens
+│   │   ├── base/          element defaults
+│   │   ├── layout/        dashboard grid, sidebar, header, page, auth
+│   │   └── components/    one file per component
+│   ├── js/                main-module.js → features/, components/, utils/
+│   ├── fonts/             self-hosted Roboto
+│   └── icons/icons.svg    Bootstrap Icons sprite
+└── *.njk                  pages, one per sidebar link</code></pre>
+
+				<h2 id="doc-pages">Pages and layouts</h2>
+				<p>A page is one <code>.njk</code> file in <code>src/</code>. The dashboard layout is applied by default (<code>src/src.11tydata.json</code>):</p>
+				<pre><code>---
+title: Orders
+---
+&lt;header class="page-header"&gt;…&lt;/header&gt;
+&lt;div class="card"&gt;…&lt;/div&gt;</code></pre>
+				<p>Sign-in, sign-up and password pages use the auth layout, without the sidebar: add <code>layout: layouts/auth.njk</code> to the front matter. Start a new page from the <a href="/blank/">Blank Page</a>, and add it to <code>src/_data/navigation.json</code> to show it in the sidebar.</p>
+
+				<h2 id="doc-tokens">Color tokens</h2>
+				<p>Colors are named by <strong>role</strong>, not by hue: <code>bg-surface</code>, <code>text-muted</code>, <code>bg-danger</code>. All values live in <code>src/assets/css/theme/semantic.css</code>: <code>:root</code> holds light mode, <code>[data-theme="dark"]</code> dark mode. Components never pair colors with <code>dark:</code>.</p>
+				<ul>
+					<li><strong>Surfaces:</strong> <code>bg</code> (page, sidebar), <code>surface</code> (main panel, cards), <code>surface-raised</code> (dropdowns, modals), <code>surface-muted</code> (inputs, table headers).</li>
+					<li><strong>Text:</strong> <code>text-primary</code>, <code>text-secondary</code>, <code>text-muted</code>, <code>text-disabled</code>. <code>text-primary</code> is the main text color; brand-colored text is <code>text-link</code> or <code>text-brand</code>.</li>
+					<li><strong>Borders:</strong> <code>border</code> (default), <code>border-strong</code> (inputs), <code>focus-ring</code>.</li>
+					<li><strong>Brand:</strong> <code>brand</code>, <code>primary</code>, <code>primary-hover</code>, <code>primary-subtle</code>, <code>on-primary</code>, <code>link</code>.</li>
+					<li><strong>Status:</strong> <code>success</code>, <code>warning</code>, <code>danger</code>, <code>info</code>, each with <code>-subtle</code>, <code>-text</code> and <code>on-</code>.</li>
+				</ul>
+				<p><strong>To brand an app</strong>, change the values in <code>semantic.css</code> and keep the names. Check text and <code>on-</code> tokens for WCAG AA (4.5:1) and input borders for 3:1. The full table is in the README.</p>
+				<p><code>data-theme="light"</code> or <code>"dark"</code> also works on any element, to show one theme inside the other (see the theme previews in <a href="/account/settings/#settings-appearance">Settings</a>).</p>
+
+				<h2 id="doc-components">Components</h2>
+				<p>Every component has a page in this template with live examples and its markup. Class names use single hyphens and no prefix.</p>
+			</div>
+
+			<div class="table-wrap table-compact mt-4 max-w-3xl">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Component</th>
+							<th scope="col">Main classes</th>
+							<th scope="col">Script</th>
+						</tr>
+					</thead>
+					<tbody>
+						{%- for c in components %}
+						<tr>
+							<th scope="row"><a class="text-link hover:underline" href="{{ c.url }}">{{ c.name }}</a></th>
+							<td class="font-mono text-xs">{{ c.classes }}</td>
+							<td class="font-mono text-xs">{{ c.js or "—" }}</td>
+						</tr>
+						{%- endfor %}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="doc-content mt-12">
+				<h2 id="doc-demo" class="mt-0">Demo pages</h2>
+				<p>Every link in the sidebar opens a finished page. Use them as examples to copy from; each component page ends with its markup. This list comes from <code>navigation.json</code>, so it always matches the menu.</p>
+			</div>
+
+			<div class="mt-4 grid max-w-3xl gap-4 sm:grid-cols-2">
+				{%- for section in navigation %}
+				<section class="rounded-xl border p-4" aria-labelledby="doc-demo-{{ loop.index }}">
+					<h3 id="doc-demo-{{ loop.index }}" class="nav-title px-0">{{ section.title }}</h3>
+					<ul class="space-y-1 text-sm">
+						{%- for item in section.items %}
+						{%- if item.children %}
+						{%- for child in item.children %}
+						<li><a class="text-link hover:underline" href="{{ child.url }}">{{ child.label }}</a> <span class="text-xs text-muted">· {{ item.label }}</span></li>
+						{%- endfor %}
+						{%- else %}
+						<li><a class="text-link hover:underline" href="{{ item.url }}">{{ item.label }}</a></li>
+						{%- endif %}
+						{%- endfor %}
+					</ul>
+				</section>
+				{%- endfor %}
+			</div>
+
+			<div class="doc-content mt-4">
+				<p>Not in the menu: the <a href="/404.html">404 page</a>, which the server shows for unknown addresses.</p>
+			</div>
+
+			<div class="doc-content mt-12">
+				<h2 id="doc-js" class="mt-0">JavaScript</h2>
+				<p><code>assets/js/main-module.js</code> is the only script tag. It loads every module below once the page is ready. Each module does nothing on a page without its markup, and all of them use one delegated listener per event, so elements added later work too.</p>
+			</div>
+
+			<div class="table-wrap table-compact mt-4 max-w-3xl">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Module</th>
+							<th scope="col">What it does</th>
+						</tr>
+					</thead>
+					<tbody>
+						{%- for m in scripts %}
+						<tr>
+							<th scope="row" class="whitespace-nowrap font-mono text-xs font-normal">{{ m.file }}</th>
+							<td>{{ m.does }}</td>
+						</tr>
+						{%- endfor %}
+					</tbody>
+				</table>
+			</div>
+
+			<div class="doc-content mt-4">
+				<p>To leave a feature out, remove its line from <code>main-module.js</code>.</p>
+
+				<h2 id="doc-icons">Icons</h2>
+				<p>Icons come from <a href="https://icons.getbootstrap.com/">Bootstrap Icons</a> (MIT), collected in one SVG sprite, <code>src/assets/icons/icons.svg</code>. In a template:</p>
+				<pre><code>{{ '{%' }} from "macros/icon.njk" import icon {{ '%}' }}
+{{ '{{' }} icon("check-circle", "size-5 text-success") {{ '}}' }}</code></pre>
+				<p>Icons are decorative (<code>aria-hidden</code>): put the accessible name on the button or link. To add an icon, copy its <code>&lt;path&gt;</code> from Bootstrap Icons into a new <code>&lt;symbol id="name" viewBox="0 0 16 16"&gt;</code> in the sprite.</p>
+
+				<h2 id="doc-ci4">Using with CodeIgniter 4</h2>
+				<h3>1. Assets</h3>
+				<p>Run <code>pnpm build</code> and copy <code>_site/assets/</code> (css, js, fonts, icons, vendor) to the app's <code>public/assets/</code>. The scripts load icons and Chart.js from <code>/assets/…</code>, so keep that path.</p>
+
+				<h3>2. Let Tailwind see your views</h3>
+				<p>Tailwind only generates the classes it finds in the files it scans. When you compile the CSS inside the CodeIgniter project, point it at your views and at the Tailmind scripts (they add classes too). With the CSS in <code>resources/css/</code>, the paths are relative to that folder:</p>
+				<pre><code>/* resources/css/tailwind.css */
+@import "tailwindcss" source(none);
+@source "../../app/Views";
+@source "../../public/assets/js";
+
+/* …then the same theme, base, layout and component imports as Tailmind's tailwind.css */</code></pre>
+				<p>Build it into the public folder, for example <code>npx @tailwindcss/cli -i resources/css/tailwind.css -o public/assets/css/tailwind.css --minify</code>.</p>
+
+				<h3>3. Layout and pages</h3>
+				<p>Turn <code>layouts/base.njk</code> into a view layout and the partials into view includes:</p>
+				<pre><code>&lt;!-- app/Views/layouts/dashboard.php --&gt;
+&lt;body class="bg-bg text-primary"&gt;
+  &lt;div id="app" class="layout"&gt;
+    &lt;?= $this-&gt;include('partials/sidebar') ?&gt;
+    &lt;div class="app-content"&gt;
+      &lt;?= $this-&gt;include('partials/header') ?&gt;
+      &lt;main class="app-main"&gt;&lt;?= $this-&gt;renderSection('content') ?&gt;&lt;/main&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div id="overlay" class="overlay hidden" aria-hidden="true"&gt;&lt;/div&gt;
+  &lt;script type="module" src="/assets/js/main-module.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+
+&lt;!-- app/Views/orders/index.php --&gt;
+&lt;?= $this-&gt;extend('layouts/dashboard') ?&gt;
+&lt;?= $this-&gt;section('content') ?&gt;
+  &lt;header class="page-header"&gt;…&lt;/header&gt;
+&lt;?= $this-&gt;endSection() ?&gt;</code></pre>
+
+				<h3>4. Icons in PHP</h3>
+				<pre><code>// app/Helpers/icon_helper.php — load it with helper('icon')
+function icon(string $name, string $class = ''): string
+{
+    $class = trim('icon ' . $class);
+    return '&lt;svg class="' . esc($class, 'attr') . '" aria-hidden="true" focusable="false"&gt;'
+         . '&lt;use href="/assets/icons/icons.svg#' . esc($name, 'attr') . '"&gt;&lt;/use&gt;&lt;/svg&gt;';
+}</code></pre>
+
+				<h3>5. Menu, forms and paging</h3>
+				<ul>
+					<li><strong>Current page:</strong> add <code>aria-current="page"</code> to the sidebar link of the current page, e.g. when <code>url_is('orders*')</code> is true.</li>
+					<li><strong>Forms:</strong> add <code>&lt;?= csrf_field() ?&gt;</code>, refill fields with <code>old()</code>, and render server errors with <code>aria-invalid="true"</code> and a <code>form-error</code>; see <a href="/forms/validation/">Validation</a>.</li>
+					<li><strong>Large tables:</strong> page on the server with <code>paginate()</code> and a pager template that uses the <code>pagination</code> classes; see <a href="/tables/data/">Data Tables</a>.</li>
+					<li><strong>Charts:</strong> print the chart spec with <code>json_encode()</code> inside <code>&lt;script type="application/json"&gt;</code>; see <a href="/charts/">Charts</a>.</li>
+				</ul>
+
+				<h2 id="doc-a11y">Accessibility</h2>
+				<ul>
+					<li>Text tokens meet WCAG AA contrast (4.5:1) on their surfaces in light and dark mode; input borders and status borders meet 3:1.</li>
+					<li>Every interactive component works with the keyboard: dropdown menus (arrows, Home/End, Escape), tabs, modals (focus moves in, Tab stays inside, focus returns), table selection.</li>
+					<li>Status is never shown by color alone: badges, alerts and form messages always carry text.</li>
+					<li>Animations stop when the visitor asks for reduced motion (charts).</li>
+					<li>Give icon-only buttons an <code>aria-label</code>, charts a <code>role="img"</code> and <code>aria-label</code>, and every field a <code>&lt;label&gt;</code>.</li>
+				</ul>
+
+				<h2 id="doc-browsers">Browser support</h2>
+				<p>The same as Tailwind CSS v4: <strong>Chrome 111</strong>, <strong>Safari 16.4</strong> and <strong>Firefox 128</strong> or newer. The tokens use <code>oklch()</code> and <code>color-mix()</code>, and some components use <code>:has()</code>; older browsers are not supported.</p>
+			</div>
+		</div>
+	</article>
+
+	<aside class="content-aside" aria-label="On this page">
+		<nav class="card">
+			<div class="card-body">
+				<p class="nav-title px-0">On this page</p>
+				<ol class="space-y-1 text-sm">
+					{%- for t in toc %}
+					<li><a class="block rounded-md px-2 py-1 -mx-2 text-secondary hover:bg-hover-overlay hover:text-primary focus-visible:outline-2 focus-visible:outline-focus-ring" href="#{{ t.id }}">{{ t.label }}</a></li>
+					{%- endfor %}
+				</ol>
+			</div>
+		</nav>
+		<div class="card card-muted">
+			<div class="card-body space-y-2">
+				<p class="font-medium text-primary">Version {{ site.version }}</p>
+				<p>See what changed in each release.</p>
+				<a class="btn btn-neutral btn-sm" href="/changelog/">Changelog</a>
+			</div>
+		</div>
+	</aside>
+
+</div>

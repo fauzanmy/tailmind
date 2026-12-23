@@ -1,0 +1,71 @@
+{#
+  Auth layout: sign-in, sign-up and password pages, without the dashboard sidebar.
+  Use it with `layout: layouts/auth.njk` in a page's front matter.
+  The form goes on bg-surface; on large screens a brand panel on bg sits beside it.
+#}
+{% from "macros/icon.njk" import icon %}
+<!DOCTYPE html>
+<html lang="{{ site.lang }}">
+
+<head>
+	{% include "partials/head.njk" %}
+</head>
+
+<body class="bg-bg text-primary">
+
+	<div class="auth">
+
+		<main class="auth-main">
+			<header class="auth-header">
+				<a class="auth-brand" href="/">
+					<span class="sidebar-logo">{{ icon("tornado", "size-[22px]") }}</span>
+					{{ site.name }}
+				</a>
+				{% include "partials/theme-toggle.njk" %}
+			</header>
+
+			<div class="auth-body">
+				<div class="auth-card">
+					{{ content | safe }}
+				</div>
+			</div>
+
+			<footer class="auth-footer">
+				<p>© {{ year }} {{ site.name }}</p>
+				<nav aria-label="Legal">
+					<ul class="flex gap-4">
+						<li><a class="hover:text-primary hover:underline" href="/license/">License</a></li>
+						<li><a class="hover:text-primary hover:underline" href="/contact/">Contact</a></li>
+					</ul>
+				</nav>
+			</footer>
+		</main>
+
+		<aside class="auth-aside" aria-label="About {{ site.name }}">
+			<div class="relative space-y-4">
+				<span class="badge badge-primary">v{{ site.version }}</span>
+				<p class="text-3xl font-bold leading-tight text-primary">Run your store from one clean dashboard.</p>
+				<p class="max-w-md text-secondary">Orders, stock, customers and support in one place, in light or dark mode.</p>
+			</div>
+
+			<figure class="auth-quote">
+				<blockquote class="text-primary">“We moved three spreadsheets and a chat group into Tailmind. Now the whole team sees the same numbers.”</blockquote>
+				<figcaption class="mt-4 flex items-center gap-3">
+					<span class="avatar-initials avatar-sm" aria-hidden="true">RW</span>
+					<span class="text-sm"><span class="block font-medium text-primary">Rina Wulandari</span><span class="text-muted">Store manager, Bandung</span></span>
+				</figcaption>
+			</figure>
+
+			<dl class="relative grid grid-cols-3 gap-4 text-sm">
+				<div><dt class="text-muted">Orders a month</dt><dd class="text-xl font-bold text-primary">1.284</dd></div>
+				<div><dt class="text-muted">Team members</dt><dd class="text-xl font-bold text-primary">12</dd></div>
+				<div><dt class="text-muted">Uptime</dt><dd class="text-xl font-bold text-primary">99,9%</dd></div>
+			</dl>
+		</aside>
+
+	</div>
+
+	<script type="module" src="/assets/js/main-module.js"></script>
+</body>
+
+</html>

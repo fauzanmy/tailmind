@@ -1,4 +1,75 @@
 ---
 title: Login
+layout: layouts/auth.njk
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+<div>
+	<h1 class="auth-title">Sign in</h1>
+	<p class="auth-subtitle">Welcome back. Sign in to manage your store.</p>
+</div>
+
+{#- Shown by the server after a failed sign-in, e.g. from CodeIgniter: session('error') -#}
+<div class="alert alert-danger hidden" role="alert" id="login-error">
+	{{ icon("x-circle", "alert-icon") }}
+	<div class="alert-body">
+		<p><span class="alert-title">Wrong email or password.</span> Check both and try again.</p>
+	</div>
+</div>
+
+<form class="form-stack" action="/" method="post" data-validate data-demo novalidate>
+	{#- In CodeIgniter, add <?= csrf_field() ?> here -#}
+
+	<div class="alert alert-danger hidden" role="alert" tabindex="-1" data-error-summary>
+		{{ icon("x-circle", "alert-icon") }}
+		<div class="alert-body">
+			<p class="alert-title">Fix <span data-error-count>0</span> field(s) to sign in</p>
+			<ul class="list-disc pl-5 [&_a]:underline [&_a]:underline-offset-2" data-error-list></ul>
+		</div>
+	</div>
+
+	<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+		{{ icon("check-circle", "alert-icon") }}
+		<div class="alert-body">
+			<p><span class="alert-title">Looks good.</span> In a real app you'd be signed in now; this demo stops here.</p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="form-label" for="login-email">Email</label>
+		<div class="input-icon">
+			{{ icon("envelope") }}
+			<input class="form-control" id="login-email" name="email" type="email" autocomplete="username" inputmode="email" required autofocus
+				placeholder="name@example.com"
+				data-msg-required="Enter your email." data-msg-type="Enter a valid email, e.g. name@example.com.">
+		</div>
+	</div>
+
+	<div class="form-group">
+		<div class="flex items-center justify-between gap-3">
+			<label class="form-label" for="login-password">Password</label>
+			<a class="text-xs font-medium text-link hover:underline" href="/auth/forgot-password/">Forgot password?</a>
+		</div>
+		<div class="input-group">
+			<input class="form-control" id="login-password" name="password" type="password" autocomplete="current-password" required
+				data-msg-required="Enter your password.">
+			<button class="input-addon cursor-pointer font-medium text-secondary hover:text-primary focus-visible:z-10 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring" type="button"
+				data-password-toggle="#login-password" aria-controls="login-password"><span data-password-label>Show</span><span class="sr-only"> password</span></button>
+		</div>
+	</div>
+
+	<label class="form-check"><input type="checkbox" name="remember" value="1"> Keep me signed in for 30 days</label>
+
+	<button class="btn btn-primary btn-lg w-full" type="submit">Sign in</button>
+</form>
+
+<p class="auth-divider">or</p>
+
+<div class="space-y-3">
+	<button class="btn btn-neutral w-full" type="button">{{ icon("shield-lock") }} Sign in with single sign-on (SSO)</button>
+	<button class="btn btn-neutral btn-outline w-full" type="button">{{ icon("envelope") }} Email me a sign-in link</button>
+</div>
+
+<p class="text-center text-sm text-muted">
+	New here? <a class="font-medium text-link hover:underline" href="/auth/register/">Create an account</a>
+</p>

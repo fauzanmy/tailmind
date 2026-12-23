@@ -24,6 +24,9 @@
  * data-match="#other-field": the value must equal that field (e.g. confirm password).
  * data-show-valid on the form: valid, filled fields get data-valid="true" (green border).
  * data-demo on the form: a valid submit shows [data-success-summary] instead of sending the form.
+ *   With data-success-target="#panel" the form is hidden and that panel is shown instead;
+ *   [data-echo="field-name"] elements in the panel get the field's value (e.g. the email it was sent to),
+ *   and a [data-success-back] button in it shows the form again.
  *
  * Error element: #<field id>-error (#<name>-error for radio groups). Created after the field when missing;
  * if it holds a [data-error-text] element, only that part's text changes (so an icon can stay).
@@ -293,10 +296,38 @@ document.addEventListener('submit', (event) => {
 
 	if (form.hasAttribute('data-demo')) {
 		event.preventDefault();
+
+		const panel = form.dataset.successTarget ? document.querySelector(form.dataset.successTarget) : null;
+		if (panel) {
+			panel.querySelectorAll('[data-echo]').forEach((node) => {
+				node.textContent = form.elements.namedItem(node.dataset.echo)?.value ?? '';
+			});
+			form.classList.add('hidden');
+			panel.classList.remove('hidden');
+			if (!panel.hasAttribute('tabindex')) panel.tabIndex = -1;
+			panel.focus();
+			return;
+		}
+
 		const success = form.querySelector('[data-success-summary]');
 		success?.classList.remove('hidden');
 		success?.focus();
 	}
+});
+
+// Back from a success panel to its form
+document.addEventListener('click', (event) => {
+	const back = event.target.closest('[data-success-back]');
+	if (!back) return;
+
+	const form = Array.from(document.querySelectorAll('form[data-success-target]'))
+		.find((item) => document.querySelector(item.dataset.successTarget)?.contains(back));
+	const panel = form && document.querySelector(form.dataset.successTarget);
+	if (!form || !panel) return;
+
+	panel.classList.add('hidden');
+	form.classList.remove('hidden');
+	getFields(form)[0]?.focus();
 });
 
 document.addEventListener('reset', (event) => {

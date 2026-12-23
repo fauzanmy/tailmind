@@ -21,7 +21,7 @@
         "dashboard"
     ],
     "author": "Fauzan My",
-    "license": "ISC",
+    "license": "MIT",
     "packageManager": "pnpm@10.14.0",
     "devDependencies": {
         "@11ty/eleventy": "^3.2.0",

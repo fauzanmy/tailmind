@@ -1,0 +1,54 @@
+[
+	{
+		"file": "features/theme-toggles.js",
+		"does": "Light and dark mode: .theme-toggle buttons and data-theme-choice radios; saves the choice in localStorage."
+	},
+	{
+		"file": "features/sidebar-toggle.js",
+		"does": "Collapses the sidebar on large screens, slides it in with the overlay on small screens."
+	},
+	{
+		"file": "components/toggle.js",
+		"does": "Opens and closes .toggle-button targets: dropdowns, modals. Escape, outside click, keyboard menus, focus for dialogs."
+	},
+	{
+		"file": "utils/overlay.js",
+		"does": "The shared #overlay: showOverlay(), hideOverlay(), onOverlayClick()."
+	},
+	{
+		"file": "components/alert-dismiss.js",
+		"does": "Removes an .alert when its .alert-close is clicked."
+	},
+	{
+		"file": "components/tabs.js",
+		"does": "ARIA tabs: click, arrow keys, Home/End."
+	},
+	{
+		"file": "components/form-validation.js",
+		"does": "form[data-validate]: messages, error summary, data-match, server errors."
+	},
+	{
+		"file": "components/table-select.js",
+		"does": "[data-select]: row checkboxes, select all, Shift+click ranges, bulk action bar."
+	},
+	{
+		"file": "components/data-table.js",
+		"does": "[data-table]: search, filters, sorting and paging for rows in the page."
+	},
+	{
+		"file": "components/charts.js",
+		"does": "canvas[data-chart]: Chart.js charts colored with the tokens; loads Chart.js on demand."
+	},
+	{
+		"file": "components/dropzone.js",
+		"does": "[data-dropzone]: drag and drop for a file input, with a file list."
+	},
+	{
+		"file": "components/password-toggle.js",
+		"does": "[data-password-toggle]: Show/Hide for a password field."
+	},
+	{
+		"file": "components/password-strength.js",
+		"does": "[data-password-strength]: strength meter in the status colors."
+	}
+]

@@ -1,0 +1,122 @@
+[
+	{
+		"name": "Alerts",
+		"classes": "alert, alert-success … alert-danger, alert-solid",
+		"js": "alert-dismiss.js",
+		"url": "/components/alerts/"
+	},
+	{
+		"name": "Badges",
+		"classes": "badge, badge-<color>, badge-solid, badge-dot, badge-count",
+		"js": "",
+		"url": "/components/badges/"
+	},
+	{
+		"name": "Buttons",
+		"classes": "btn, btn-<color>, btn-subtle, btn-outline, btn-ghost, btn-sm, btn-lg, btn-square",
+		"js": "",
+		"url": "/components/buttons/"
+	},
+	{
+		"name": "Cards",
+		"classes": "card, card-header, card-body, card-footer, card-muted, card-raised, card-link",
+		"js": "",
+		"url": "/components/cards/"
+	},
+	{
+		"name": "Dropdowns",
+		"classes": "dropdown, dropdown-panel, dropdown-box, dropdown-item",
+		"js": "toggle.js",
+		"url": "/components/dropdowns/"
+	},
+	{
+		"name": "Modals",
+		"classes": "modal, modal-header, modal-body, modal-footer, overlay",
+		"js": "toggle.js",
+		"url": "/components/modals/"
+	},
+	{
+		"name": "Tabs",
+		"classes": "tabs, tab-list, tab, tab-panel, tabs-pills, tabs-boxed, tabs-vertical",
+		"js": "tabs.js",
+		"url": "/components/tabs/"
+	},
+	{
+		"name": "Accordion",
+		"classes": "accordion, accordion-item, accordion-trigger, accordion-panel",
+		"js": "— (<details>)",
+		"url": "/contact/"
+	},
+	{
+		"name": "Form elements",
+		"classes": "form-group, form-label, form-control, form-check, form-switch, form-file, input-group, input-icon",
+		"js": "",
+		"url": "/forms/elements/"
+	},
+	{
+		"name": "Choice cards",
+		"classes": "choice-card",
+		"js": "",
+		"url": "/account/settings/#settings-appearance"
+	},
+	{
+		"name": "Form layouts",
+		"classes": "form-stack, form-grid, form-horizontal, form-inline, form-section, form-actions",
+		"js": "",
+		"url": "/forms/layouts/"
+	},
+	{
+		"name": "Validation",
+		"classes": "form-error, form-success, form-warning",
+		"js": "form-validation.js",
+		"url": "/forms/validation/"
+	},
+	{
+		"name": "Tables",
+		"classes": "table-wrap, table-striped, table-hover, table-compact, table-sticky",
+		"js": "table-select.js",
+		"url": "/tables/basic/"
+	},
+	{
+		"name": "Data tables",
+		"classes": "data-table, sort-button, pagination, page-link",
+		"js": "data-table.js",
+		"url": "/tables/data/"
+	},
+	{
+		"name": "Charts",
+		"classes": "chart, chart-sm, chart-lg, chart-swatch",
+		"js": "charts.js (Chart.js)",
+		"url": "/charts/"
+	},
+	{
+		"name": "Layouts",
+		"classes": "page-header, content-split, content-grid, content-narrow, detail-list, timeline",
+		"js": "",
+		"url": "/layout/"
+	},
+	{
+		"name": "Media",
+		"classes": "media-grid, media-thumb, media-object, avatar-initials, avatar-group, file-list, dropzone",
+		"js": "dropzone.js",
+		"url": "/media/"
+	},
+	{
+		"name": "Progress",
+		"classes": "progress, progress-bar, progress-<color>, progress-sm",
+		"js": "",
+		"url": "/media/"
+	},
+	{
+		"name": "Typography",
+		"classes": "page-title, section-heading, doc-content",
+		"js": "",
+		"url": "/docs/"
+	},
+	{
+		"name": "Auth layout",
+		"classes": "auth, auth-main, auth-card, auth-title, auth-divider, auth-aside",
+		"js": "password-toggle.js, password-strength.js",
+		"url": "/auth/login/"
+	}
+]

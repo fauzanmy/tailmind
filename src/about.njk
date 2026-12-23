@@ -1,4 +1,129 @@
 ---
 title: About
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{%- set principles = [
+	{ icon: "sun",         title: "Colors by role",        text: "Components use tokens like surface, text-muted and danger, never a hue. Light and dark mode, and a new brand, only change the token values." },
+	{ icon: "check-circle", title: "Accessible by default", text: "Text meets WCAG AA contrast in both themes, every component works with the keyboard, and status is never shown by color alone." },
+	{ icon: "file",        title: "Plain HTML and CSS",    text: "No framework and no bundler. The markup drops into PHP views, Nunjucks or any server-rendered app." },
+	{ icon: "layout-sidebar", title: "Made for real apps", text: "Built to run CodeIgniter 4 dashboards: server-side validation errors, pagers and CSRF fields fit the same markup." }
+] -%}
+
+{%- set stack = [
+	{ name: "Tailwind CSS",    version: "4.3",  use: "Styles and utilities",       license: "MIT",  url: "https://tailwindcss.com" },
+	{ name: "Eleventy",        version: "3.2",  use: "Builds the demo pages",       license: "MIT",  url: "https://www.11ty.dev" },
+	{ name: "Nunjucks",        version: "",     use: "Page templates",              license: "BSD-2-Clause", url: "https://mozilla.github.io/nunjucks/" },
+	{ name: "Chart.js",        version: "4.6",  use: "Charts",                      license: "MIT",  url: "https://www.chartjs.org" },
+	{ name: "Bootstrap Icons", version: "",     use: "Icon sprite",                 license: "MIT",  url: "https://icons.getbootstrap.com" },
+	{ name: "Roboto",          version: "",     use: "Typeface, self-hosted",       license: "OFL-1.1", url: "https://fonts.google.com/specimen/Roboto" }
+] -%}
+
+<div class="space-y-10">
+
+	{#- Intro -#}
+	<section class="card overflow-hidden">
+		<div class="grid lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+			<div class="card-body space-y-4 p-6 sm:p-10">
+				<span class="badge badge-primary">Version {{ site.version }}</span>
+				<h2 class="text-3xl font-bold leading-tight text-primary">A dashboard template that takes on your brand.</h2>
+				<p class="max-w-2xl text-base">{{ site.name }} is an admin dashboard template built with Tailwind CSS. It gives you a clean, responsive layout and a full set of components, all styled through color tokens, so one template can serve many apps, each in its own colors.</p>
+				<div class="flex flex-wrap gap-3 pt-2">
+					<a class="btn btn-primary" href="/docs/">{{ icon("book") }} Read the docs</a>
+					<a class="btn btn-neutral" href="/components/buttons/">Browse components</a>
+				</div>
+			</div>
+			<div class="relative hidden items-center justify-center bg-linear-to-br from-primary-subtle via-info-subtle to-surface-muted p-10 lg:flex" aria-hidden="true">
+				<div class="grid w-full max-w-xs grid-cols-3 gap-3">
+					<span class="h-16 rounded-xl bg-primary"></span>
+					<span class="h-16 rounded-xl bg-success"></span>
+					<span class="h-16 rounded-xl bg-warning"></span>
+					<span class="h-16 rounded-xl bg-surface-raised shadow-sm"></span>
+					<span class="h-16 rounded-xl bg-info"></span>
+					<span class="h-16 rounded-xl bg-danger"></span>
+				</div>
+			</div>
+		</div>
+		<dl class="grid grid-cols-2 gap-4 border-t px-6 py-5 sm:grid-cols-4 sm:px-10">
+			{#- Counted at build time: components and scripts from src/_data, pages from Eleventy (404 included) -#}
+			<div><dt class="text-xs text-muted">Components</dt><dd class="text-2xl font-bold text-primary">{{ components | length }}</dd></div>
+			<div><dt class="text-xs text-muted">Pages</dt><dd class="text-2xl font-bold text-primary">{{ (collections.all | length) + 1 }}</dd></div>
+			<div><dt class="text-xs text-muted">Scripts</dt><dd class="text-2xl font-bold text-primary">{{ scripts | length }}</dd></div>
+			<div><dt class="text-xs text-muted">Themes</dt><dd class="text-2xl font-bold text-primary">Light, dark</dd></div>
+		</dl>
+	</section>
+
+	{#- Principles -#}
+	<section class="space-y-4" aria-labelledby="about-principles">
+		<h2 id="about-principles" class="section-heading">Principles</h2>
+		<div class="content-grid content-grid-4">
+			{%- for p in principles %}
+			<article class="card">
+				<div class="card-body space-y-3">
+					<span class="flex size-10 items-center justify-center rounded-lg bg-primary-subtle text-link">{{ icon(p.icon, "size-5") }}</span>
+					<h3 class="card-title">{{ p.title }}</h3>
+					<p>{{ p.text }}</p>
+				</div>
+			</article>
+			{%- endfor %}
+		</div>
+	</section>
+
+	<div class="content-split">
+
+		{#- Built with -#}
+		<section class="space-y-4" aria-labelledby="about-stack">
+			<h2 id="about-stack" class="section-heading">Built with</h2>
+			<div class="table-wrap">
+				<table>
+					<thead>
+						<tr>
+							<th scope="col">Project</th>
+							<th scope="col">Used for</th>
+							<th scope="col">License</th>
+						</tr>
+					</thead>
+					<tbody>
+						{%- for s in stack %}
+						<tr>
+							<th scope="row">
+								<a class="text-link hover:underline" href="{{ s.url }}" rel="noopener">{{ s.name }}</a>
+								{%- if s.version %} <span class="cell-muted text-xs font-normal">{{ s.version }}</span>{% endif %}
+							</th>
+							<td>{{ s.use }}</td>
+							<td><span class="badge">{{ s.license }}</span></td>
+						</tr>
+						{%- endfor %}
+					</tbody>
+				</table>
+			</div>
+			<p class="text-sm text-muted">Thanks to the people behind these projects. Their licenses are kept with the files: <code class="font-mono">assets/vendor/chart.js/LICENSE.md</code> and <code class="font-mono">assets/fonts/roboto/OFL.txt</code>.</p>
+		</section>
+
+		{#- Author and license -#}
+		<aside class="content-aside" aria-label="Author and license">
+			<div class="card">
+				<div class="card-body space-y-4">
+					<div class="media-object items-center">
+						<span class="avatar-initials avatar-lg" aria-hidden="true">FM</span>
+						<div class="media-object-body">
+							<p class="media-object-title text-base">Fauzan My</p>
+							<p class="text-xs text-muted">InsertApps Web Dev</p>
+						</div>
+					</div>
+					<p>Made by InsertApps Web Dev for its own CodeIgniter 4 web apps, and shared for anyone who needs a clean dashboard.</p>
+					<a class="btn btn-neutral btn-sm w-full" href="https://github.com/fauzanmy" rel="noopener">{{ icon("link-45deg") }} GitHub profile</a>
+				</div>
+			</div>
+			<div class="card card-muted">
+				<div class="card-body space-y-2">
+					<p class="font-medium text-primary">MIT License</p>
+					<p>Free to use, change and share, in personal and commercial projects. Keep the copyright notice.</p>
+					<a class="text-sm font-medium text-link hover:underline" href="/license/">Read the license</a>
+				</div>
+			</div>
+		</aside>
+
+	</div>
+
+</div>

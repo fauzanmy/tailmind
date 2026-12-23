@@ -1,4 +1,214 @@
 ---
 title: Media
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{#- Placeholder pictures are drawn with tokens, so the page needs no image files -#}
+{%- set photos = [
+	{ name: "storefront.jpg",    size: "1,2 MB", tint: "from-primary-subtle to-surface-muted" },
+	{ name: "kopi-arabika.jpg",  size: "860 KB", tint: "from-warning-subtle to-surface-muted", selected: true },
+	{ name: "teh-melati.jpg",    size: "740 KB", tint: "from-success-subtle to-surface-muted" },
+	{ name: "french-press.png",  size: "2,4 MB", tint: "from-info-subtle to-surface-muted" },
+	{ name: "team-2026.jpg",     size: "3,1 MB", tint: "from-danger-subtle to-surface-muted" },
+	{ name: "logo-dark.svg",     size: "12 KB",  tint: "from-surface-muted to-surface-muted", icon: "file" },
+	{ name: "banner-promo.jpg",  size: "1,8 MB", tint: "from-primary-subtle to-info-subtle" },
+	{ name: "gula-aren.jpg",     size: "690 KB", tint: "from-warning-subtle to-danger-subtle" },
+	{ name: "cokelat.jpg",       size: "910 KB", tint: "from-danger-subtle to-warning-subtle" },
+	{ name: "packaging.jpg",     size: "1,1 MB", tint: "from-success-subtle to-info-subtle" },
+	{ name: "invoice-1042.pdf",  size: "84 KB",  tint: "from-surface-muted to-surface-muted", icon: "file-earmark-text" },
+	{ name: "workshop.jpg",      size: "2,7 MB", tint: "from-info-subtle to-primary-subtle" }
+] -%}
+
+<div class="space-y-12">
+
+	<section class="space-y-4">
+		<header class="page-header">
+			<div>
+				<h2 class="section-heading">Gallery</h2>
+				<p class="mt-1 text-sm text-muted"><code class="font-mono">media-grid</code> of <code class="font-mono">media-item</code>s: a square <code class="font-mono">media-thumb</code> on <code class="font-mono">bg-surface-muted</code>, a caption and a size. A selected item (<code class="font-mono">data-selected</code>) gets a <code class="font-mono">primary</code> ring.</p>
+			</div>
+			<div class="page-actions">
+				<span class="text-sm text-muted">12 files · 1 selected</span>
+				<button class="btn btn-primary btn-sm" type="button">{{ icon("upload") }} Upload</button>
+			</div>
+		</header>
+		<ul class="media-grid">
+			{%- for p in photos %}
+			<li class="media-item"{% if p.selected %} data-selected{% endif %}>
+				<div class="media-thumb bg-linear-to-br {{ p.tint }}">
+					{{ icon(p.icon or "image") }}
+					{%- if p.selected %}<span class="media-corner badge badge-solid badge-primary">{{ icon("check", "size-3") }}<span class="sr-only">Selected</span></span>{% endif %}
+				</div>
+				<div>
+					<p class="media-caption">{{ p.name }}</p>
+					<p class="media-meta">{{ p.size }}</p>
+				</div>
+			</li>
+			{%- endfor %}
+		</ul>
+		<p class="text-sm text-muted">With real pictures, put an <code class="font-mono">&lt;img&gt;</code> in the thumb (with <code class="font-mono">alt</code>, <code class="font-mono">width</code>, <code class="font-mono">height</code> and <code class="font-mono">loading="lazy"</code>); it is cropped to fill the square.</p>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Upload</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">dropzone</code>: drag files onto it or click to choose. It turns <code class="font-mono">primary-subtle</code> while files are dragged over. <code class="font-mono">dropzone.js</code> lists the chosen files and flags the ones that break the rules.</p>
+		</header>
+		<div class="grid gap-6 lg:grid-cols-2">
+			<form class="space-y-3" action="#" onsubmit="return false">
+				<div class="dropzone" data-dropzone data-max-size="5242880">
+					{{ icon("upload") }}
+					<p class="dropzone-title">Drop images here or click to choose</p>
+					<p id="media-upload-hint">PNG, JPG or WebP, up to 5 MB each</p>
+					<input type="file" name="photos[]" multiple accept="image/png,image/jpeg,image/webp" aria-label="Choose images to upload" aria-describedby="media-upload-hint">
+				</div>
+				<ul class="file-list hidden" data-dropzone-list aria-label="Chosen files"></ul>
+			</form>
+
+			<div class="space-y-3">
+				<h3 class="text-sm font-semibold text-primary">Upload progress</h3>
+				<ul class="file-list">
+					<li class="file-item">
+						<span class="file-icon">{{ icon("image") }}</span>
+						<div class="file-body">
+							<p class="file-name">banner-promo.jpg</p>
+							<div class="progress progress-sm" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100" aria-label="Uploading banner-promo.jpg"><div class="progress-bar" style="width: 64%"></div></div>
+							<p class="file-meta">1,2 of 1,8 MB · 64%</p>
+						</div>
+						<button class="btn btn-neutral btn-ghost btn-sm btn-square" type="button" aria-label="Stop uploading banner-promo.jpg">{{ icon("x-lg") }}</button>
+					</li>
+					<li class="file-item">
+						<span class="file-icon">{{ icon("image") }}</span>
+						<div class="file-body">
+							<p class="file-name">kopi-arabika.jpg</p>
+							<div class="progress progress-sm progress-success" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="kopi-arabika.jpg uploaded"><div class="progress-bar" style="width: 100%"></div></div>
+							<p class="file-meta">860 KB · <span class="text-success font-medium">Uploaded</span></p>
+						</div>
+						<span class="text-success">{{ icon("check-circle", "size-5") }}<span class="sr-only">Done</span></span>
+					</li>
+					<li class="file-item">
+						<span class="file-icon">{{ icon("image") }}</span>
+						<div class="file-body">
+							<p class="file-name">workshop-raw.tiff</p>
+							<div class="progress progress-sm progress-danger" role="progressbar" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100" aria-label="workshop-raw.tiff failed"><div class="progress-bar" style="width: 30%"></div></div>
+							<p class="file-meta text-danger">Failed: the connection was lost.</p>
+						</div>
+						<button class="btn btn-neutral btn-sm" type="button">Retry</button>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Video</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">media-thumb-video</code> for 16:9 thumbnails, and <code class="font-mono">media-embed</code> for a player or an <code class="font-mono">&lt;iframe&gt;</code> (for example a YouTube embed).</p>
+		</header>
+		<div class="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+			<div class="media-embed flex items-center justify-center bg-linear-to-br from-primary-subtle to-surface-muted">
+				<button class="flex size-16 items-center justify-center rounded-full bg-primary text-on-primary shadow-lg hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring" type="button" aria-label="Play: Store tour, 2 minutes 14 seconds">
+					{{ icon("play-fill", "size-7 ml-1") }}
+				</button>
+				<span class="absolute bottom-3 left-3 rounded-md bg-surface-raised/90 px-2 py-0.5 text-xs font-medium text-primary">2:14</span>
+			</div>
+			<ul class="space-y-4">
+				{%- for v in [
+					{ title: "Brewing with a French press", time: "4:05", tint: "from-warning-subtle to-surface-muted" },
+					{ title: "Packing an order", time: "1:48", tint: "from-success-subtle to-surface-muted" },
+					{ title: "New dashboard tour", time: "6:32", tint: "from-info-subtle to-surface-muted" }
+				] %}
+				<li class="media-object">
+					<div class="media-thumb media-thumb-video w-32 shrink-0 bg-linear-to-br {{ v.tint }}">
+						{{ icon("play-fill", "size-6") }}
+						<span class="absolute bottom-1 right-1 rounded bg-surface-raised/90 px-1 text-[10px] font-medium text-primary">{{ v.time }}</span>
+					</div>
+					<div class="media-object-body">
+						<p class="media-object-title">{{ v.title }}</p>
+						<p class="mt-0.5 text-xs text-muted">{{ v.time }} · Tutorial</p>
+					</div>
+				</li>
+				{%- endfor %}
+			</ul>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Avatars and media objects</h2>
+			<p class="mt-1 text-sm text-muted"><code class="font-mono">avatar-initials</code> on <code class="font-mono">primary-subtle</code> when there is no photo; <code class="font-mono">avatar-group</code> overlaps them with a <code class="font-mono">surface</code> ring. <code class="font-mono">media-object</code> puts a picture beside text.</p>
+		</header>
+		<div class="flex flex-wrap items-center gap-6">
+			<span class="avatar-initials avatar-sm" role="img" aria-label="Rina Wulandari">RW</span>
+			<span class="avatar-initials" role="img" aria-label="Budi Santoso">BS</span>
+			<span class="avatar-initials avatar-lg" role="img" aria-label="Sari Dewi">SD</span>
+			<div class="avatar-group" role="group" aria-label="Team: Rina, Budi, Sari, Andi and 3 more">
+				<span class="avatar-initials avatar-sm">RW</span>
+				<span class="avatar-initials avatar-sm bg-success-subtle text-success">BS</span>
+				<span class="avatar-initials avatar-sm bg-warning-subtle text-warning">SD</span>
+				<span class="avatar-initials avatar-sm bg-info-subtle text-info">AP</span>
+				<span class="avatar-initials avatar-sm bg-surface-muted text-secondary">+3</span>
+			</div>
+		</div>
+		<div class="card">
+			<div class="card-body">
+				<ul class="space-y-5">
+					<li class="media-object">
+						<span class="avatar-initials" aria-hidden="true">RW</span>
+						<div class="media-object-body">
+							<p><span class="media-object-title">Rina Wulandari</span> <span class="text-xs text-muted">· 2 hours ago</span></p>
+							<p class="mt-1">Uploaded 4 new product photos to <a class="text-link hover:underline" href="#">Spring catalog</a>.</p>
+							<div class="mt-2 flex gap-2">
+								{%- for t in ["from-warning-subtle", "from-success-subtle", "from-info-subtle", "from-danger-subtle"] %}
+								<div class="media-thumb size-14 bg-linear-to-br {{ t }} to-surface-muted">{{ icon("image", "size-5") }}</div>
+								{%- endfor %}
+							</div>
+						</div>
+					</li>
+					<li class="media-object">
+						<span class="avatar-initials bg-success-subtle text-success" aria-hidden="true">BS</span>
+						<div class="media-object-body">
+							<p><span class="media-object-title">Budi Santoso</span> <span class="text-xs text-muted">· Yesterday</span></p>
+							<p class="mt-1">Replaced <span class="font-mono text-primary">logo-dark.svg</span> with the new version.</p>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Figure with caption</h2>
+		</header>
+		<figure class="content-narrow space-y-2">
+			<div class="media-thumb media-thumb-video rounded-xl bg-linear-to-br from-primary-subtle via-info-subtle to-surface-muted">{{ icon("image", "size-10") }}</div>
+			<figcaption class="text-sm text-muted">The new storefront in Bandung, opened in December 2026.</figcaption>
+		</figure>
+	</section>
+
+	<section class="space-y-4">
+		<header>
+			<h2 class="section-heading">Markup</h2>
+		</header>
+		<pre class="overflow-x-auto rounded-lg border bg-surface-muted p-4 text-xs font-mono text-secondary"><code>&lt;ul class="media-grid"&gt;
+  &lt;li class="media-item"&gt;
+    &lt;div class="media-thumb"&gt;&lt;img src="photo.jpg" alt="…" width="400" height="400" loading="lazy"&gt;&lt;/div&gt;
+    &lt;p class="media-caption"&gt;photo.jpg&lt;/p&gt;
+  &lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;div class="dropzone" data-dropzone data-max-size="5242880"&gt;
+  …
+  &lt;input type="file" name="photos[]" multiple accept="image/*" aria-label="Choose images"&gt;
+&lt;/div&gt;
+&lt;ul class="file-list hidden" data-dropzone-list&gt;&lt;/ul&gt;</code></pre>
+		<ul class="list-disc pl-5 text-sm text-secondary space-y-1">
+			<li>Media: <code class="font-mono">media-grid</code>, <code class="font-mono">media-item</code>, <code class="font-mono">media-thumb</code> (+ <code class="font-mono">-video</code>), <code class="font-mono">media-caption</code>, <code class="font-mono">media-meta</code>, <code class="font-mono">media-corner</code>, <code class="font-mono">media-embed</code>, <code class="font-mono">media-object</code>.</li>
+			<li>People: <code class="font-mono">avatar-initials</code> (+ <code class="font-mono">avatar-sm</code>, <code class="font-mono">avatar-lg</code>), <code class="font-mono">avatar-group</code>.</li>
+			<li>Files: <code class="font-mono">dropzone</code>, <code class="font-mono">file-list</code>, <code class="font-mono">file-item</code>, <code class="font-mono">file-icon</code>, <code class="font-mono">progress</code> (+ <code class="font-mono">progress-success</code>, <code class="font-mono">-danger</code>, …).</li>
+			<li>The dropzone does not upload by itself: the files stay in the input and go with the form. In CodeIgniter, read them with <code class="font-mono">$this-&gt;request-&gt;getFileMultiple('photos')</code>.</li>
+		</ul>
+	</section>
+
+</div>

@@ -1,0 +1,166 @@
+/**
+ * Media: image grids, media objects, avatars with initials, embeds, file lists and an upload dropzone.
+ *
+ *   <ul class="media-grid">
+ *     <li class="media-item">
+ *       <div class="media-thumb"><img src="…" alt="…"></div>
+ *       <p class="media-caption">photo.jpg</p>
+ *     </li>
+ *   </ul>
+ *
+ * media-grid:      responsive thumbnail grid. media-item[data-selected] shows a selected ring.
+ * media-thumb:     square box on surface-muted (media-thumb-video for 16:9); an <img> fills it.
+ * media-object:    picture or avatar beside text (comments, activity, list rows).
+ * avatar-initials: round initials on primary-subtle; avatar-group overlaps several.
+ * media-embed:     16:9 box for a video or an <iframe>.
+ * file-list:       uploaded files with an icon, name, size and status.
+ * dropzone:        file picker area; dropzone.js handles drag and drop and lists the files.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+/* Grid of thumbnails */
+.media-grid {
+	@apply grid gap-4 grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6;
+}
+
+.media-item {
+	@apply relative min-w-0 space-y-2;
+}
+
+.media-thumb {
+	@apply relative flex aspect-square items-center justify-center overflow-hidden rounded-lg border bg-surface-muted text-muted;
+}
+
+.media-thumb-video {
+	@apply aspect-video;
+}
+
+.media-thumb img,
+.media-thumb video {
+	@apply size-full object-cover;
+}
+
+.media-thumb .icon {
+	@apply size-8;
+}
+
+.media-caption {
+	@apply truncate text-xs text-secondary;
+}
+
+.media-meta {
+	@apply text-xs text-muted;
+}
+
+.media-item[data-selected] .media-thumb {
+	@apply outline-2 outline-offset-2 outline-primary;
+}
+
+/* Badge or button in a thumbnail corner */
+.media-corner {
+	@apply absolute right-2 top-2;
+}
+
+/* Media object: picture beside text */
+.media-object {
+	@apply flex items-start gap-3;
+}
+
+.media-object-body {
+	@apply min-w-0 grow text-sm text-secondary;
+}
+
+.media-object-title {
+	@apply font-medium text-primary;
+}
+
+/* Avatar with initials, and a group of overlapping avatars */
+.avatar-initials {
+	@apply inline-flex size-10 shrink-0 items-center justify-center rounded-full
+	bg-primary-subtle text-sm font-semibold text-link select-none;
+}
+
+.avatar-initials img {
+	@apply size-full rounded-full object-cover;
+}
+
+.avatar-sm {
+	@apply size-8 text-xs;
+}
+
+.avatar-lg {
+	@apply size-14 text-base;
+}
+
+.avatar-group {
+	@apply flex -space-x-2;
+}
+
+.avatar-group > * {
+	@apply ring-2 ring-surface;
+}
+
+/* Embed: 16:9 box for a video or iframe */
+.media-embed {
+	@apply relative aspect-video w-full overflow-hidden rounded-xl border bg-surface-muted;
+}
+
+.media-embed :is(iframe, video) {
+	@apply absolute inset-0 size-full;
+}
+
+/* File list */
+.file-list {
+	@apply divide-y rounded-xl border bg-surface;
+}
+
+.file-item {
+	@apply flex items-center gap-3 px-4 py-3 text-sm;
+}
+
+.file-icon {
+	@apply flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-muted text-secondary;
+}
+
+.file-icon .icon {
+	@apply size-5;
+}
+
+.file-body {
+	@apply min-w-0 grow space-y-1.5;
+}
+
+.file-name {
+	@apply truncate font-medium text-primary;
+}
+
+.file-meta {
+	@apply text-xs text-muted;
+}
+
+/* Dropzone */
+.dropzone {
+	@apply relative flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-strong
+	bg-surface-muted px-6 py-10 text-center text-sm text-secondary transition-colors
+	focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-focus-ring;
+}
+
+.dropzone:hover,
+.dropzone[data-dragging] {
+	@apply border-primary bg-primary-subtle;
+}
+
+.dropzone .icon {
+	@apply size-8 text-link;
+}
+
+.dropzone-title {
+	@apply font-semibold text-primary;
+}
+
+/* The real file input covers the zone, so clicking anywhere opens the picker */
+.dropzone input[type="file"] {
+	@apply absolute inset-0 size-full cursor-pointer opacity-0;
+}

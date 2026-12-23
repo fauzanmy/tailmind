@@ -1,4 +1,35 @@
 ---
 title: Blank Page
 ---
-{% include "partials/placeholder.njk" %}
+{#
+  Blank page: a starting point for a new page.
+  Copy this file, change the title above, and replace the card below with your content.
+  The dashboard layout (sidebar, header, main panel on bg-surface) comes from src/src.11tydata.json.
+  To list the page in the sidebar, add it to src/_data/navigation.json.
+#}
+{% from "macros/icon.njk" import icon %}
+
+<div class="space-y-6">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">Blank page</h2>
+			<p class="page-description">A starting point with the dashboard layout and nothing else.</p>
+		</div>
+		<div class="page-actions">
+			<button class="btn btn-primary" type="button">Primary action</button>
+		</div>
+	</header>
+
+	<section class="card" aria-label="Page content">
+		<div class="card-body">
+			<div class="flex flex-col items-center gap-3 rounded-xl border-2 border-dashed px-6 py-16 text-center">
+				<span class="flex size-12 items-center justify-center rounded-full bg-surface-muted text-muted">{{ icon("file") }}</span>
+				<p class="font-medium text-primary">Your content goes here</p>
+				<p class="max-w-md">Start with components from the sidebar: cards, tables, forms, charts. They all use the color tokens, so the page follows light and dark mode on its own.</p>
+				<a class="btn btn-neutral btn-sm mt-2" href="/components/cards/">Browse components</a>
+			</div>
+		</div>
+	</section>
+
+</div>

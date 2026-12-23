@@ -1,4 +1,111 @@
 ---
 title: License
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{#- A plain-language summary; the license text below is what counts -#}
+{%- set summary = [
+	{ title: "You can", badge: "success", color: "text-success", icon: "check-circle", items: ["Use it in commercial projects", "Change it", "Share copies", "Use it privately", "Sublicense it"] },
+	{ title: "You must", badge: "info", color: "text-info", icon: "info-circle", items: ["Keep the copyright notice and the license text in copies of the template"] },
+	{ title: "No promises", badge: "danger", color: "text-danger", icon: "x-circle", items: ["It comes without any warranty", "The authors aren't liable for damages"] }
+] -%}
+
+{%- set thirdParty = [
+	{ name: "Tailwind CSS",    license: "MIT",          where: "Compiled into assets/css/tailwind.css",   url: "https://github.com/tailwindlabs/tailwindcss/blob/main/LICENSE" },
+	{ name: "Chart.js",        license: "MIT",          where: "assets/vendor/chart.js/ (LICENSE.md next to it)", url: "https://github.com/chartjs/Chart.js/blob/master/LICENSE.md" },
+	{ name: "Bootstrap Icons", license: "MIT",          where: "Paths in assets/icons/icons.svg",          url: "https://github.com/twbs/icons/blob/main/LICENSE" },
+	{ name: "Roboto",          license: "OFL-1.1",      where: "assets/fonts/roboto/ (OFL.txt next to it)", url: "https://openfontlicense.org" },
+	{ name: "Eleventy",        license: "MIT",          where: "Build tool only, not shipped",             url: "https://github.com/11ty/eleventy/blob/main/LICENSE" }
+] -%}
+
+<div class="space-y-10">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">License</h2>
+			<p class="page-description">{{ site.name }} is open source under the MIT License.</p>
+		</div>
+		<span class="badge badge-solid badge-primary">MIT</span>
+	</header>
+
+	{#- Summary -#}
+	<section class="space-y-4" aria-labelledby="license-summary">
+		<h2 id="license-summary" class="section-heading">In short</h2>
+		<div class="content-grid content-grid-3">
+			{%- for s in summary %}
+			<article class="card">
+				<header class="card-header">
+					<h3 class="card-title flex items-center gap-2"><span class="badge badge-{{ s.badge }}">{{ icon(s.icon, "size-3.5") }} {{ s.title }}</span></h3>
+				</header>
+				<div class="card-body">
+					<ul class="space-y-2">
+						{%- for item in s.items %}
+						<li class="flex gap-2"><span class="{{ s.color }} shrink-0">{{ icon(s.icon, "mt-0.5") }}</span><span>{{ item }}</span></li>
+						{%- endfor %}
+					</ul>
+				</div>
+			</article>
+			{%- endfor %}
+		</div>
+		<p class="text-sm text-muted">This summary is a help, not legal advice. The license text below is what applies.</p>
+	</section>
+
+	<div class="content-split">
+
+		{#- Full text, read from the LICENSE file -#}
+		<section class="space-y-4" aria-labelledby="license-text">
+			<h2 id="license-text" class="section-heading">License text</h2>
+			<div class="card">
+				<div class="card-body p-6 sm:p-8">
+					<pre class="whitespace-pre-wrap font-mono text-sm leading-7 text-primary">{{ license }}</pre>
+				</div>
+				<footer class="card-footer">
+					<span class="text-muted">From the <code class="font-mono">LICENSE</code> file in the project root.</span>
+				</footer>
+			</div>
+		</section>
+
+		{#- How to keep the notice -#}
+		<aside class="content-aside" aria-label="Using the template">
+			<div class="card card-muted">
+				<div class="card-body space-y-3">
+					<h3 class="card-title">Keeping the notice</h3>
+					<p>Leave the header comment at the top of <code class="font-mono">tailwind.css</code> and the <code class="font-mono">LICENSE</code> file in your copy. Your own app code can use any license you like.</p>
+				</div>
+			</div>
+			<div class="alert alert-info" role="note">
+				{{ icon("info-circle", "alert-icon") }}
+				<div class="alert-body">
+					<p>A link back to {{ site.name }} is welcome but not required; the copyright notice is enough.</p>
+				</div>
+			</div>
+		</aside>
+
+	</div>
+
+	{#- Third-party -#}
+	<section class="space-y-4" aria-labelledby="license-third-party">
+		<h2 id="license-third-party" class="section-heading">Third-party licenses</h2>
+		<div class="table-wrap">
+			<table>
+				<thead>
+					<tr>
+						<th scope="col">Project</th>
+						<th scope="col">License</th>
+						<th scope="col">Where it is</th>
+					</tr>
+				</thead>
+				<tbody>
+					{%- for t in thirdParty %}
+					<tr>
+						<th scope="row"><a class="text-link hover:underline" href="{{ t.url }}" rel="noopener">{{ t.name }}</a></th>
+						<td><span class="badge">{{ t.license }}</span></td>
+						<td class="cell-muted">{{ t.where }}</td>
+					</tr>
+					{%- endfor %}
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+</div>

@@ -3,11 +3,13 @@
 Tailmind is a modern admin dashboard template built with Tailwind CSS. It's designed for developers who want a clean, responsive, and easily customizable UI.
 
 ## 🚀 Key Features
-- ⚡️ Built with Tailwind CSS v4 and Eleventy + Nunjucks
-- 🌙 Dark & light mode
-- 📱 Fully responsive for desktop & mobile
-- 🧩 Modular components: sidebar, navbar, cards, tables, etc.
-- 🎨 Re-brand by changing semantic color tokens in one file
+- ⚡️ Built with Tailwind CSS v4 and Eleventy + Nunjucks; plain HTML, CSS and JavaScript, no framework
+- 🎨 Role-based color tokens: re-brand an app by changing one file
+- 🌙 Light, dark and system theme, with WCAG AA contrast in both
+- 🧩 20+ components: buttons, cards, forms, validation, tables, data tables, charts, modals, tabs, media, …
+- ⌨️ Keyboard support for menus, tabs, modals and table selection
+- 📱 Responsive, with a slide-in sidebar and shared overlay on small screens
+- 🐘 Ready for CodeIgniter 4 views (see the Documentation page)
 
 ## 🛠️ Development
 
@@ -26,18 +28,19 @@ pnpm preview  # serve the built _site/
 src/
 ├── _data/
 │   ├── site.json            # site name, version, language
-│   └── navigation.json      # sidebar menu (sections, links, groups)
+│   ├── navigation.json      # sidebar menu (sections, links, groups)
+│   └── license.js           # LICENSE file text, for the License page
 ├── _includes/
-│   ├── layouts/base.njk     # main dashboard layout
-│   ├── partials/            # sidebar, nav, header, footer, breadcrumb, theme-toggle
+│   ├── layouts/             # base.njk (dashboard), auth.njk (sign-in pages, no sidebar)
+│   ├── partials/            # head, sidebar, nav, header, footer, breadcrumb, theme-toggle
 │   └── macros/icon.njk      # {{ icon("name") }} from the SVG sprite
 ├── assets/
 │   ├── css/
 │   │   ├── tailwind.css     # entry: imports only (compiled by @tailwindcss/cli)
 │   │   ├── theme/           # fonts, font stacks (tokens.css), color tokens (semantic.css)
 │   │   ├── base/            # element defaults
-│   │   ├── layout/          # dashboard grid, sidebar, header
-│   │   └── components/      # dropdown, menu, badge, avatar, theme switcher, …
+│   │   ├── layout/          # dashboard grid, sidebar, header, page blocks, auth layout
+│   │   └── components/      # one file per component (see Components below)
 │   ├── fonts/               # self-hosted Roboto (woff2)
 │   ├── icons/icons.svg      # Bootstrap Icons sprite
 │   └── js/                  # ES modules (main-module.js → features/, components/, utils/)
@@ -45,6 +48,8 @@ src/
 ├── index.njk, 404.njk, …    # pages (one .njk per sidebar link)
 public/                      # static files copied to the site root
 ```
+
+Vendor files are copied from `node_modules` at build time: Chart.js goes to `_site/assets/vendor/chart.js/` (see `eleventy.config.js`).
 
 A new page is just a `.njk` file in `src/`. The dashboard layout is applied by default (`src/src.11tydata.json`):
 
@@ -55,7 +60,7 @@ title: About
 <p>Page content</p>
 ```
 
-Every sidebar link already has a placeholder page (`{% include "partials/placeholder.njk" %}`): replace that line with the page content. Add or change menu items in `src/_data/navigation.json`.
+Start a new page from `src/blank.njk`. Sign-in style pages use the auth layout instead: add `layout: layouts/auth.njk` to the front matter. Add or change menu items in `src/_data/navigation.json`. `partials/placeholder.njk` is still there for pages you haven't built yet.
 
 ## 🎨 Color tokens
 
@@ -125,6 +130,7 @@ Opacity modifiers work as usual, e.g. `bg-bg/69`.
 - **Pair every solid fill with its `on-` token**: `bg-primary text-on-primary`, `bg-warning text-on-warning`. White text is not readable on every color, and `on-primary` switches to dark text in dark mode.
 - **Depth comes from brightness, not shadows.** In dark mode, higher layers are lighter: `bg` → `surface` → `surface-raised`.
 - **Avoid pure black and white for text and backgrounds.** Text stays slightly dimmed (`#DBDCDC`) in dark mode.
+- **A theme can be scoped.** `data-theme="light"` or `data-theme="dark"` on any element switches the tokens inside it, e.g. a light preview on a dark page.
 
 ### Re-branding an app
 
@@ -148,6 +154,86 @@ To use Tailmind in another app, change only the values in `semantic.css` and kee
 ```
 
 Check new values against WCAG AA (contrast ≥ 4.5:1). Check text tokens, `link`, and `on-*` tokens against the surfaces they sit on. All Tailmind defaults pass.
+
+## 🧩 Components
+
+Every component has a demo page with live examples and its markup. Class names use single hyphens and no prefix; they avoid Tailwind's own utility names.
+
+| Component | CSS file | Main classes | Script | Demo |
+|---|---|---|---|---|
+| Alert | `components/alert.css` | `alert`, `alert-success` … `alert-danger`, `alert-solid`, `alert-close` | `alert-dismiss.js` | `/components/alerts/` |
+| Badge | `components/badge.css` | `badge`, `badge-<color>`, `badge-solid`, `badge-dot`, `badge-count` | — | `/components/badges/` |
+| Button | `components/button.css` | `btn`, `btn-<color>`, `btn-subtle`, `btn-outline`, `btn-ghost`, `btn-sm`, `btn-lg`, `btn-square`, `btn-spinner` | — | `/components/buttons/` |
+| Icon button | `components/icon-button.css` | `icon-btn` | — | header |
+| Card | `components/card.css` | `card`, `card-header`, `card-body`, `card-footer`, `card-media`, `card-muted`, `card-raised`, `card-link` | — | `/components/cards/` |
+| Dropdown | `components/dropdown.css` | `dropdown`, `dropdown-panel`, `dropdown-box`, `dropdown-menu`, `dropdown-item`, `dropdown-divider` | `toggle.js` | `/components/dropdowns/` |
+| Overlay | `components/overlay.css` | `overlay` (one `#overlay` in the layout) | `utils/overlay.js` | `/components/modals/` |
+| Modal | `components/modal.css` | `modal`, `modal-header`, `modal-body`, `modal-footer`, `modal-sm`, `modal-lg` | `toggle.js` | `/components/modals/` |
+| Tabs | `components/tabs.css` | `tabs`, `tab-list`, `tab`, `tab-panel`, `tabs-pills`, `tabs-boxed`, `tabs-vertical` | `tabs.js` | `/components/tabs/` |
+| Accordion | `components/accordion.css` | `accordion`, `accordion-item`, `accordion-trigger`, `accordion-panel` | — (`<details>`) | `/contact/` |
+| Form | `components/form.css` | `form-group`, `form-label`, `form-control`, `form-check`, `form-switch`, `form-file`, `input-group`, `input-icon`, `choice-card` | — | `/forms/elements/` |
+| Form layout | `components/form.css` | `form-stack`, `form-grid`, `form-horizontal`, `form-inline`, `form-section`, `form-actions` | — | `/forms/layouts/` |
+| Validation | `components/form.css` | `form-error`, `form-success`, `form-warning`, `[aria-invalid]`, `[data-valid]` | `form-validation.js` | `/forms/validation/` |
+| Table | `components/table.css` | `table-wrap`, `table-striped`, `table-hover`, `table-compact`, `table-bordered`, `table-sticky` | `table-select.js` | `/tables/basic/` |
+| Data table | `components/data-table.css` | `data-table`, `data-table-toolbar`, `sort-button`, `data-table-footer` | `data-table.js` | `/tables/data/` |
+| Pagination | `components/pagination.css` | `pagination`, `page-link`, `page-gap` | — | `/tables/data/` |
+| Chart | `components/chart.css` | `chart`, `chart-sm`, `chart-lg`, `chart-swatch` | `charts.js` (Chart.js) | `/charts/` |
+| Progress | `components/progress.css` | `progress`, `progress-bar`, `progress-<color>`, `progress-sm` | — | `/media/` |
+| Media | `components/media.css` | `media-grid`, `media-thumb`, `media-object`, `media-embed`, `avatar-initials`, `avatar-group`, `file-list`, `dropzone` | `dropzone.js` | `/media/` |
+| Typography | `components/typography.css` | `page-title`, `page-subtitle`, `section-heading`, `doc-content` | — | `/docs/` |
+| Page blocks | `layout/page.css` | `page-header`, `page-actions`, `content-split`, `content-aside`, `content-grid`, `content-narrow`, `detail-list`, `timeline` | — | `/layout/` |
+| Auth layout | `layout/auth.css` | `auth`, `auth-main`, `auth-card`, `auth-title`, `auth-divider`, `auth-aside` | — | `/auth/login/` |
+| Navigation | `components/nav.css` | `nav`, `nav-link`, `nav-group`, `nav-sub`, `nav-sublink` | — | sidebar |
+
+## 🗂️ Pages
+
+| Page | URL | Shows |
+|---|---|---|
+| Dashboard | `/` | Stat cards with sparklines, revenue and status charts, recent orders, top products, activity |
+| Alerts, Badges, Buttons, Cards, Dropdowns, Modals, Tabs | `/components/…/` | Each component with every variant, state and its markup |
+| Form Elements | `/forms/elements/` | Inputs, select, textarea, checkboxes, switches, file, range, input groups, states |
+| Form Layouts | `/forms/layouts/` | Stacked, grid, horizontal, inline filter bar, settings sections |
+| Validation | `/forms/validation/` | Live validation with error summary; server-side errors for CodeIgniter 4 |
+| Basic Tables | `/tables/basic/` | Striped, compact, hover, row selection with bulk actions, bordered, sticky header, empty state |
+| Data Tables | `/tables/data/` | Search, filters, sorting, paging and selection; server-side paging for CodeIgniter 4 |
+| Charts | `/charts/` | Line, bar, stacked, horizontal, doughnut and sparkline charts in the token colors |
+| Layouts | `/layout/` | Surface layers, page header, main + aside, card grids, narrow content |
+| Media | `/media/` | Gallery, upload dropzone, upload progress, video, avatars, media objects |
+| Profile, Settings | `/account/…/` | Profile with tabs and timeline; settings with validation, theme choice, sessions, delete account |
+| Login, Register, Forgot Password | `/auth/…/` | Auth layout, password Show/Hide and strength meter, reset flow |
+| Blank Page | `/blank/` | Starting point for a new page |
+| Documentation, Changelog, About, Contact, License | `/docs/` … | Template docs and the CodeIgniter 4 guide, releases, credits, contact form with FAQ, MIT license |
+| 404 | `/404.html` | Not-found page with popular links |
+
+## ⚙️ JavaScript
+
+`src/assets/js/main-module.js` is the only script tag; it loads every module below once the page is ready. A module does nothing on a page without its markup, and each uses one delegated listener per event, so elements added later work too. Remove a line from `main-module.js` to leave a feature out.
+
+| Module | Turned on by | Does |
+|---|---|---|
+| `features/theme-toggles.js` | `.theme-toggle`, `input[data-theme-choice]` | Light, dark or system theme, saved in `localStorage` |
+| `features/sidebar-toggle.js` | `.sidebar-toggle` | Collapses the sidebar on large screens, slides it in with the overlay on small ones |
+| `components/toggle.js` | `.toggle-button`, `[data-toggle-target]` | Dropdowns and modals: outside click, Escape, menu keys, dialog focus, `data-overlay` |
+| `utils/overlay.js` | imported by other modules | Shared `#overlay`: `showOverlay()`, `hideOverlay()`, `onOverlayClick()` |
+| `components/alert-dismiss.js` | `.alert-close` | Removes the alert |
+| `components/tabs.js` | `[role="tablist"]` | ARIA tabs with arrow keys and Home/End |
+| `components/form-validation.js` | `form[data-validate]` | Messages, error summary, `data-match`, server errors, demo success |
+| `components/table-select.js` | `[data-select]` | Row checkboxes, select all, Shift+click, bulk action bar |
+| `components/data-table.js` | `[data-table]` | Search, filters, sorting and paging of rows in the page |
+| `components/charts.js` | `canvas[data-chart]` | Chart.js charts from a JSON spec, in the token colors; loads Chart.js on demand |
+| `components/dropzone.js` | `[data-dropzone]` | Drag and drop for a file input, with a file list |
+| `components/password-toggle.js` | `[data-password-toggle]` | Show/Hide for a password field |
+| `components/password-strength.js` | `[data-password-strength]` | Strength meter in the status colors |
+
+## 📦 Third-party
+
+| Project | License | Used for |
+|---|---|---|
+| [Tailwind CSS](https://tailwindcss.com) | MIT | Styles and utilities |
+| [Eleventy](https://www.11ty.dev) | MIT | Builds the demo pages (build only) |
+| [Chart.js](https://www.chartjs.org) | MIT | Charts, served from `assets/vendor/chart.js/` |
+| [Bootstrap Icons](https://icons.getbootstrap.com) | MIT | Icon sprite |
+| [Roboto](https://fonts.google.com/specimen/Roboto) | OFL-1.1 | Self-hosted typeface |
 
 ## 📄 License
 

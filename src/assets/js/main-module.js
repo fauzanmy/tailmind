@@ -11,5 +11,8 @@ domReady(async () => {
 		import('./components/data-table.js'),
 		import('./components/table-select.js'),
 		import('./components/charts.js'),
+		import('./components/dropzone.js'),
+		import('./components/password-toggle.js'),
+		import('./components/password-strength.js'),
 	]);
 });

@@ -30,6 +30,7 @@ tailwindcss v4 | MIT License | https://tailwindcss.com
 @import "./layout/sidebar.css" layer(components);
 @import "./layout/header.css" layer(components);
 @import "./layout/page.css" layer(components);
+@import "./layout/auth.css" layer(components);
 
 /* Reusable components */
 @import "./components/typography.css" layer(components);
@@ -44,10 +45,13 @@ tailwindcss v4 | MIT License | https://tailwindcss.com
 @import "./components/overlay.css" layer(components);
 @import "./components/modal.css" layer(components);
 @import "./components/tabs.css" layer(components);
+@import "./components/accordion.css" layer(components);
 @import "./components/table.css" layer(components);
 @import "./components/data-table.css" layer(components);
 @import "./components/pagination.css" layer(components);
 @import "./components/chart.css" layer(components);
+@import "./components/progress.css" layer(components);
+@import "./components/media.css" layer(components);
 @import "./components/nav.css" layer(components);
 @import "./components/user-menu.css" layer(components);
 @import "./components/form.css" layer(components);

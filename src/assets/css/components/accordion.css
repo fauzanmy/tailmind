@@ -1,0 +1,46 @@
+/**
+ * Accordion: questions that open to show their answer, built on <details> (no script needed).
+ *
+ *   <div class="accordion">
+ *     <details class="accordion-item" name="faq">
+ *       <summary class="accordion-trigger">Question {{ icon("chevron-down", "accordion-icon") }}</summary>
+ *       <div class="accordion-panel">Answer</div>
+ *     </details>
+ *   </div>
+ *
+ * Give the items the same name attribute to keep only one open at a time (supported in current browsers).
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.accordion {
+	@apply divide-y overflow-hidden rounded-xl border bg-surface;
+}
+
+.accordion-trigger {
+	@apply flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4
+	text-sm font-medium text-primary
+	hover:bg-hover-overlay
+	focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-focus-ring;
+}
+
+.accordion-trigger::-webkit-details-marker {
+	@apply hidden;
+}
+
+.accordion-icon {
+	@apply size-4 shrink-0 text-muted transition-transform duration-200;
+}
+
+.accordion-item[open] .accordion-icon {
+	@apply rotate-180;
+}
+
+.accordion-item[open] .accordion-trigger {
+	@apply text-link;
+}
+
+.accordion-panel {
+	@apply px-5 pb-5 text-sm text-secondary;
+}

@@ -19,6 +19,8 @@
  * content-split-start puts the aside first (left).
  * content-narrow:  readable width for forms, settings and articles.
  * content-grid:    responsive card grid; content-grid-2 / -3 / -4 set the column count on wide screens.
+ * detail-list:     label/value pairs (<dl>): label in text-muted, value in text-primary.
+ * timeline:        list of events with a status dot (timeline-dot + bg-<status>) and a connecting line.
  *
  * Part of the Tailmind UI system.
  * (c) Tailmind — MIT License. See the LICENSE file for details.
@@ -62,4 +64,39 @@
 
 .content-grid-4 {
 	@apply lg:grid-cols-3 xl:grid-cols-4;
+}
+
+/* Label / value pairs: <dl class="detail-list"><div><dt>Email</dt><dd>…</dd></div></dl> */
+.detail-list {
+	@apply space-y-3 text-sm;
+}
+
+.detail-list > div {
+	@apply grid gap-0.5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-3;
+}
+
+.detail-list dt {
+	@apply text-muted;
+}
+
+.detail-list dd {
+	@apply min-w-0 text-primary break-words;
+}
+
+/* Timeline: <ol class="timeline"><li><span class="timeline-dot bg-success"></span><div>…</div></li></ol> */
+.timeline {
+	@apply relative space-y-5;
+}
+
+.timeline > li {
+	@apply relative flex gap-3 text-sm text-secondary;
+}
+
+/* Line from each dot down to the next one */
+.timeline > li:not(:last-child)::before {
+	@apply absolute left-[0.3125rem] top-4 -bottom-5 w-px bg-border content-[''];
+}
+
+.timeline-dot {
+	@apply relative mt-1.5 size-2.5 shrink-0 rounded-full ring-4 ring-surface;
 }

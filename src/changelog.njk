@@ -1,4 +1,136 @@
 ---
 title: Changelog
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{#-
+  Releases, newest first. Each change type has a status color:
+  Added = success, Changed = info, Fixed = warning, Removed = danger.
+-#}
+{%- set types = {
+	added:   { label: "Added",   badge: "success", dot: "bg-success" },
+	changed: { label: "Changed", badge: "info", dot: "bg-info" },
+	fixed:   { label: "Fixed",   badge: "warning", dot: "bg-warning" },
+	removed: { label: "Removed", badge: "danger", dot: "bg-danger" }
+} -%}
+
+{%- set releases = [
+	{
+		version: "0.2.0",
+		date: "23 Dec 2026",
+		iso: "2026-12-23",
+		summary: "A rebuild on Eleventy with role-based color tokens, a full component set and a finished page for every link in the sidebar.",
+		changes: {
+			added: [
+				"Role-based color tokens (surface, text, border, brand, status) in semantic.css, with light and dark values that meet WCAG AA.",
+				"Scoped themes: data-theme=\"light\" or \"dark\" on any element.",
+				"Components: alerts, badges, buttons, cards, dropdowns, modals, tabs, accordion, tables, data tables, pagination, progress, media, forms, form layouts and choice cards.",
+				"Page blocks: page header, main + aside, card grids, narrow content, detail lists and a timeline.",
+				"Avatars with initials and avatar groups; upload dropzone with a file list and upload progress.",
+				"Shared overlay for modals and the mobile sidebar; clicking it closes what opened it.",
+				"Keyboard support: dropdown menus (arrows, Home/End, Escape), tabs, modal focus handling, table selection with Shift+click.",
+				"Form validation with an error summary, password Show/Hide and a password strength meter.",
+				"Charts with Chart.js 4, colored by the tokens and redrawn when the theme changes.",
+				"Auth layout with sign-in, sign-up and forgot-password pages.",
+				"Account profile and settings pages, with a theme choice (light, dark, system).",
+				"Dashboard page with stat cards and sparklines, revenue and order status charts, recent orders, top products and activity.",
+				"Layouts and Media pages: surface layers, page structures, gallery, upload, video and avatars.",
+				"Documentation page, including a guide for CodeIgniter 4.",
+				"About, Contact (form and FAQ), License and Changelog pages; the License page reads the LICENSE file at build time.",
+				"404 page with links to popular pages, and a Blank Page to start new pages from.",
+				"README sections listing every component, page, script and third-party project."
+			],
+			changed: [
+				"Build stack moved from Vite to Eleventy 3 with Nunjucks; Tailwind CSS 4.3 compiled by @tailwindcss/cli.",
+				"Class names no longer use the tmd- prefix; generic names get a context word (app-header, page-title).",
+				"Primary color is now #405FD0; the dark background stays #101214.",
+				"Font changed from Inter to a self-hosted Roboto variable font.",
+				"Sidebar links moved from /page.html to /page/, and the menu is generated from navigation.json.",
+				"Icons come from one Bootstrap Icons SVG sprite through an icon() macro, including the logo.",
+				"Header dropdowns (notifications, account) use dropdown items, so they work with the arrow keys.",
+				"Dashboard and auth layouts share one head partial."
+			],
+			fixed: [
+				"Notification badge text now has enough contrast in dark mode.",
+				"Input borders reach 3:1 contrast in light and dark mode.",
+				"Success text is darker in light mode, so it stays readable on hover.",
+				"package.json now states the MIT license, matching the LICENSE file."
+			],
+			removed: [
+				"The blaga and blawu color palettes, replaced by the tokens.",
+				"dark: color pairs in components; the tokens switch with the theme.",
+				"notification.css and the user menu list classes, replaced by the dropdown items."
+			]
+		}
+	},
+	{
+		version: "0.1.0",
+		date: "19 Sep 2025",
+		iso: "2025-09-19",
+		summary: "First version of the template.",
+		changes: {
+			added: [
+				"Tailwind CSS with Vite.",
+				"Base layout with a sidebar and a header.",
+				"Inter font in regular, semibold, bold and italic.",
+				"Dark mode and a responsive grid."
+			]
+		}
+	}
+] -%}
+
+<div class="space-y-8">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">Changelog</h2>
+			<p class="page-description">Every Tailmind release, newest first. The current version is <strong class="font-semibold text-primary">{{ site.version }}</strong>.</p>
+		</div>
+		<ul class="flex flex-wrap gap-2" aria-label="Change types">
+			{%- for key, t in types %}
+			<li class="badge badge-{{ t.badge }}"><span class="badge-dot"></span>{{ t.label }}</li>
+			{%- endfor %}
+		</ul>
+	</header>
+
+	<ol class="space-y-10">
+		{%- for r in releases %}
+		<li class="grid gap-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8">
+			<div class="md:sticky md:top-20 md:self-start">
+				<p class="flex flex-wrap items-center gap-2">
+					<span class="text-xl font-bold text-primary">v{{ r.version }}</span>
+					{%- if loop.first %}<span class="badge badge-solid badge-primary">Latest</span>{% endif %}
+				</p>
+				<p class="mt-1 text-sm text-muted"><time datetime="{{ r.iso }}">{{ r.date }}</time></p>
+			</div>
+
+			<article class="card" aria-labelledby="release-{{ r.version | replace('.', '-') }}">
+				<header class="card-header">
+					<div>
+						<h3 class="card-title" id="release-{{ r.version | replace('.', '-') }}">Tailmind {{ r.version }}</h3>
+						<p class="card-subtitle">{{ r.summary }}</p>
+					</div>
+				</header>
+				<div class="card-body space-y-6">
+					{%- for key, t in types %}
+					{%- if r.changes[key] %}
+					<section aria-label="{{ t.label }} in {{ r.version }}">
+						<h4 class="flex items-center gap-2 text-sm font-semibold text-primary">
+							<span class="badge badge-{{ t.badge }}">{{ t.label }}</span>
+							<span class="text-xs font-normal text-muted">{{ r.changes[key] | length }} {{ "change" if r.changes[key] | length == 1 else "changes" }}</span>
+						</h4>
+						<ul class="mt-3 space-y-2">
+							{%- for item in r.changes[key] %}
+							<li class="flex gap-3"><span class="mt-2 size-1.5 shrink-0 rounded-full {{ t.dot }}" aria-hidden="true"></span><span>{{ item }}</span></li>
+							{%- endfor %}
+						</ul>
+					</section>
+					{%- endif %}
+					{%- endfor %}
+				</div>
+			</article>
+		</li>
+		{%- endfor %}
+	</ol>
+
+</div>

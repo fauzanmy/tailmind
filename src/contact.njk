@@ -1,4 +1,146 @@
 ---
 title: Contact
 ---
-{% include "partials/placeholder.njk" %}
+{% from "macros/icon.njk" import icon %}
+
+{%- set channels = [
+	{ icon: "envelope", title: "Email support",  text: "Questions about setup or a component.", action: "support@example.com", href: "mailto:support@example.com" },
+	{ icon: "book",     title: "Documentation",  text: "Guides, tokens and the CodeIgniter 4 setup.", action: "Read the docs", href: "/docs/" },
+	{ icon: "link-45deg", title: "GitHub",       text: "Report a bug or suggest a feature.", action: "github.com/fauzanmy", href: "https://github.com/fauzanmy" }
+] -%}
+
+{%- set faqs = [
+	{ q: "Can I use Tailmind in a commercial project?", a: "Yes. Tailmind is MIT licensed: use, change and share it in personal and commercial projects, as long as the copyright notice stays." },
+	{ q: "How do I change the colors to my brand?", a: "Change the token values in src/assets/css/theme/semantic.css and keep the names. Every component follows. The Documentation page lists the tokens and the contrast to check." },
+	{ q: "Does it work with CodeIgniter 4?", a: "Yes, that is what it was made for. Copy the built assets into public/assets, turn the layout into a view layout, and let Tailwind scan app/Views. The Documentation page walks through it." },
+	{ q: "Do I need Node.js on the server?", a: "No. Node.js is only used to build the CSS. The server only serves the built CSS, JavaScript, fonts and icons." },
+	{ q: "Which browsers are supported?", a: "The same as Tailwind CSS v4: Chrome 111, Safari 16.4 and Firefox 128 or newer." }
+] -%}
+
+<div class="space-y-10">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">Get in touch</h2>
+			<p class="page-description">Questions, bug reports or ideas. We usually reply within one working day.</p>
+		</div>
+	</header>
+
+	{#- Channels -#}
+	<ul class="content-grid content-grid-3">
+		{%- for c in channels %}
+		<li class="card card-link">
+			<div class="card-body flex items-start gap-4">
+				<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-link">{{ icon(c.icon, "size-5") }}</span>
+				<div class="min-w-0">
+					<h3 class="card-title">{{ c.title }}</h3>
+					<p class="mt-1">{{ c.text }}</p>
+					<a class="mt-2 inline-block truncate font-medium text-link" href="{{ c.href }}"{% if c.href.startsWith("http") %} rel="noopener"{% endif %}>{{ c.action }}</a>
+				</div>
+			</div>
+		</li>
+		{%- endfor %}
+	</ul>
+
+	<div class="content-split">
+
+		{#- Contact form; the success panel replaces it after a valid send (demo) -#}
+		<section aria-labelledby="contact-form-title">
+			<form class="card" action="#" method="post" data-validate data-demo data-success-target="#contact-sent" novalidate aria-labelledby="contact-form-title">
+				{#- In CodeIgniter, add <?= csrf_field() ?> here -#}
+				<header class="card-header">
+					<div>
+						<h2 id="contact-form-title" class="card-title">Send a message</h2>
+						<p class="card-subtitle">All fields are required unless marked optional.</p>
+					</div>
+				</header>
+				<div class="card-body space-y-5">
+					<div class="alert alert-danger hidden" role="alert" tabindex="-1" data-error-summary>
+						{{ icon("x-circle", "alert-icon") }}
+						<div class="alert-body">
+							<p class="alert-title">Fix <span data-error-count>0</span> field(s) to send</p>
+							<ul class="list-disc pl-5 [&_a]:underline [&_a]:underline-offset-2" data-error-list></ul>
+						</div>
+					</div>
+
+					<div class="form-grid">
+						<div class="form-group">
+							<label class="form-label" for="ct-name">Name</label>
+							<input class="form-control" id="ct-name" name="name" type="text" autocomplete="name" required data-msg-required="Enter your name.">
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="ct-email">Email</label>
+							<input class="form-control" id="ct-email" name="email" type="email" autocomplete="email" required
+								data-msg-required="Enter your email so we can reply." data-msg-type="Enter a valid email, e.g. name@example.com.">
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="ct-topic">Topic</label>
+							<select class="form-control" id="ct-topic" name="topic" required data-msg-required="Choose a topic.">
+								<option value="">Choose…</option>
+								<option>Question about setup</option>
+								<option>Bug report</option>
+								<option>Feature idea</option>
+								<option>License or business</option>
+							</select>
+						</div>
+						<div class="form-group">
+							<label class="form-label" for="ct-company">Company <span class="form-optional">(optional)</span></label>
+							<input class="form-control" id="ct-company" name="company" type="text" autocomplete="organization">
+						</div>
+						<div class="form-group form-span-full">
+							<label class="form-label" for="ct-message">Message</label>
+							<textarea class="form-control" id="ct-message" name="message" rows="6" required minlength="20" maxlength="2000"
+								aria-describedby="ct-message-hint"
+								data-msg-required="Write your message." data-msg-minlength="Tell us a bit more (at least 20 characters)."></textarea>
+							<p class="form-hint" id="ct-message-hint">For a bug, add the page, the browser and the steps to see it.</p>
+						</div>
+						<div class="form-group form-span-full">
+							<label class="form-label" for="ct-file">Screenshot <span class="form-optional">(optional)</span></label>
+							<input class="form-file" id="ct-file" name="screenshot" type="file" accept="image/png,image/jpeg,image/webp" aria-describedby="ct-file-hint">
+							<p class="form-hint" id="ct-file-hint">PNG, JPG or WebP, up to 5 MB.</p>
+						</div>
+					</div>
+
+					<label class="form-check"><input id="ct-consent" name="consent" type="checkbox" required data-msg-required="Agree so we can store your message and reply.">
+						<span>You may store my message and email to reply to me.</span>
+					</label>
+				</div>
+				<footer class="card-footer form-actions">
+					<button class="btn btn-neutral" type="reset">Clear</button>
+					<button class="btn btn-primary" type="submit">{{ icon("envelope") }} Send message</button>
+				</footer>
+			</form>
+
+			<div class="card hidden" id="contact-sent" aria-labelledby="contact-sent-title">
+				<div class="card-body flex flex-col items-center gap-4 py-12 text-center">
+					<span class="flex size-14 items-center justify-center rounded-full bg-success-subtle text-success">{{ icon("check-circle", "size-6") }}</span>
+					<h2 id="contact-sent-title" class="text-xl font-bold text-primary">Message sent</h2>
+					<p class="max-w-md">Thanks, <strong class="font-semibold text-primary" data-echo="name"></strong>. We'll reply to <strong class="font-semibold text-primary" data-echo="email"></strong>, usually within one working day.</p>
+					<p class="text-xs text-muted">This demo doesn't send anything.</p>
+					<button class="btn btn-neutral" type="button" data-success-back>Send another message</button>
+				</div>
+			</div>
+		</section>
+
+		{#- FAQ -#}
+		<aside class="content-aside" aria-labelledby="contact-faq-title">
+			<h2 id="contact-faq-title" class="section-heading">Common questions</h2>
+			<div class="accordion">
+				{%- for f in faqs %}
+				<details class="accordion-item" name="contact-faq"{% if loop.first %} open{% endif %}>
+					<summary class="accordion-trigger">{{ f.q }} {{ icon("chevron-down", "accordion-icon") }}</summary>
+					<div class="accordion-panel">{{ f.a }}</div>
+				</details>
+				{%- endfor %}
+			</div>
+			<div class="alert alert-info" role="note">
+				{{ icon("info-circle", "alert-icon") }}
+				<div class="alert-body">
+					<p><span class="alert-title">Support hours:</span> Monday to Friday, 09:00–17:00 WIB.</p>
+				</div>
+			</div>
+		</aside>
+
+	</div>
+
+</div>

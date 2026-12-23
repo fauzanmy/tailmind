@@ -3,9 +3,53 @@ title: Page not found
 permalink: /404.html
 eleventyExcludeFromCollections: true
 ---
-<section class="py-12 text-center">
-	<p class="text-6xl font-bold text-brand">404</p>
-	<h2 class="page-title mt-4">Page not found</h2>
-	<p class="mt-2 text-muted">The page you are looking for doesn't exist or has been moved.</p>
-	<a class="btn btn-primary mt-6" href="/">Back to Dashboard</a>
-</section>
+{% from "macros/icon.njk" import icon %}
+
+{%- set links = [
+	{ label: "Dashboard",     text: "Today's numbers and recent orders", icon: "speedometer", url: "/" },
+	{ label: "Orders",        text: "Search, filter and export orders",  icon: "table",       url: "/tables/data/" },
+	{ label: "Components",    text: "Buttons, cards, forms and more",    icon: "collection",  url: "/components/buttons/" },
+	{ label: "Documentation", text: "Setup, tokens and CodeIgniter 4",   icon: "book",        url: "/docs/" }
+] -%}
+
+<div class="mx-auto max-w-3xl space-y-10 py-8 sm:py-12">
+
+	<section class="space-y-6 text-center" aria-labelledby="not-found-title">
+		{#- 404 in a raised tile, with the brand color behind it -#}
+		<div class="relative mx-auto w-fit" aria-hidden="true">
+			<div class="absolute -inset-6 rounded-full bg-radial from-primary-subtle to-transparent to-70%"></div>
+			<div class="relative flex items-center gap-3 rounded-2xl border bg-surface-raised px-6 py-4 shadow-sm">
+				<span class="text-6xl font-bold tracking-tight text-brand sm:text-7xl">404</span>
+				<span class="flex size-12 items-center justify-center rounded-full bg-warning-subtle text-warning">{{ icon("search", "size-6") }}</span>
+			</div>
+		</div>
+
+		<div>
+			<h2 id="not-found-title" class="text-2xl font-bold text-primary sm:text-3xl">We couldn't find that page</h2>
+			<p class="mx-auto mt-3 max-w-lg text-secondary">The link may be broken, or the page has moved. Check the address, or pick one of the pages below.</p>
+		</div>
+
+		<div class="flex flex-wrap justify-center gap-3">
+			<a class="btn btn-primary btn-lg" href="/">{{ icon("speedometer") }} Back to dashboard</a>
+			<a class="btn btn-neutral btn-lg" href="/contact/">Report a broken link</a>
+		</div>
+	</section>
+
+	<section class="space-y-4" aria-labelledby="not-found-links">
+		<h2 id="not-found-links" class="text-sm font-semibold text-muted">Popular pages</h2>
+		<ul class="grid gap-4 sm:grid-cols-2">
+			{%- for l in links %}
+			<li class="card card-link">
+				<div class="card-body flex items-start gap-4">
+					<span class="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary-subtle text-link">{{ icon(l.icon, "size-5") }}</span>
+					<div>
+						<h3 class="card-title"><a href="{{ l.url }}">{{ l.label }}</a></h3>
+						<p class="mt-1">{{ l.text }}</p>
+					</div>
+				</div>
+			</li>
+			{%- endfor %}
+		</ul>
+	</section>
+
+</div>

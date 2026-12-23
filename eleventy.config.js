@@ -16,6 +16,9 @@ export default function (eleventyConfig) {
 		"node_modules/chart.js/LICENSE.md": "assets/vendor/chart.js/LICENSE.md",
 	});
 
+	// Current year, e.g. for the copyright line
+	eleventyConfig.addGlobalData("year", () => new Date().getFullYear());
+
 	// True when one of the nav children links to the current page (opens its group)
 	eleventyConfig.addFilter("hasCurrent", (children = [], url) =>
 		children.some((child) => child.url === url),
