@@ -33,10 +33,10 @@ title: Documentation
 				<h2 id="doc-start">Getting started</h2>
 				<p>You need <strong>Node.js</strong> (a current LTS release) and <strong>pnpm</strong>.</p>
 				<pre><code>pnpm install
-pnpm dev      # Eleventy dev server + Tailwind in watch mode
+pnpm dev      # Eleventy dev server (rebuilds the CSS on every change)
 pnpm build    # production build into _site/
 pnpm preview  # serve the built _site/</code></pre>
-				<p>Tailwind is compiled by <code>@tailwindcss/cli</code> from <code>src/assets/css/tailwind.css</code> into <code>_site/assets/css/style.css</code>. Eleventy builds the pages and copies scripts, fonts, icons and vendor files (Chart.js) into <code>_site/assets/</code>.</p>
+				<p>Eleventy compiles Tailwind from <code>src/assets/css/tailwind.css</code> into <code>_site/assets/css/style.css</code> on every build (see <code>eleventy.config.js</code>). It also builds the pages and copies scripts, fonts, icons and vendor files (Chart.js) into <code>_site/assets/</code>.</p>
 
 				<h2 id="doc-structure">Project structure</h2>
 				<pre><code>src/

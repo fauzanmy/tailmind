@@ -17,22 +17,20 @@ Tailmind is built with [Eleventy](https://www.11ty.dev/) (Nunjucks templates) an
 
 ```bash
 pnpm install
-pnpm dev      # Eleventy dev server + Tailwind watch at http://localhost:8080
+pnpm dev      # Eleventy dev server at http://localhost:8080 (rebuilds the CSS on every change)
 pnpm build    # production build to _site/
 pnpm preview  # serve the built _site/
 ```
 
-`pnpm build` runs Eleventy, compiles Tailwind into `_site/assets/css/style.css` and adds the Tailmind header comment (version, author and license from `package.json`).
+Eleventy compiles Tailwind itself (see `eleventy.config.js`) into `_site/assets/css/style.css`, with the Tailmind header comment (version, author and license from `package.json`). So `pnpm build` and a plain `npx @11ty/eleventy` give the same output.
 
 ### Deploy (Cloudflare Pages)
 
 | Setting | Value |
 | --- | --- |
-| Framework preset | None |
-| Build command | `pnpm build` |
+| Framework preset | None or Eleventy |
+| Build command | `pnpm build` (or `npx @11ty/eleventy`) |
 | Build output directory | `_site` |
-
-Don't use the Eleventy preset (`npx @11ty/eleventy`): it builds only the pages, so `style.css` is missing and the site renders without CSS.
 
 ### Project structure
 
@@ -48,7 +46,7 @@ src/
 │   └── macros/icon.njk      # {{ icon("name") }} from the SVG sprite
 ├── assets/
 │   ├── css/
-│   │   ├── tailwind.css     # entry: imports only (compiled by @tailwindcss/cli)
+│   │   ├── tailwind.css     # entry: imports only (compiled by Eleventy into style.css)
 │   │   ├── theme/           # fonts, font stacks (tokens.css), color tokens (semantic.css)
 │   │   ├── base/            # element defaults
 │   │   ├── layout/          # dashboard grid, sidebar, header, page blocks, auth layout

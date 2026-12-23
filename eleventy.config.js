@@ -2,6 +2,43 @@
  * Eleventy configuration for Tailmind
  * https://www.11ty.dev/docs/config/
  */
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import { compile } from "@tailwindcss/node";
+import { Scanner } from "@tailwindcss/oxide";
+
+const CSS_INPUT = "src/assets/css/tailwind.css";
+const CSS_OUTPUT = "assets/css/style.css";
+
+/** Header comment for the compiled stylesheet, from package.json */
+async function cssBanner() {
+	const pkg = JSON.parse(await readFile("package.json", "utf8"));
+	return `/*!
+ *   Tailmind v${pkg.version}
+ *   Author: ${pkg.author}
+ *   Website: ${pkg.homepage}
+ *   License: Open source - ${pkg.license} <https://opensource.org/licenses/${pkg.license}>
+ */
+`;
+}
+
+/** Compile Tailwind the same way @tailwindcss/cli does: compile, scan the sources, build */
+async function buildCss(outputDir) {
+	const input = path.resolve(CSS_INPUT);
+	const base = path.dirname(input);
+	const compiler = await compile(await readFile(input, "utf8"), { base, onDependency() {} });
+	const root =
+		compiler.root === "none" ? [] :
+		compiler.root === null ? [{ base, pattern: "**/*", negated: false }] :
+		[{ ...compiler.root, negated: false }];
+	const scanner = new Scanner({ sources: [...root, ...compiler.sources] });
+	const css = compiler.build(scanner.scan());
+
+	const output = path.join(outputDir, CSS_OUTPUT);
+	await mkdir(path.dirname(output), { recursive: true });
+	await writeFile(output, (await cssBanner()) + css);
+}
+
 export default function (eleventyConfig) {
 	// Static assets
 	eleventyConfig.addPassthroughCopy({ public: "/" });
@@ -24,11 +61,11 @@ export default function (eleventyConfig) {
 		children.some((child) => child.url === url),
 	);
 
-	// Tailwind CSS is compiled separately by @tailwindcss/cli into _site/assets/css.
-	// Let the dev server reload when that output changes.
-	eleventyConfig.setServerOptions({
-		watch: ["_site/assets/css/**/*.css"],
-	});
+	// Tailwind CSS: compiled by Eleventy itself on every build, so any build command
+	// (`pnpm build`, `npx @11ty/eleventy`, a hosting preset) produces assets/css/style.css.
+	// Each rebuild rescans the templates and scripts for class names.
+	eleventyConfig.addWatchTarget("src/assets/css/");
+	eleventyConfig.on("eleventy.before", ({ directories }) => buildCss(directories.output));
 
 	return {
 		dir: {
