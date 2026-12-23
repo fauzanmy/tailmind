@@ -2,7 +2,7 @@
  * Charts: draws Chart.js charts whose colors come from the Tailmind color tokens,
  * and redraws them when the theme switches between light and dark.
  *
- * Chart.js (MIT) is loaded from /assets/vendor/chart.js only on pages that have a chart.
+ * Chart.js (MIT) is loaded from assets/vendor/chart.js only on pages that have a chart.
  *
  * Markup: a canvas inside a sized .chart box, pointing at a JSON spec by id.
  *
@@ -31,7 +31,9 @@
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
-const CHART_SRC = '/assets/vendor/chart.js/chart.umd.min.js';
+import { assetUrl } from '../utils/assets.js';
+
+const CHART_SRC = 'vendor/chart.js/chart.umd.min.js';
 
 // Token names that a dataset color may use, mapped to their CSS custom property
 const COLOR_TOKENS = {
@@ -54,9 +56,9 @@ function loadChartJs() {
 
 	loading ??= new Promise((resolve, reject) => {
 		const script = document.createElement('script');
-		script.src = CHART_SRC;
+		script.src = assetUrl(CHART_SRC);
 		script.onload = () => resolve(window.Chart);
-		script.onerror = () => reject(new Error(`Chart.js could not be loaded from ${CHART_SRC}`));
+		script.onerror = () => reject(new Error(`Chart.js could not be loaded from ${script.src}`));
 		document.head.append(script);
 	});
 	return loading;

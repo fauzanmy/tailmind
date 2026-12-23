@@ -19,10 +19,10 @@
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
-const ICONS = '/assets/icons/icons.svg';
+import { iconHref } from '../utils/assets.js';
 
 function icon(name, extra = '') {
-	return `<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="${ICONS}#${name}"></use></svg>`;
+	return `<svg class="icon ${extra}" aria-hidden="true" focusable="false"><use href="${iconHref(name)}"></use></svg>`;
 }
 
 function formatSize(bytes) {

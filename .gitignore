@@ -136,3 +136,6 @@ dist
 
 # Eleventy build output
 _site/
+
+# Release build (pnpm build:release)
+release/

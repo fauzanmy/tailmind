@@ -23,6 +23,8 @@
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
+import { iconHref } from '../utils/assets.js';
+
 const states = new WeakMap();
 const collator = new Intl.Collator(document.documentElement.lang || undefined, { numeric: true, sensitivity: 'base' });
 
@@ -82,14 +84,13 @@ function pageButton(label, page, { current = false, disabled = false, ariaLabel,
 	return button;
 }
 
-const PREV_ICON = '<svg class="icon rotate-180" aria-hidden="true" focusable="false"><use href="/assets/icons/icons.svg#chevron-right"></use></svg>';
-const NEXT_ICON = '<svg class="icon" aria-hidden="true" focusable="false"><use href="/assets/icons/icons.svg#chevron-right"></use></svg>';
+const chevron = (extra = '') => `<svg class="icon${extra}" aria-hidden="true" focusable="false"><use href="${iconHref('chevron-right')}"></use></svg>`;
 
 function renderPages(container, state, totalPages) {
 	const nav = container.querySelector('[data-table-pages]');
 	if (!nav) return;
 
-	const buttons = [pageButton(PREV_ICON, state.page - 1, { disabled: state.page <= 1, ariaLabel: 'Previous page', kind: 'prev' })];
+	const buttons = [pageButton(chevron(' rotate-180'), state.page - 1, { disabled: state.page <= 1, ariaLabel: 'Previous page', kind: 'prev' })];
 
 	pageList(state.page, totalPages).forEach((page) => {
 		if (page === 'gap') {
@@ -103,7 +104,7 @@ function renderPages(container, state, totalPages) {
 		}
 	});
 
-	buttons.push(pageButton(NEXT_ICON, state.page + 1, { disabled: state.page >= totalPages, ariaLabel: 'Next page', kind: 'next' }));
+	buttons.push(pageButton(chevron(), state.page + 1, { disabled: state.page >= totalPages, ariaLabel: 'Next page', kind: 'next' }));
 	nav.replaceChildren(...buttons);
 	nav.classList.toggle('hidden', totalPages <= 1);
 }

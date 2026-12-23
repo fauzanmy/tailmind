@@ -8,6 +8,7 @@
         "dev": "eleventy --serve --quiet",
         "build": "npm-run-all clean build:11ty",
         "build:11ty": "eleventy",
+        "build:release": "node scripts/release.js",
         "clean": "node -e \"fs.rmSync('_site',{recursive:true,force:true})\"",
         "preview": "eleventy-dev-server --dir=_site"
     },
@@ -27,6 +28,7 @@
         "@tailwindcss/cli": "^4.3.5",
         "@tailwindcss/node": "4.3.5",
         "@tailwindcss/oxide": "4.3.5",
+        "esbuild": "^0.28.2",
         "npm-run-all2": "^9.1.0",
         "tailwindcss": "^4.3.5"
     },

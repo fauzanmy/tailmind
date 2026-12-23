@@ -35,10 +35,13 @@ Tailmind is built with [Eleventy](https://www.11ty.dev/) (Nunjucks templates) an
 pnpm install
 pnpm dev      # Eleventy dev server at http://localhost:8080 (rebuilds the CSS on every change)
 pnpm build    # production build to _site/
+pnpm build:release  # release build to dist/ (opens from file://) + release/tailmind-<version>.zip
 pnpm preview  # serve the built _site/
 ```
 
 Eleventy compiles Tailwind itself (see `eleventy.config.js`) into `_site/assets/css/style.css` (readable) and `style.min.css` (minified, for production), both with the Tailmind header comment (version, author and license from `package.json`). Built pages load `style.min.css`; the dev server loads `style.css`. So `pnpm build` and a plain `npx @11ty/eleventy` give the same output.
+
+`pnpm build:release` (`scripts/release.js`) builds the same pages into `dist/` so they open straight from `file://` with no server: every URL is relative (`/forms/elements/` becomes `../../forms/elements/index.html`), the scripts are bundled by esbuild into one classic `assets/js/main.js`, the icon sprite is inlined in each page, and pages load the readable `style.css`. It then zips `dist/` with `LICENSE` and `README.md` into `release/tailmind-<version>.zip`, ready to attach to a GitHub release.
 
 ### Deploy (Cloudflare Pages)
 
