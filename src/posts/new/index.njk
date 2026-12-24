@@ -1,0 +1,235 @@
+---
+title: Add Post
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set categories = [
+	{ name: "Guides",  count: 9, checked: true },
+	{ name: "News",    count: 6 },
+	{ name: "Recipes", count: 5 },
+	{ name: "Stories", count: 4 }
+] -%}
+{%- set popularTags = ["coffee", "tea", "brewing", "tips", "recipes", "store"] -%}
+{%- set formats = [
+	{ key: "bold",    label: "Bold",    text: "B",  cls: "font-bold" },
+	{ key: "italic",  label: "Italic",  text: "I",  cls: "italic font-serif" },
+	{ key: "heading", label: "Heading", text: "H",  cls: "font-bold" },
+	{ key: "link",    label: "Link",    icon: "link-45deg" },
+	{ key: "list",    label: "List",    icon: "list" },
+	{ key: "quote",   label: "Quote",   text: "“", cls: "text-lg leading-none" },
+	{ key: "code",    label: "Code",    text: "</>", cls: "font-mono text-xs" }
+] -%}
+
+<form class="space-y-6" action="#" method="post" data-validate data-demo novalidate aria-labelledby="post-title-heading">
+	{#- In CodeIgniter, add <?= csrf_field() ?> here -#}
+
+	<header class="page-header">
+		<div>
+			<h2 id="post-title-heading" class="page-title">Add post</h2>
+			<p class="page-description">Write in Markdown. Save a draft at any time; publish when it's ready.</p>
+		</div>
+		<div class="page-actions">
+			<a class="btn btn-neutral btn-ghost" href="/posts/">Cancel</a>
+			<button class="btn btn-neutral" type="button">{{ icon("archive") }} Save draft</button>
+			<button class="btn btn-primary" type="submit">{{ icon("check") }} Publish</button>
+		</div>
+	</header>
+
+	<div class="alert alert-danger hidden" role="alert" tabindex="-1" data-error-summary>
+		{{ icon("x-circle", "alert-icon") }}
+		<div class="alert-body">
+			<p class="alert-title">Fix <span data-error-count>0</span> field(s) before publishing</p>
+			<ul class="list-disc pl-5 [&_a]:underline [&_a]:underline-offset-2" data-error-list></ul>
+		</div>
+	</div>
+
+	<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+		{{ icon("check-circle", "alert-icon") }}
+		<div class="alert-body">
+			<p><span class="alert-title">Ready to publish.</span> In a real app the post is saved now; this demo stops here. <a class="font-medium underline underline-offset-2" href="/posts/">Back to all posts</a></p>
+		</div>
+	</div>
+
+	<div class="content-split">
+
+		{#- Main column: title, slug, content, excerpt, SEO -#}
+		<div class="space-y-6">
+
+			<section class="card" aria-label="Post content">
+				<div class="card-body space-y-5">
+					<div class="form-group">
+						<label class="form-label" for="post-title">Title</label>
+						<input class="form-control form-control-lg font-semibold" id="post-title" name="title" type="text" required maxlength="120"
+							placeholder="A clear, specific title" aria-describedby="post-title-count"
+							data-msg-required="Give the post a title.">
+						<p class="form-hint text-right" id="post-title-count" data-char-count="#post-title"></p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="post-slug">Address</label>
+						<div class="input-group">
+							<span class="input-addon">tailmind.app/blog/</span>
+							<input class="form-control font-mono" id="post-slug" name="slug" type="text" required pattern="[a-z0-9]+(-[a-z0-9]+)*" data-slug-from="#post-title"
+								aria-describedby="post-slug-hint"
+								data-msg-required="The post needs an address." data-msg-pattern="Use lowercase letters, numbers and single hyphens.">
+						</div>
+						<p class="form-hint" id="post-slug-hint">Filled in from the title. Edit it to choose your own.</p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="post-content">Content</label>
+						<div class="overflow-hidden rounded-lg border border-strong focus-within:outline-2 focus-within:-outline-offset-1 focus-within:outline-focus-ring has-[[aria-invalid=true]]:border-danger">
+							<div class="flex flex-wrap items-center gap-1 border-b bg-surface px-2 py-1.5" role="toolbar" aria-label="Formatting" aria-controls="post-content">
+								{%- for f in formats %}
+								<button class="btn btn-neutral btn-ghost btn-sm btn-square" type="button" data-format="{{ f.key }}" data-format-target="#post-content" title="{{ f.label }}" aria-label="{{ f.label }}">
+									{%- if f.icon %}{{ icon(f.icon) }}{% else %}<span class="{{ f.cls }}" aria-hidden="true">{{ f.text }}</span>{% endif -%}
+								</button>
+								{%- if loop.index == 3 or loop.index == 5 %}<span class="mx-1 h-5 w-px bg-border" aria-hidden="true"></span>{% endif %}
+								{%- endfor %}
+								<span class="ml-auto pr-1 text-xs text-muted">Markdown</span>
+							</div>
+							<textarea class="form-control min-h-80 rounded-none border-0 font-mono text-sm leading-7 focus:outline-none" id="post-content" name="content" rows="14" required minlength="50"
+								placeholder="Start writing…" aria-describedby="post-content-count"
+								data-msg-required="Write the post content." data-msg-minlength="Write at least 50 characters."></textarea>
+						</div>
+						<p class="form-error hidden" id="post-content-error">{{ icon("x-circle") }} <span data-error-text></span></p>
+						<p class="form-hint text-right" id="post-content-count"><span data-char-count="#post-content"></span> characters</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="post-excerpt-heading">
+				<header class="card-header">
+					<div>
+						<h3 id="post-excerpt-heading" class="card-title">Excerpt</h3>
+						<p class="card-subtitle">Shown on the blog list and when the post is shared.</p>
+					</div>
+				</header>
+				<div class="card-body">
+					<div class="form-group">
+						<label class="sr-only" for="post-excerpt">Excerpt</label>
+						<textarea class="form-control" id="post-excerpt" name="excerpt" rows="3" maxlength="160" aria-describedby="post-excerpt-count"></textarea>
+						<p class="form-hint text-right" id="post-excerpt-count" data-char-count="#post-excerpt"></p>
+					</div>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="post-seo-heading">
+				<header class="card-header">
+					<div>
+						<h3 id="post-seo-heading" class="card-title">Search engine listing</h3>
+						<p class="card-subtitle">How the post can look in search results. Leave empty to use the title and excerpt.</p>
+					</div>
+				</header>
+				<div class="card-body space-y-5">
+					<div class="rounded-lg border bg-surface-muted p-4" aria-label="Search result preview">
+						<p class="truncate text-xs text-muted">tailmind.app › blog › <span data-mirror="#post-slug" data-mirror-empty="post-address"></span></p>
+						<p class="mt-1 truncate text-base font-medium text-link" data-mirror="#post-seo-title" data-mirror-fallback="#post-title" data-mirror-empty="Post title"></p>
+						<p class="mt-1 line-clamp-2 text-sm" data-mirror="#post-seo-description" data-mirror-fallback="#post-excerpt" data-mirror-empty="A short description of the post appears here."></p>
+					</div>
+					<div class="form-group">
+						<div class="flex items-center justify-between gap-3">
+							<label class="form-label" for="post-seo-title">Meta title <span class="form-optional">(optional)</span></label>
+							<span class="form-hint" data-char-count="#post-seo-title"></span>
+						</div>
+						<input class="form-control" id="post-seo-title" name="meta_title" type="text" maxlength="60">
+					</div>
+					<div class="form-group">
+						<div class="flex items-center justify-between gap-3">
+							<label class="form-label" for="post-seo-description">Meta description <span class="form-optional">(optional)</span></label>
+							<span class="form-hint" data-char-count="#post-seo-description"></span>
+						</div>
+						<textarea class="form-control" id="post-seo-description" name="meta_description" rows="2" maxlength="160"></textarea>
+					</div>
+				</div>
+			</section>
+		</div>
+
+		{#- Aside: publish settings, categories, tags, featured image -#}
+		<aside class="content-aside" aria-label="Post settings">
+
+			<section class="card" aria-labelledby="post-publish-heading">
+				<header class="card-header"><h3 id="post-publish-heading" class="card-title">Publish</h3></header>
+				<div class="card-body space-y-4">
+					<div class="form-group">
+						<label class="form-label" for="post-status">Status</label>
+						<select class="form-control" id="post-status" name="status">
+							<option value="draft">Draft</option>
+							<option value="pending">Pending review</option>
+							<option value="published" selected>Published</option>
+						</select>
+					</div>
+					<fieldset class="space-y-2">
+						<legend class="form-label mb-2">Visibility</legend>
+						<label class="form-check"><input type="radio" name="visibility" value="public" checked> Public</label>
+						<label class="form-check"><input type="radio" name="visibility" value="members"> Members only</label>
+						<label class="form-check"><input type="radio" name="visibility" value="private"> Private (only editors)</label>
+					</fieldset>
+					<div class="form-group">
+						<label class="form-label" for="post-date">Publish on</label>
+						<input class="form-control" id="post-date" name="published_at" type="datetime-local" aria-describedby="post-date-hint">
+						<p class="form-hint" id="post-date-hint">Leave empty to publish now. A future date schedules the post.</p>
+					</div>
+					<label class="form-switch"><input type="checkbox" role="switch" name="allow_comments" checked> Allow comments</label>
+				</div>
+				<footer class="card-footer form-actions">
+					<button class="btn btn-neutral btn-sm" type="button">{{ icon("eye") }} Preview</button>
+					<button class="btn btn-primary btn-sm" type="submit">Publish</button>
+				</footer>
+			</section>
+
+			<fieldset class="card" aria-describedby="post-category-hint">
+				<legend class="sr-only">Category</legend>
+				<header class="card-header">
+					<h3 class="card-title" aria-hidden="true">Category</h3>
+					<a class="text-sm font-medium text-link hover:underline" href="/posts/categories/">Manage</a>
+				</header>
+				<div class="card-body space-y-2">
+					{%- for c in categories %}
+					<label class="form-check justify-between">
+						<span class="flex items-center gap-2.5"><input type="checkbox" name="categories[]" value="{{ c.name | lower }}"{% if c.checked %} checked{% endif %}> {{ c.name }}</span>
+						<span class="text-xs text-muted">{{ c.count }}</span>
+					</label>
+					{%- endfor %}
+					<p class="form-hint pt-1" id="post-category-hint">Pick one or more.</p>
+				</div>
+			</fieldset>
+
+			<section class="card" aria-labelledby="post-tags-heading">
+				<header class="card-header">
+					<h3 id="post-tags-heading" class="card-title">Tags</h3>
+					<a class="text-sm font-medium text-link hover:underline" href="/posts/tags/">Manage</a>
+				</header>
+				<div class="card-body space-y-3">
+					<div class="form-group">
+						<label class="sr-only" for="post-tags">Tags</label>
+						<input class="form-control" id="post-tags" name="tags" type="text" placeholder="coffee, brewing" aria-describedby="post-tags-hint">
+						<p class="form-hint" id="post-tags-hint">Separate tags with commas.</p>
+					</div>
+					<div>
+						<p class="text-xs text-muted">Most used</p>
+						<ul class="mt-2 flex flex-wrap gap-1.5">
+							{%- for t in popularTags %}
+							<li class="badge">{{ t }}</li>
+							{%- endfor %}
+						</ul>
+					</div>
+				</div>
+			</section>
+
+			<section class="card" aria-labelledby="post-image-heading">
+				<header class="card-header"><h3 id="post-image-heading" class="card-title">Featured image</h3></header>
+				<div class="card-body space-y-3">
+					<div class="dropzone px-4 py-6" data-dropzone data-max-size="2097152">
+						{{ icon("upload") }}
+						<p class="dropzone-title">Drop an image or click</p>
+						<p id="post-image-hint">JPG, PNG or WebP, up to 2 MB, at least 1200 × 630 px</p>
+						<input type="file" name="featured_image" accept="image/png,image/jpeg,image/webp" aria-label="Choose a featured image" aria-describedby="post-image-hint">
+					</div>
+					<ul class="file-list hidden" data-dropzone-list aria-label="Chosen image"></ul>
+				</div>
+			</section>
+
+		</aside>
+	</div>
+</form>

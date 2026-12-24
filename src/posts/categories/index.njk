@@ -1,0 +1,205 @@
+---
+title: Categories
+---
+{% from "macros/icon.njk" import icon %}
+
+{#- Each category has a color from the token set, shown as a badge on posts -#}
+{%- set colors = [
+	{ key: "primary", label: "Blue",   badge: "badge-primary", swatch: "bg-primary" },
+	{ key: "success", label: "Green",  badge: "badge-success", swatch: "bg-success" },
+	{ key: "warning", label: "Yellow", badge: "badge-warning", swatch: "bg-warning" },
+	{ key: "info",    label: "Sky",    badge: "badge-info",    swatch: "bg-info" },
+	{ key: "danger",  label: "Red",    badge: "badge-danger",  swatch: "bg-danger" },
+	{ key: "neutral", label: "Gray",   badge: "badge-neutral", swatch: "bg-[var(--text-muted)]" }
+] -%}
+
+{%- set categories = [
+	{ name: "Guides",        slug: "guides",        color: 0, posts: 9, description: "Step-by-step how-tos for brewing and storing." },
+	{ name: "Brewing",       slug: "brewing",       color: 0, posts: 5, description: "French press, pour-over and cold brew.", parent: "Guides" },
+	{ name: "Storage",       slug: "storage",       color: 0, posts: 2, description: "Keeping coffee and tea fresh.", parent: "Guides" },
+	{ name: "News",          slug: "news",          color: 3, posts: 6, description: "Store openings, promos and opening hours." },
+	{ name: "Recipes",       slug: "recipes",       color: 2, posts: 5, description: "Drinks and snacks to make at home." },
+	{ name: "Stories",       slug: "stories",       color: 1, posts: 4, description: "Customers, suppliers and the team." },
+	{ name: "Uncategorized", slug: "uncategorized", color: 5, posts: 1, description: "Posts without a category land here.", locked: true }
+] -%}
+
+<div class="space-y-6">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">Categories</h2>
+			<p class="page-description">Group posts by topic. A post can be in more than one category; a child category sits under a parent.</p>
+		</div>
+		<div class="page-actions">
+			<a class="btn btn-neutral" href="/posts/tags/">Tags</a>
+			<a class="btn btn-primary" href="/posts/new/">{{ icon("plus-lg") }} Add post</a>
+		</div>
+	</header>
+
+	<div class="content-split content-split-start">
+
+		{#- Add form -#}
+		<aside class="content-aside" aria-labelledby="category-form-title">
+			<form class="card" id="category-form" action="#" method="post" data-validate data-demo novalidate aria-labelledby="category-form-title">
+				{#- In CodeIgniter, add <?= csrf_field() ?> here -#}
+				<header class="card-header">
+					<div>
+						<h3 id="category-form-title" class="card-title">Add category</h3>
+						<p class="card-subtitle">It shows up in the post editor right away.</p>
+					</div>
+				</header>
+				<div class="card-body space-y-4">
+					<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+						{{ icon("check-circle", "alert-icon") }}
+						<div class="alert-body"><p><span class="alert-title">Category added.</span> This demo doesn't save it.</p></div>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="cat-name">Name</label>
+						<input class="form-control" id="cat-name" name="name" type="text" required maxlength="40"
+							data-msg-required="Give the category a name.">
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="cat-slug">Slug</label>
+						<input class="form-control font-mono" id="cat-slug" name="slug" type="text" required pattern="[a-z0-9]+(-[a-z0-9]+)*" data-slug-from="#cat-name"
+							aria-describedby="cat-slug-hint"
+							data-msg-required="The category needs a slug." data-msg-pattern="Use lowercase letters, numbers and single hyphens.">
+						<p class="form-hint" id="cat-slug-hint">Used in the address: /blog/category/<span class="font-mono" data-mirror="#cat-slug" data-mirror-empty="slug"></span></p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="cat-parent">Parent <span class="form-optional">(optional)</span></label>
+						<select class="form-control" id="cat-parent" name="parent">
+							<option value="">None (top level)</option>
+							{%- for c in categories %}{% if not c.parent and not c.locked %}
+							<option value="{{ c.slug }}">{{ c.name }}</option>
+							{%- endif %}{% endfor %}
+						</select>
+					</div>
+
+					<fieldset>
+						<legend class="form-label mb-2">Color</legend>
+						<div class="flex flex-wrap gap-2">
+							{%- for c in colors %}
+							<label class="relative cursor-pointer" title="{{ c.label }}">
+								<input class="peer sr-only" type="radio" name="color" value="{{ c.key }}"{% if loop.first %} checked{% endif %}>
+								<span class="flex size-8 items-center justify-center rounded-full ring-offset-2 ring-offset-surface peer-checked:ring-2 peer-checked:ring-primary peer-focus-visible:outline-2 peer-focus-visible:outline-offset-4 peer-focus-visible:outline-focus-ring {{ c.swatch }}">
+									<span class="sr-only">{{ c.label }}</span>
+								</span>
+							</label>
+							{%- endfor %}
+						</div>
+						<p class="form-hint mt-2">Shown as the category's badge on posts.</p>
+					</fieldset>
+
+					<div class="form-group">
+						<label class="form-label" for="cat-description">Description <span class="form-optional">(optional)</span></label>
+						<textarea class="form-control" id="cat-description" name="description" rows="3" maxlength="160" aria-describedby="cat-description-count"></textarea>
+						<p class="form-hint text-right" id="cat-description-count" data-char-count="#cat-description"></p>
+					</div>
+				</div>
+				<footer class="card-footer form-actions">
+					<button class="btn btn-neutral" type="reset">Clear</button>
+					<button class="btn btn-primary" type="submit">{{ icon("plus-lg") }} Add category</button>
+				</footer>
+			</form>
+		</aside>
+
+		{#- List -#}
+		<section class="data-table" data-table data-select data-page-size="25" aria-labelledby="category-list-title">
+			<h3 id="category-list-title" class="sr-only">All categories</h3>
+
+			<div class="data-table-toolbar">
+				<div class="form-group data-table-search">
+					<label class="form-label" for="cat-search">Search</label>
+					<div class="input-icon">
+						{{ icon("search") }}
+						<input class="form-control" id="cat-search" type="search" placeholder="Name, slug or description" data-table-search aria-controls="category-table">
+					</div>
+				</div>
+			</div>
+
+			<div class="hidden" data-select-bar role="region" aria-label="Bulk actions">
+				<div class="flex flex-wrap items-center gap-3 rounded-xl border bg-primary-subtle px-4 py-2">
+					<p class="text-sm font-semibold text-link" aria-live="polite"><span data-select-count>0</span> selected</p>
+					<div class="ml-auto flex flex-wrap gap-2">
+						<button class="btn btn-danger btn-outline btn-sm toggle-button" type="button" data-target="modal-delete-category" aria-expanded="false" aria-controls="modal-delete-category">{{ icon("trash") }} Delete</button>
+						<button class="btn btn-neutral btn-ghost btn-sm" type="button" data-select-clear>Clear</button>
+					</div>
+				</div>
+			</div>
+
+			<div class="table-wrap table-hover">
+				<table id="category-table">
+					<thead>
+						<tr>
+							<th scope="col" class="w-10"><label class="form-check"><input type="checkbox" data-select-all aria-label="Select all categories"></label></th>
+							<th scope="col"><button class="sort-button" type="button" data-sort="text">Name {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col" class="hidden md:table-cell">Description</th>
+							<th scope="col" class="text-right"><button class="sort-button" type="button" data-sort="number">Posts {{ icon("chevron-down", "sort-icon") }}</button></th>
+							<th scope="col" class="w-24"><span class="sr-only">Actions</span></th>
+						</tr>
+					</thead>
+					<tbody>
+						{%- for c in categories %}
+						{%- set color = colors[c.color] %}
+						<tr>
+							<td><label class="form-check"><input type="checkbox" data-select-row aria-label="Select {{ c.name }}"{% if c.locked %} disabled{% endif %}></label></td>
+							<td data-value="{{ (c.parent ~ ' ' if c.parent else '') ~ c.name }}">
+								<div class="flex items-center gap-2{% if c.parent %} pl-6{% endif %}">
+									{%- if c.parent %}<span class="cell-muted" aria-hidden="true">└</span>{% endif %}
+									<span class="badge {{ color.badge }}"><span class="badge-dot"></span>{{ c.name }}</span>
+									{%- if c.locked %}<span class="text-xs text-muted">Default</span>{% endif %}
+								</div>
+								<p class="cell-muted mt-1 font-mono text-xs{% if c.parent %} pl-6{% endif %}">/{{ c.slug }}{% if c.parent %}<span class="sr-only">, under {{ c.parent }}</span>{% endif %}</p>
+								<p class="cell-muted mt-1 text-xs md:hidden{% if c.parent %} pl-6{% endif %}">{{ c.description }}</p>
+							</td>
+							<td class="hidden max-w-sm md:table-cell">{{ c.description }}</td>
+							<td class="text-right tabular-nums" data-value="{{ c.posts }}"><a class="text-link hover:underline" href="/posts/">{{ c.posts }}</a></td>
+							<td>
+								<div class="flex justify-end gap-1">
+									<a class="btn btn-neutral btn-ghost btn-sm btn-square" href="#category-form" aria-label="Edit {{ c.name }}">{{ icon("pencil") }}</a>
+									{%- if c.locked %}
+									<button class="btn btn-danger btn-ghost btn-sm btn-square" type="button" disabled aria-label="{{ c.name }} can't be deleted">{{ icon("trash") }}</button>
+									{%- else %}
+									<button class="btn btn-danger btn-ghost btn-sm btn-square toggle-button" type="button" data-target="modal-delete-category" aria-expanded="false" aria-controls="modal-delete-category" aria-label="Delete {{ c.name }}">{{ icon("trash") }}</button>
+									{%- endif %}
+								</div>
+							</td>
+						</tr>
+						{%- endfor %}
+						<tr class="hidden" data-table-empty>
+							<td class="table-empty" colspan="5">
+								<p class="font-medium text-primary">No categories match</p>
+								<p class="mt-1">Try another search, or add the category on the left.</p>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div class="data-table-footer">
+				<p data-table-info aria-live="polite"></p>
+				<nav class="pagination" aria-label="Category pages" data-table-pages></nav>
+			</div>
+
+			<p class="text-sm text-muted">“Uncategorized” is the default: it can't be deleted, and posts from a deleted category move into it.</p>
+		</section>
+
+	</div>
+</div>
+
+<div id="modal-delete-category" class="modal modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="modal-delete-category-title" aria-describedby="modal-delete-category-desc" data-toggle-target data-overlay>
+	<div class="modal-body flex gap-4 pt-6">
+		<span class="modal-icon bg-danger-subtle text-danger">{{ icon("trash") }}</span>
+		<div>
+			<h2 id="modal-delete-category-title" class="modal-title">Delete category?</h2>
+			<p id="modal-delete-category-desc" class="mt-2">Its posts stay published and move to “Uncategorized”. Child categories move up one level.</p>
+		</div>
+	</div>
+	<footer class="modal-footer">
+		<button class="btn btn-neutral dismiss" type="button" data-target="modal-delete-category" data-autofocus>Cancel</button>
+		<button class="btn btn-danger dismiss" type="button" data-target="modal-delete-category">Delete</button>
+	</footer>
+</div>

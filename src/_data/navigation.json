@@ -2,7 +2,17 @@
 	{
 		"title": "Main",
 		"items": [
-			{ "label": "Dashboard", "url": "/", "icon": "speedometer" }
+			{ "label": "Dashboard", "url": "/", "icon": "speedometer" },
+			{
+				"label": "Posts",
+				"icon": "file-earmark-text",
+				"children": [
+					{ "label": "All Posts", "url": "/posts/" },
+					{ "label": "Add Post", "url": "/posts/new/" },
+					{ "label": "Category", "url": "/posts/categories/" },
+					{ "label": "Tag", "url": "/posts/tags/" }
+				]
+			}
 		]
 	},
 	{

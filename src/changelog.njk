@@ -16,6 +16,32 @@ title: Changelog
 
 {%- set releases = [
 	{
+		version: "unreleased",
+		unreleased: true,
+		date: "24 Dec 2026",
+		iso: "2026-12-24",
+		summary: "Changes made after 0.2.0 that will go into the next version.",
+		changes: {
+			added: [
+				"Posts section in the sidebar (Main), with All Posts, Add Post, Category and Tag.",
+				"All Posts: post list with search, status and category filters, sorting, paging, and bulk publish, draft and trash.",
+				"Add Post: editor with a slug from the title, a Markdown toolbar, excerpt and meta fields with character counts, a search listing preview, publish settings, categories, tags and a featured image.",
+				"Category: add form with a parent and a token color; list with child categories, post counts, bulk delete and a delete confirmation.",
+				"Tag: add form; list with an unused filter and merging; tag cloud sized by how often a tag is used.",
+				"form-helpers.js: character counts, slug from a title, live previews and Markdown formatting buttons.",
+				"Icons: pencil, eye, trash and plus-lg."
+			],
+			changed: [
+				"Post, category and tag tables show fewer columns on small screens; the hidden columns' key facts (status, author, date, description) move under the title or name."
+			],
+			fixed: [
+				"When several buttons open the same modal, focus now returns to the one that opened it (toggle.js 0.10.1).",
+				"Pages with a main + aside layout (Category, Tag) no longer scroll sideways on mobile: content-split, content-grid, form-grid, form-section and the auth layout now have a single shrinkable column below their breakpoint, so wide tables scroll inside their own box.",
+				"The dashboard grid on large screens uses 260px + minmax(0, 1fr), so wide content can't push the main column past the window."
+			]
+		}
+	},
+	{
 		version: "0.2.0",
 		date: "23 Dec 2026",
 		iso: "2026-12-23",
@@ -91,7 +117,7 @@ title: Changelog
 	<header class="page-header">
 		<div>
 			<h2 class="page-title">Changelog</h2>
-			<p class="page-description">Every Tailmind release, newest first. The current version is <strong class="font-semibold text-primary">{{ site.version }}</strong>.</p>
+			<p class="page-description">Every Tailmind release, newest first, with changes not released yet at the top. The current version is <strong class="font-semibold text-primary">{{ site.version }}</strong>.</p>
 		</div>
 		<ul class="flex flex-wrap gap-2" aria-label="Change types">
 			{%- for key, t in types %}
@@ -105,16 +131,17 @@ title: Changelog
 		<li class="grid gap-4 md:grid-cols-[10rem_minmax(0,1fr)] md:gap-8">
 			<div class="md:sticky md:top-20 md:self-start">
 				<p class="flex flex-wrap items-center gap-2">
-					<span class="text-xl font-bold text-primary">v{{ r.version }}</span>
-					{%- if loop.first %}<span class="badge badge-solid badge-primary">Latest</span>{% endif %}
+					<span class="text-xl font-bold text-primary">{{ "Unreleased" if r.unreleased else "v" ~ r.version }}</span>
+					{%- if r.unreleased %}<span class="badge badge-warning">In progress</span>
+					{%- elif loop.first or releases[loop.index0 - 1].unreleased %}<span class="badge badge-solid badge-primary">Latest</span>{% endif %}
 				</p>
-				<p class="mt-1 text-sm text-muted"><time datetime="{{ r.iso }}">{{ r.date }}</time></p>
+				<p class="mt-1 text-sm text-muted">{% if r.unreleased %}Since {% endif %}<time datetime="{{ r.iso }}">{{ r.date }}</time></p>
 			</div>
 
 			<article class="card" aria-labelledby="release-{{ r.version | replace('.', '-') }}">
 				<header class="card-header">
 					<div>
-						<h3 class="card-title" id="release-{{ r.version | replace('.', '-') }}">Tailmind {{ r.version }}</h3>
+						<h3 class="card-title" id="release-{{ r.version | replace('.', '-') }}">{{ "Unreleased changes" if r.unreleased else "Tailmind " ~ r.version }}</h3>
 						<p class="card-subtitle">{{ r.summary }}</p>
 					</div>
 				</header>

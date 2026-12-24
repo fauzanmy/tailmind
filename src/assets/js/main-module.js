@@ -14,5 +14,6 @@ domReady(async () => {
 		import('./components/dropzone.js'),
 		import('./components/password-toggle.js'),
 		import('./components/password-strength.js'),
+		import('./components/form-helpers.js'),
 	]);
 });

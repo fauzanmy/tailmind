@@ -1,0 +1,192 @@
+---
+title: All Posts
+---
+{% from "macros/icon.njk" import icon %}
+
+{#- Sample data: 24 posts, generated so the list has enough rows to search, filter, sort and page -#}
+{%- set titles = [
+	"How to brew coffee with a French press", "Five teas for a rainy afternoon", "Our new store opens in Bandung",
+	"Choosing beans: Arabica or Robusta?", "Palm sugar in everyday cooking", "Packing orders that arrive in one piece",
+	"December promo: free shipping weekend", "A beginner's guide to cold brew", "Meet the team behind the warehouse",
+	"Storing coffee so it stays fresh", "Three cocoa drinks for kids", "What's new in our loyalty program",
+	"Pour-over in four simple steps", "Jasmine tea: from garden to cup", "Holiday opening hours",
+	"Why grind size matters", "Customer story: a café in Medan", "Matching snacks with your coffee",
+	"How we pick our suppliers", "Cleaning your coffee gear", "Spring catalog preview",
+	"Decaf without losing the taste", "Tips for gift boxes", "Year in review: 2026"
+] -%}
+{%- set authors = [
+	{ name: "Rina Wulandari", initials: "RW", tint: "" },
+	{ name: "Budi Santoso",   initials: "BS", tint: "bg-success-subtle text-success" },
+	{ name: "Sari Dewi",      initials: "SD", tint: "bg-warning-subtle text-warning" },
+	{ name: "Jonathan Doe",   initials: "JD", tint: "bg-info-subtle text-info" }
+] -%}
+{%- set categories = ["Guides", "News", "Recipes", "Stories"] -%}
+{%- set tagPool = ["coffee", "tea", "brewing", "store", "promo", "team", "recipes", "tips"] -%}
+{%- set statuses = [
+	{ key: "published", label: "Published",      badge: "success" },
+	{ key: "published", label: "Published",      badge: "success" },
+	{ key: "draft",     label: "Draft",          badge: "neutral" },
+	{ key: "published", label: "Published",      badge: "success" },
+	{ key: "scheduled", label: "Scheduled",      badge: "info" },
+	{ key: "pending",   label: "Pending review", badge: "warning" }
+] -%}
+{%- set months = ["Oct", "Nov", "Dec"] -%}
+{%- set tints = ["from-primary-subtle", "from-warning-subtle", "from-success-subtle", "from-info-subtle"] -%}
+
+<div class="space-y-6">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">All posts</h2>
+			<p class="page-description">{{ titles | length }} posts. Search, filter and sort them, or select several for a bulk action.</p>
+		</div>
+		<div class="page-actions">
+			<a class="btn btn-neutral" href="/posts/categories/">Categories</a>
+			<a class="btn btn-primary" href="/posts/new/">{{ icon("plus-lg") }} Add post</a>
+		</div>
+	</header>
+
+	<div class="data-table" data-table data-select data-page-size="10">
+
+		<div class="data-table-toolbar">
+			<div class="form-group data-table-search">
+				<label class="form-label" for="posts-search">Search</label>
+				<div class="input-icon">
+					{{ icon("search") }}
+					<input class="form-control" id="posts-search" type="search" placeholder="Title, author or tag" data-table-search aria-controls="posts-table">
+				</div>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="posts-status">Status</label>
+				<select class="form-control" id="posts-status" data-table-filter="status" aria-controls="posts-table">
+					<option value="">All statuses</option>
+					<option value="published">Published</option>
+					<option value="draft">Draft</option>
+					<option value="scheduled">Scheduled</option>
+					<option value="pending">Pending review</option>
+				</select>
+			</div>
+			<div class="form-group">
+				<label class="form-label" for="posts-category">Category</label>
+				<select class="form-control" id="posts-category" data-table-filter="category" aria-controls="posts-table">
+					<option value="">All categories</option>
+					{%- for c in categories %}
+					<option>{{ c }}</option>
+					{%- endfor %}
+				</select>
+			</div>
+			<button class="btn btn-neutral btn-ghost" type="button" data-table-reset>Reset</button>
+		</div>
+
+		<div class="hidden" data-select-bar role="region" aria-label="Bulk actions">
+			<div class="flex flex-wrap items-center gap-3 rounded-xl border bg-primary-subtle px-4 py-2">
+				<p class="text-sm font-semibold text-link" aria-live="polite"><span data-select-count>0</span> selected</p>
+				<div class="ml-auto flex flex-wrap gap-2">
+					<button class="btn btn-neutral btn-sm" type="button">{{ icon("check") }} Publish</button>
+					<button class="btn btn-neutral btn-sm" type="button">{{ icon("archive") }} Move to draft</button>
+					<button class="btn btn-danger btn-outline btn-sm" type="button">{{ icon("trash") }} Move to trash</button>
+					<button class="btn btn-neutral btn-ghost btn-sm" type="button" data-select-clear>Clear</button>
+				</div>
+			</div>
+		</div>
+
+		<div class="table-wrap table-hover">
+			<table id="posts-table">
+				<caption class="sr-only">Posts. Column headers with buttons sort the list.</caption>
+				<thead>
+					<tr>
+						<th scope="col" class="w-10"><label class="form-check"><input type="checkbox" data-select-all aria-label="Select all shown posts"></label></th>
+						<th scope="col"><button class="sort-button" type="button" data-sort="text">Title {{ icon("chevron-down", "sort-icon") }}</button></th>
+						<th scope="col" class="hidden lg:table-cell"><button class="sort-button" type="button" data-sort="text">Author {{ icon("chevron-down", "sort-icon") }}</button></th>
+						<th scope="col" class="hidden xl:table-cell">Category</th>
+						<th scope="col" class="hidden xl:table-cell">Tags</th>
+						<th scope="col" class="hidden sm:table-cell">Status</th>
+						<th scope="col" class="hidden md:table-cell" aria-sort="descending"><button class="sort-button" type="button" data-sort="date">Date {{ icon("chevron-down", "sort-icon") }}</button></th>
+						<th scope="col" class="hidden text-right lg:table-cell"><button class="sort-button" type="button" data-sort="number">Views {{ icon("chevron-down", "sort-icon") }}</button></th>
+						<th scope="col" class="w-20 sm:w-28"><span class="sr-only">Actions</span></th>
+					</tr>
+				</thead>
+				<tbody>
+					{%- for title in titles %}
+					{%- set n = loop.index %}
+					{%- set author = authors[(n * 3) % (authors | length)] %}
+					{%- set category = categories[(n * 7) % (categories | length)] %}
+					{%- set status = statuses[(n * 5) % (statuses | length)] %}
+					{%- set tagA = tagPool[(n * 3) % (tagPool | length)] %}
+					{%- set tagB = tagPool[(n * 5 + 1) % (tagPool | length)] %}
+					{%- set day = (n * 11) % 28 + 1 %}
+					{%- set dd = ("0" ~ day) if day < 10 else (day | string) %}
+					{%- set monthIndex = 2 - ((n - 1) // 9) %}
+					{%- set views = 0 if status.key != "published" else ((n * 397) % 4800 + 120) %}
+					{%- set slug = title | slugify %}
+					<tr data-status="{{ status.key }}" data-category="{{ category }}">
+						<td><label class="form-check"><input type="checkbox" data-select-row aria-label="Select “{{ title }}”"></label></td>
+						<td class="min-w-40">
+							<div class="flex items-center gap-3">
+								<span class="media-thumb hidden size-10 shrink-0 sm:flex bg-linear-to-br {{ tints[n % 4] }} to-surface-muted" aria-hidden="true">{{ icon("image", "size-4") }}</span>
+								<div class="min-w-0">
+									<a class="font-medium text-primary hover:text-link hover:underline" href="/posts/new/">{{ title }}</a>
+									<p class="cell-muted hidden max-w-xs truncate font-mono text-xs sm:block">/blog/{{ slug }}</p>
+									{#- Small screens: the hidden columns' key facts, under the title -#}
+									<p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-muted lg:hidden">
+										<span class="badge badge-{{ status.badge }} sm:hidden"><span class="badge-dot"></span>{{ status.label }}</span>
+										<span>{{ author.name }}</span>
+										<span class="md:hidden">· {{ day }} {{ months[monthIndex] }}</span>
+									</p>
+								</div>
+							</div>
+						</td>
+						<td class="hidden whitespace-nowrap lg:table-cell">
+							<span class="flex items-center gap-2">
+								<span class="avatar-initials avatar-sm {{ author.tint }}" aria-hidden="true">{{ author.initials }}</span>
+								{{ author.name }}
+							</span>
+						</td>
+						<td class="hidden xl:table-cell">{{ category }}</td>
+						<td class="hidden xl:table-cell">
+							<ul class="flex flex-wrap gap-1" aria-label="Tags">
+								<li class="badge">{{ tagA }}</li>
+								{%- if tagB != tagA %}<li class="badge">{{ tagB }}</li>{% endif %}
+							</ul>
+						</td>
+						<td class="hidden sm:table-cell"><span class="badge badge-{{ status.badge }}"><span class="badge-dot"></span>{{ status.label }}</span></td>
+						<td class="hidden whitespace-nowrap md:table-cell" data-value="2026-{{ 10 + monthIndex }}-{{ dd }}">
+							{{ day }} {{ months[monthIndex] }} 2026
+							<span class="cell-muted block text-xs">{{ "Publishes at 08:00" if status.key == "scheduled" else ("Last edited" if status.key != "published" else "Published") }}</span>
+						</td>
+						<td class="hidden text-right tabular-nums lg:table-cell" data-value="{{ views }}">{{ views.toLocaleString("id-ID") if views else "—" }}</td>
+						<td>
+							<div class="flex justify-end gap-1">
+								<a class="btn btn-neutral btn-ghost btn-sm btn-square" href="/posts/new/" aria-label="Edit “{{ title }}”">{{ icon("pencil") }}</a>
+								<a class="btn btn-neutral btn-ghost btn-sm btn-square hidden sm:inline-flex" href="#"{% if status.key != 'published' %} aria-disabled="true" tabindex="-1"{% endif %} aria-label="View “{{ title }}”">{{ icon("eye") }}</a>
+								<button class="btn btn-danger btn-ghost btn-sm btn-square" type="button" aria-label="Move “{{ title }}” to trash">{{ icon("trash") }}</button>
+							</div>
+						</td>
+					</tr>
+					{%- endfor %}
+					<tr class="hidden" data-table-empty>
+						<td class="table-empty" colspan="9">
+							<p class="font-medium text-primary">No posts match</p>
+							<p class="mt-1">Try another search, or clear the filters.</p>
+							<button class="btn btn-neutral btn-sm mt-4" type="button" data-table-reset>Clear filters</button>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="data-table-footer">
+			<div class="data-table-page-size">
+				<label for="posts-size">Posts per page</label>
+				<select class="form-control form-control-sm w-auto" id="posts-size" data-table-page-size aria-controls="posts-table">
+					<option>10</option>
+					<option>25</option>
+					<option>50</option>
+				</select>
+			</div>
+			<p data-table-info aria-live="polite"></p>
+			<nav class="pagination" aria-label="Post pages" data-table-pages></nav>
+		</div>
+
+	</div>
+</div>

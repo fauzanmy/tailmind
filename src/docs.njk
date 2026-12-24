@@ -11,9 +11,11 @@ title: Documentation
 	{ id: "doc-tokens",     label: "Color tokens" },
 	{ id: "doc-components", label: "Components" },
 	{ id: "doc-demo",       label: "Demo pages" },
+	{ id: "doc-posts",      label: "Posts (content screens)" },
 	{ id: "doc-js",         label: "JavaScript" },
 	{ id: "doc-icons",      label: "Icons" },
 	{ id: "doc-ci4",        label: "Using with CodeIgniter 4" },
+	{ id: "doc-responsive", label: "Responsive layout" },
 	{ id: "doc-a11y",       label: "Accessibility" },
 	{ id: "doc-browsers",   label: "Browser support" }
 ] -%}
@@ -135,6 +137,40 @@ title: Orders
 			</div>
 
 			<div class="doc-content mt-12">
+				<h2 id="doc-posts" class="mt-0">Posts (content screens)</h2>
+				<p>The <strong>Posts</strong> group in the sidebar shows the screens of a small content manager, built only from the components above. Copy them as the starting point for any list, editor or taxonomy in your app: products, pages, customers.</p>
+				<ul>
+					<li><a href="/posts/">All Posts</a>: a <code>data-table</code> with search, filters (<code>data-table-filter="status"</code>, <code>"category"</code>), sorting, paging and <code>data-select</code> bulk actions. Status badges: published <code>success</code>, draft <code>neutral</code>, scheduled <code>info</code>, pending review <code>warning</code>.</li>
+					<li><a href="/posts/new/">Add Post</a>: an editor in <code>content-split</code>, with the content on the left and the publish settings, categories, tags and featured image in a sticky aside. Validated with <code>form-validation.js</code>.</li>
+					<li><a href="/posts/categories/">Category</a> and <a href="/posts/tags/">Tag</a>: an add form in a sticky aside next to the list. Categories have a parent and a token color; tags have an unused filter, merging and a tag cloud.</li>
+				</ul>
+
+				<h3>Form helpers</h3>
+				<p><code>form-helpers.js</code> adds the small behaviours these screens need. They work in any form:</p>
+				<ul>
+					<li><code>data-char-count="#field"</code> on a hint shows <code>42 / 160</code> for a field with <code>maxlength</code>; it turns <code>text-warning</code> near the limit and <code>text-danger</code> at it.</li>
+					<li><code>data-slug-from="#title"</code> on a slug field fills it from the title while you type, until you edit the slug yourself.</li>
+					<li><code>data-mirror="#field"</code> shows a field's value elsewhere, with <code>data-mirror-fallback</code> and <code>data-mirror-empty</code>; used for the search listing preview.</li>
+					<li><code>data-format="bold"</code> with <code>data-format-target="#content"</code> on a button wraps the selection in Markdown: <code>bold</code>, <code>italic</code>, <code>heading</code>, <code>link</code>, <code>list</code>, <code>quote</code>, <code>code</code>.</li>
+				</ul>
+
+				<h3>In CodeIgniter 4</h3>
+				<p>The pages map onto a few routes. Make the slug again on the server, since the browser's version is only a suggestion:</p>
+				<pre><code>// app/Config/Routes.php
+$routes-&gt;get('posts', 'Posts::index');
+$routes-&gt;get('posts/new', 'Posts::new');
+$routes-&gt;post('posts', 'Posts::create');
+$routes-&gt;get('posts/categories', 'Categories::index');
+$routes-&gt;post('posts/categories', 'Categories::create');
+$routes-&gt;get('posts/tags', 'Tags::index');
+$routes-&gt;post('posts/tags', 'Tags::create');
+
+// In the controller (url helper)
+$slug = url_title($this-&gt;request-&gt;getPost('slug') ?: $this-&gt;request-&gt;getPost('title'), '-', true);</code></pre>
+				<p>The demo forms use <code>data-demo</code>, so a valid submit only shows a message. Remove that attribute and set the form's <code>action</code> to send it for real.</p>
+			</div>
+
+			<div class="doc-content mt-12">
 				<h2 id="doc-js" class="mt-0">JavaScript</h2>
 				<p><code>assets/js/main-module.js</code> is the only script tag. It loads every module below once the page is ready. Each module does nothing on a page without its markup, and all of them use one delegated listener per event, so elements added later work too.</p>
 			</div>
@@ -218,6 +254,34 @@ function icon(string $name, string $class = ''): string
 					<li><strong>Large tables:</strong> page on the server with <code>paginate()</code> and a pager template that uses the <code>pagination</code> classes; see <a href="/tables/data/">Data Tables</a>.</li>
 					<li><strong>Charts:</strong> print the chart spec with <code>json_encode()</code> inside <code>&lt;script type="application/json"&gt;</code>; see <a href="/charts/">Charts</a>.</li>
 				</ul>
+
+				<h2 id="doc-responsive">Responsive layout</h2>
+				<p>Tailmind uses Tailwind's breakpoints: <code>sm</code> 40rem (640px), <code>md</code> 48rem (768px), <code>lg</code> 64rem (1024px), <code>xl</code> 80rem (1280px). Below <code>lg</code> the sidebar slides in over the page with the overlay; from <code>lg</code> it sits beside the content.</p>
+
+				<h3>Grids start with one shrinkable column</h3>
+				<p>Every layout grid (<code>content-split</code>, <code>content-grid</code>, <code>form-grid</code>, <code>form-section</code>, the auth layout) starts with <code>grid-cols-1</code>, which is <code>minmax(0, 1fr)</code>, and adds columns from its breakpoint. A grid without a column setting makes its column as wide as its widest content, so one wide table pushes the whole page sideways. Follow the same rule in your own grids:</p>
+				<pre><code>&lt;!-- Good: the column can shrink, the table scrolls in its own box --&gt;
+&lt;div class="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]"&gt;…&lt;/div&gt;
+
+&lt;!-- Avoid: no columns below lg, the page grows with the table --&gt;
+&lt;div class="grid gap-6 lg:grid-cols-[1fr_20rem]"&gt;…&lt;/div&gt;</code></pre>
+				<p>Use <code>minmax(0, 1fr)</code> instead of <code>1fr</code> in arbitrary columns too, and <code>min-w-0</code> on flex children that hold long text.</p>
+
+				<h3>Tables on small screens</h3>
+				<ul>
+					<li><code>table-wrap</code> scrolls sideways, so a table never breaks the page; but scrolling far is tiring on a phone.</li>
+					<li>Hide secondary columns below a breakpoint: put the same class on the <code>&lt;th&gt;</code> and its <code>&lt;td&gt;</code>s, e.g. <code>hidden md:table-cell</code>.</li>
+					<li>Repeat the key facts of the hidden columns under the main cell, shown only while those columns are hidden: <code>md:hidden</code>.</li>
+					<li>Sorting, filters and selection keep working, because the cells stay in the table.</li>
+				</ul>
+				<pre><code>&lt;th scope="col" class="hidden md:table-cell"&gt;Date&lt;/th&gt;
+…
+&lt;td&gt;
+  &lt;a href="…"&gt;Post title&lt;/a&gt;
+  &lt;p class="text-xs text-muted md:hidden"&gt;23 Dec 2026&lt;/p&gt;
+&lt;/td&gt;
+&lt;td class="hidden md:table-cell"&gt;23 Dec 2026&lt;/td&gt;</code></pre>
+				<p>See <a href="/posts/">All Posts</a>: title, actions and the checkbox always show; status from <code>sm</code>, date from <code>md</code>, author and views from <code>lg</code>, category and tags from <code>xl</code>.</p>
 
 				<h2 id="doc-a11y">Accessibility</h2>
 				<ul>

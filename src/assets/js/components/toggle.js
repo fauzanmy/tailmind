@@ -3,7 +3,7 @@
  * Description  : This script enables smooth toggling (open/close) of elements when buttons are clicked,
  *                while ensuring that only one element is open at a time. It also adds functionality to
  *                close open elements when clicking outside or on a dismiss element.
- * Version      : 0.10.0
+ * Version      : 0.10.1
  * Author       : Fauzan My
  * Date         : 2024-10-08
  * Last Update  : 2026-12-23
@@ -39,6 +39,7 @@
  *     <div id="my-modal" class="modal hidden" role="dialog" aria-modal="true" data-toggle-target data-overlay>…</div>
  *
  * Changelog:
+ * - v0.10.1: Focus returns to the button that opened a target, when several buttons open the same one.
  * - v0.10.0: Shared overlay and dialog support.
  *      - Replaced the #overlay toggle target with 'data-overlay' on targets and the shared overlay module.
  *        The page is locked from scrolling through html.overlay-active instead of body overflow.
@@ -117,8 +118,13 @@ function restoreFocus(closedElements) {
 	}
 }
 
-// Find the trigger button that controls an element (by its id in data-target)
+// The button that last opened each target: several buttons can open the same modal
+const openedBy = new WeakMap();
+
+// Find the trigger button that controls an element: the one that opened it, else the first match
 function findTrigger(element) {
+	const opener = openedBy.get(element);
+	if (opener?.isConnected && opener.getClientRects().length > 0) return opener;
 	if (!element.id) return null;
 	return document.querySelector(`.toggle-button[data-target~="${CSS.escape(element.id)}"]`);
 }
@@ -175,6 +181,7 @@ function toggleTargets(targetElements, triggerButton, options = {}) {
 
 	if (triggerButton) {
 		triggerButton.setAttribute('aria-expanded', String(willOpen));
+		if (willOpen) targetElements.forEach((element) => openedBy.set(element, triggerButton));
 	}
 
 	syncOverlay();

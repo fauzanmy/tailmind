@@ -50,5 +50,9 @@
 	{
 		"file": "components/password-strength.js",
 		"does": "[data-password-strength]: strength meter in the status colors."
+	},
+	{
+		"file": "components/form-helpers.js",
+		"does": "[data-char-count], [data-slug-from], [data-mirror], [data-format]: character counts, slug from a title, live previews and Markdown buttons."
 	}
 ]

@@ -1,0 +1,227 @@
+---
+title: Tags
+---
+{% from "macros/icon.njk" import icon %}
+
+{%- set tags = [
+	{ name: "coffee",      posts: 14, description: "Anything about coffee beans and drinks." },
+	{ name: "brewing",     posts: 9,  description: "Methods and gear for making coffee and tea." },
+	{ name: "tea",         posts: 8,  description: "" },
+	{ name: "tips",        posts: 7,  description: "Short, practical advice." },
+	{ name: "recipes",     posts: 6,  description: "" },
+	{ name: "store",       posts: 5,  description: "News from our stores." },
+	{ name: "promo",       posts: 4,  description: "Discounts and campaigns." },
+	{ name: "team",        posts: 3,  description: "" },
+	{ name: "cold-brew",   posts: 2,  description: "" },
+	{ name: "cocoa",       posts: 2,  description: "" },
+	{ name: "gift",        posts: 1,  description: "" },
+	{ name: "suppliers",   posts: 1,  description: "" },
+	{ name: "holiday",     posts: 0,  description: "" },
+	{ name: "coffe",       posts: 0,  description: "Typo of coffee; merge it." }
+] -%}
+{%- set maxPosts = 14 -%}
+
+<div class="space-y-6">
+
+	<header class="page-header">
+		<div>
+			<h2 class="page-title">Tags</h2>
+			<p class="page-description">Small, specific labels for posts. Unlike categories they have no hierarchy; a post can have many.</p>
+		</div>
+		<div class="page-actions">
+			<a class="btn btn-neutral" href="/posts/categories/">Categories</a>
+			<a class="btn btn-primary" href="/posts/new/">{{ icon("plus-lg") }} Add post</a>
+		</div>
+	</header>
+
+	<div class="content-split content-split-start">
+
+		{#- Add form -#}
+		<aside class="content-aside" aria-labelledby="tag-form-title">
+			<form class="card" id="tag-form" action="#" method="post" data-validate data-demo novalidate aria-labelledby="tag-form-title">
+				{#- In CodeIgniter, add <?= csrf_field() ?> here -#}
+				<header class="card-header">
+					<div>
+						<h3 id="tag-form-title" class="card-title">Add tag</h3>
+						<p class="card-subtitle">Tags typed in the post editor are added here too.</p>
+					</div>
+				</header>
+				<div class="card-body space-y-4">
+					<div class="alert alert-success hidden" role="status" tabindex="-1" data-success-summary>
+						{{ icon("check-circle", "alert-icon") }}
+						<div class="alert-body"><p><span class="alert-title">Tag added.</span> This demo doesn't save it.</p></div>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="tag-name">Name</label>
+						<input class="form-control" id="tag-name" name="name" type="text" required maxlength="30"
+							aria-describedby="tag-name-hint" data-msg-required="Give the tag a name.">
+						<p class="form-hint" id="tag-name-hint">Short and lowercase works best, e.g. “cold brew”.</p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="tag-slug">Slug</label>
+						<input class="form-control font-mono" id="tag-slug" name="slug" type="text" required pattern="[a-z0-9]+(-[a-z0-9]+)*" data-slug-from="#tag-name"
+							aria-describedby="tag-slug-hint"
+							data-msg-required="The tag needs a slug." data-msg-pattern="Use lowercase letters, numbers and single hyphens.">
+						<p class="form-hint" id="tag-slug-hint">Address: /blog/tag/<span class="font-mono" data-mirror="#tag-slug" data-mirror-empty="slug"></span></p>
+					</div>
+
+					<div class="form-group">
+						<label class="form-label" for="tag-description">Description <span class="form-optional">(optional)</span></label>
+						<textarea class="form-control" id="tag-description" name="description" rows="2" maxlength="120" aria-describedby="tag-description-count"></textarea>
+						<p class="form-hint text-right" id="tag-description-count" data-char-count="#tag-description"></p>
+					</div>
+				</div>
+				<footer class="card-footer form-actions">
+					<button class="btn btn-neutral" type="reset">Clear</button>
+					<button class="btn btn-primary" type="submit">{{ icon("plus-lg") }} Add tag</button>
+				</footer>
+			</form>
+
+			<div class="alert alert-warning" role="note">
+				{{ icon("exclamation-triangle", "alert-icon") }}
+				<div class="alert-body">
+					<p><span class="alert-title">2 tags are unused.</span> Delete them, or merge a typo into the right tag.</p>
+				</div>
+			</div>
+		</aside>
+
+		{#- List and cloud views -#}
+		<section class="card" aria-labelledby="tag-list-title">
+			<div class="card-body">
+				<h3 id="tag-list-title" class="sr-only">All tags</h3>
+				<div class="tabs">
+					<div class="tab-list" role="tablist" aria-label="View">
+						<button class="tab" type="button" role="tab" id="tags-tab-list" aria-controls="tags-panel-list" aria-selected="true">{{ icon("table") }} List <span class="badge badge-primary">{{ tags | length }}</span></button>
+						<button class="tab" type="button" role="tab" id="tags-tab-cloud" aria-controls="tags-panel-cloud" aria-selected="false">{{ icon("collection") }} Cloud</button>
+					</div>
+
+					{#- List -#}
+					<div class="tab-panel" role="tabpanel" id="tags-panel-list" aria-labelledby="tags-tab-list">
+						<div class="data-table" data-table data-select data-page-size="10">
+							<div class="data-table-toolbar">
+								<div class="form-group data-table-search">
+									<label class="form-label" for="tag-search">Search</label>
+									<div class="input-icon">
+										{{ icon("search") }}
+										<input class="form-control" id="tag-search" type="search" placeholder="Tag name or description" data-table-search aria-controls="tag-table">
+									</div>
+								</div>
+								<div class="form-group">
+									<label class="form-label" for="tag-usage">Usage</label>
+									<select class="form-control" id="tag-usage" data-table-filter="usage" aria-controls="tag-table">
+										<option value="">All tags</option>
+										<option value="used">Used</option>
+										<option value="unused">Unused</option>
+									</select>
+								</div>
+							</div>
+
+							<div class="hidden" data-select-bar role="region" aria-label="Bulk actions">
+								<div class="flex flex-wrap items-center gap-3 rounded-xl border bg-primary-subtle px-4 py-2">
+									<p class="text-sm font-semibold text-link" aria-live="polite"><span data-select-count>0</span> selected</p>
+									<div class="ml-auto flex flex-wrap gap-2">
+										<button class="btn btn-neutral btn-sm toggle-button" type="button" data-target="modal-merge-tags" aria-expanded="false" aria-controls="modal-merge-tags">{{ icon("link-45deg") }} Merge</button>
+										<button class="btn btn-danger btn-outline btn-sm" type="button">{{ icon("trash") }} Delete</button>
+										<button class="btn btn-neutral btn-ghost btn-sm" type="button" data-select-clear>Clear</button>
+									</div>
+								</div>
+							</div>
+
+							<div class="table-wrap table-hover table-compact">
+								<table id="tag-table">
+									<thead>
+										<tr>
+											<th scope="col" class="w-10"><label class="form-check"><input type="checkbox" data-select-all aria-label="Select all shown tags"></label></th>
+											<th scope="col"><button class="sort-button" type="button" data-sort="text">Tag {{ icon("chevron-down", "sort-icon") }}</button></th>
+											<th scope="col" class="hidden md:table-cell">Description</th>
+											<th scope="col" class="text-right" aria-sort="descending"><button class="sort-button" type="button" data-sort="number">Posts {{ icon("chevron-down", "sort-icon") }}</button></th>
+											<th scope="col" class="w-24"><span class="sr-only">Actions</span></th>
+										</tr>
+									</thead>
+									<tbody>
+										{%- for t in tags %}
+										<tr data-usage="{{ 'used' if t.posts else 'unused' }}">
+											<td><label class="form-check"><input type="checkbox" data-select-row aria-label="Select tag {{ t.name }}"></label></td>
+											<td data-value="{{ t.name }}">
+												<span class="badge">#{{ t.name }}</span>
+												{%- if not t.posts %} <span class="badge badge-warning ml-1">Unused</span>{% endif %}
+												<span class="cell-muted mt-1 block font-mono text-xs">/{{ t.name | slugify }}</span>
+												{%- if t.description %}<span class="cell-muted mt-1 block text-xs md:hidden">{{ t.description }}</span>{% endif %}
+											</td>
+											<td class="hidden md:table-cell">{{ t.description or "—" }}</td>
+											<td class="text-right tabular-nums" data-value="{{ t.posts }}">
+												{%- if t.posts %}<a class="text-link hover:underline" href="/posts/">{{ t.posts }}</a>{% else %}<span class="cell-muted">0</span>{% endif -%}
+											</td>
+											<td>
+												<div class="flex justify-end gap-1">
+													<a class="btn btn-neutral btn-ghost btn-sm btn-square" href="#tag-form" aria-label="Edit tag {{ t.name }}">{{ icon("pencil") }}</a>
+													<button class="btn btn-danger btn-ghost btn-sm btn-square" type="button" aria-label="Delete tag {{ t.name }}">{{ icon("trash") }}</button>
+												</div>
+											</td>
+										</tr>
+										{%- endfor %}
+										<tr class="hidden" data-table-empty>
+											<td class="table-empty" colspan="5">
+												<p class="font-medium text-primary">No tags match</p>
+												<p class="mt-1">Try another search, or add the tag on the left.</p>
+											</td>
+										</tr>
+									</tbody>
+								</table>
+							</div>
+
+							<div class="data-table-footer">
+								<p data-table-info aria-live="polite"></p>
+								<nav class="pagination" aria-label="Tag pages" data-table-pages></nav>
+							</div>
+						</div>
+					</div>
+
+					{#- Cloud: size follows how many posts use the tag -#}
+					<div class="tab-panel hidden" role="tabpanel" id="tags-panel-cloud" aria-labelledby="tags-tab-cloud">
+						<p class="mb-4 text-sm text-muted">Bigger tags are used by more posts. Unused tags are left out.</p>
+						<ul class="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-xl border bg-surface-muted p-6">
+							{%- for t in tags %}{% if t.posts %}
+							{%- set ratio = t.posts / maxPosts %}
+							<li>
+								<a class="rounded-md font-medium hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring
+									{%- if ratio > 0.7 %} text-2xl text-link{% elif ratio > 0.4 %} text-xl text-link{% elif ratio > 0.2 %} text-base text-primary{% else %} text-sm text-secondary{% endif %}"
+									href="/posts/">#{{ t.name }}<span class="sr-only">, {{ t.posts }} posts</span></a>
+							</li>
+							{%- endif %}{% endfor %}
+						</ul>
+					</div>
+				</div>
+			</div>
+		</section>
+
+	</div>
+</div>
+
+<div id="modal-merge-tags" class="modal modal-sm hidden" role="dialog" aria-modal="true" aria-labelledby="modal-merge-tags-title" data-toggle-target data-overlay>
+	<form action="#" method="post" onsubmit="return false" class="contents">
+		<header class="modal-header">
+			<div>
+				<h2 id="modal-merge-tags-title" class="modal-title">Merge tags</h2>
+				<p class="modal-description">The selected tags are removed; their posts get the tag you pick.</p>
+			</div>
+			<button class="modal-close dismiss" type="button" data-target="modal-merge-tags" aria-label="Close">{{ icon("x-lg") }}</button>
+		</header>
+		<div class="modal-body">
+			<div class="form-group">
+				<label class="form-label" for="merge-into">Merge into</label>
+				<select class="form-control" id="merge-into" name="into" data-autofocus>
+					{%- for t in tags %}{% if t.posts %}
+					<option>{{ t.name }}</option>
+					{%- endif %}{% endfor %}
+				</select>
+			</div>
+		</div>
+		<footer class="modal-footer">
+			<button class="btn btn-neutral dismiss" type="button" data-target="modal-merge-tags">Cancel</button>
+			<button class="btn btn-primary dismiss" type="submit" data-target="modal-merge-tags">Merge tags</button>
+		</footer>
+	</form>
+</div>

@@ -9,7 +9,7 @@
 /* Grid for sidebar + content */
 .layout {
 	@apply grid grid-cols-1 h-screen transition-all duration-300 ease-in-out
-	lg:grid-cols-[260px_1fr];
+	lg:grid-cols-[260px_minmax(0,1fr)];
 }
 
 .layout-collapsed {

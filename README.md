@@ -230,6 +230,10 @@ Every component has a demo page with live examples and its markup. Class names u
 | Page | URL | Shows |
 |---|---|---|
 | Dashboard | `/` | Stat cards with sparklines, revenue and status charts, recent orders, top products, activity |
+| All Posts | `/posts/` | Post list with search, status and category filters, sorting, paging, bulk publish / draft / trash |
+| Add Post | `/posts/new/` | Editor: title, slug from the title, Markdown toolbar, excerpt, search listing preview, publish settings, categories, tags, featured image |
+| Category | `/posts/categories/` | Add form with parent and token color; list with child categories, post counts, bulk delete and a delete confirmation |
+| Tag | `/posts/tags/` | Add form; list with an unused filter and merge; tag cloud sized by use |
 | Alerts, Badges, Buttons, Cards, Dropdowns, Modals, Tabs | `/components/…/` | Each component with every variant, state and its markup |
 | Form Elements | `/forms/elements/` | Inputs, select, textarea, checkboxes, switches, file, range, input groups, states |
 | Form Layouts | `/forms/layouts/` | Stacked, grid, horizontal, inline filter bar, settings sections |
@@ -266,6 +270,7 @@ Every component has a demo page with live examples and its markup. Class names u
 | `components/dropzone.js` | `[data-dropzone]` | Drag and drop for a file input, with a file list |
 | `components/password-toggle.js` | `[data-password-toggle]` | Show/Hide for a password field |
 | `components/password-strength.js` | `[data-password-strength]` | Strength meter in the status colors |
+| `components/form-helpers.js` | `[data-char-count]`, `[data-slug-from]`, `[data-mirror]`, `[data-format]` | Character counts, slug from a title, live previews, Markdown buttons |
 
 ## 📦 Third-party
 
