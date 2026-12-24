@@ -17,9 +17,10 @@ const ICON_SPRITE = "src/assets/icons/icons.svg";
 
 /**
  * Release build (`pnpm build:release`, scripts/release.js): written to dist/ so it opens from file://
- * without a server. Every URL is relative, the scripts are one classic bundle (no ES modules)
- * and the icon sprite is inlined in each page, since browsers block modules and external
- * <use> sprites on file://. Pages load the readable style.css.
+ * without a server. Every URL is relative, the scripts are one minified classic bundle (no ES
+ * modules, so the module sources are not copied) and the icon sprite is inlined in each page,
+ * since browsers block modules and external <use> sprites on file://. Both style.css and
+ * style.min.css are built; pages load the readable style.css.
  */
 const RELEASE = process.env.TAILMIND_RELEASE === "1";
 
@@ -60,7 +61,7 @@ async function buildCss(outputDir) {
 	await writeFile(path.join(outputDir, CSS_OUTPUT_MIN), banner + relative(min));
 }
 
-/** Release: main-module.js and every module it imports as one readable classic script */
+/** Release: main-module.js and every module it imports as one minified classic script */
 async function buildJs(outputDir) {
 	await esbuild({
 		entryPoints: [JS_INPUT],
@@ -68,6 +69,7 @@ async function buildJs(outputDir) {
 		bundle: true,
 		format: "iife",
 		target: "es2022",
+		minify: true,
 		legalComments: "none",
 		banner: { js: await cssBanner() },
 		logLevel: "warning",
@@ -84,8 +86,8 @@ function relativeUrl(url, pageUrl) {
 }
 
 export default function (eleventyConfig) {
-	// Static assets
-	eleventyConfig.addPassthroughCopy("src/assets/js");
+	// Static assets. The release ships only the bundle (assets/js/main.js), not the module sources
+	if (!RELEASE) eleventyConfig.addPassthroughCopy("src/assets/js");
 	eleventyConfig.addPassthroughCopy("src/assets/fonts");
 	eleventyConfig.addPassthroughCopy("src/assets/icons");
 	eleventyConfig.addPassthroughCopy("src/assets/images");
