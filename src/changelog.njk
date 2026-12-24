@@ -29,10 +29,15 @@ title: Changelog
 				"Category: add form with a parent and a token color; list with child categories, post counts, bulk delete and a delete confirmation.",
 				"Tag: add form; list with an unused filter and merging; tag cloud sized by how often a tag is used.",
 				"form-helpers.js: character counts, slug from a title, live previews and Markdown formatting buttons.",
-				"Icons: pencil, eye, trash and plus-lg."
+				"Icons: pencil, eye, trash, plus-lg and bell-fill.",
+				"Notification dropdown redesigned: unread count badge, Mark all as read, Today and Earlier groups, status-colored icons, a two-line message and the time, unread tint and dot, and a footer with View all and Settings.",
+				"notifications.js: marks notifications read, keeps the bell count, the new badge and the bell's screen-reader label in step, and fires notifications:change for the app."
 			],
 			changed: [
-				"Post, category and tag tables show fewer columns on small screens; the hidden columns' key facts (status, author, date, description) move under the title or name."
+				"Post, category and tag tables show fewer columns on small screens; the hidden columns' key facts (status, author, date, description) move under the title or name.",
+				"Header buttons use the same states as the rest of the UI: hover-overlay on hover, primary-subtle with text-link while their menu is open (like the active sidebar link), and the focus ring. The sidebar toggle and the bell use sprite icons.",
+				"Account menu keeps its layout; the avatar gets a ring on hover and while open, the header shows the email and a role badge, and My Profile and Account Setting link to their pages with the active state there.",
+				"The bell's count is the number of unread notifications instead of a fixed 12."
 			],
 			fixed: [
 				"When several buttons open the same modal, focus now returns to the one that opened it (toggle.js 0.10.1).",
