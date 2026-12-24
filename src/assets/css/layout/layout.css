@@ -2,18 +2,30 @@
  * Layout: the dashboard grid, content column, main panel and footer.
  * Add .layout-collapsed on .layout to collapse the sidebar.
  *
+ * Collapsing on large screens is one movement: the sidebar column shrinks from 260px to 0
+ * while the sidebar slides out to the left and the main panel's left margin grows, all with
+ * the same duration and easing (--sidebar-duration, ease-in-out). The sidebar column is
+ * animated by transitioning grid-template-columns between two tracks of the same count.
+ * Reduced motion turns it off.
+ *
  * Part of the Tailmind UI system.
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
 /* Grid for sidebar + content */
 .layout {
-	@apply grid grid-cols-1 h-screen transition-all duration-300 ease-in-out
-	lg:grid-cols-[260px_minmax(0,1fr)];
+	--sidebar-width: 260px;
+	--sidebar-duration: 300ms;
+
+	@apply grid h-screen grid-cols-1
+	lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]
+	lg:transition-[grid-template-columns] lg:duration-(--sidebar-duration) lg:ease-in-out
+	motion-reduce:transition-none;
 }
 
+/* Same two tracks, the first one at 0, so the change can animate */
 .layout-collapsed {
-	@apply lg:grid-cols-1;
+	@apply lg:grid-cols-[0px_minmax(0,1fr)];
 }
 
 /* Scrollable content column */
@@ -25,7 +37,9 @@
 .app-main {
 	@apply space-y-4 p-4 md:p-6 lg:p-8 lg:mr-8 rounded-none lg:rounded-2xl
 	min-h-[calc(100vh-7rem)]
-	bg-surface;
+	bg-surface
+	lg:transition-[margin] lg:duration-(--sidebar-duration) lg:ease-in-out
+	motion-reduce:transition-none;
 }
 
 .layout-collapsed .app-main {

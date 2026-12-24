@@ -1,22 +1,39 @@
 /**
  * Sidebar: slide-in panel on small screens, static column on large screens.
  *
+ * Small screens: the sidebar slides in from the left over the page (with the overlay).
+ * Large screens: it is the first grid column. When collapsed, the column shrinks to 0 (layout.css)
+ * and the sidebar's content slides left by its own width at the same pace, so its right edge stays
+ * on the column edge and the whole panel moves out as one piece; then it becomes invisible,
+ * so its links leave the Tab order.
+ *
  * Part of the Tailmind UI system.
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
 .sidebar {
-	@apply fixed inset-y-0 left-0 z-40 transform -translate-x-full transition-transform duration-200 ease-in-out
-	lg:translate-x-0 lg:static
-	bg-bg text-primary shadow-md lg:shadow-none;
+	@apply fixed inset-y-0 left-0 z-40 -translate-x-full
+	transition-transform duration-(--sidebar-duration) ease-in-out
+	bg-bg text-primary shadow-md
+	lg:static lg:min-w-0 lg:translate-x-0 lg:overflow-hidden lg:shadow-none lg:transition-none
+	motion-reduce:transition-none;
 }
 
+/* Small screens: collapsed means "slid in" */
 .layout-collapsed .sidebar {
-	@apply translate-x-0 lg:-translate-x-full lg:fixed;
+	@apply translate-x-0;
 }
 
 .sidebar-inner {
-	@apply flex flex-col justify-between h-screen overflow-y-auto;
+	@apply flex h-screen w-(--sidebar-width) max-w-[85vw] flex-col justify-between overflow-y-auto
+	lg:max-w-none
+	lg:transition-[translate,visibility] lg:duration-(--sidebar-duration) lg:ease-in-out
+	motion-reduce:transition-none;
+}
+
+/* Large screens: slide the content out with the shrinking column, then hide it */
+.layout-collapsed .sidebar-inner {
+	@apply lg:invisible lg:-translate-x-full;
 }
 
 .sidebar-header {

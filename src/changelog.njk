@@ -42,7 +42,9 @@ title: Changelog
 			fixed: [
 				"When several buttons open the same modal, focus now returns to the one that opened it (toggle.js 0.10.1).",
 				"Pages with a main + aside layout (Category, Tag) no longer scroll sideways on mobile: content-split, content-grid, form-grid, form-section and the auth layout now have a single shrinkable column below their breakpoint, so wide tables scroll inside their own box.",
-				"The dashboard grid on large screens uses 260px + minmax(0, 1fr), so wide content can't push the main column past the window."
+				"The dashboard grid on large screens uses 260px + minmax(0, 1fr), so wide content can't push the main column past the window.",
+				"Collapsing and opening the sidebar on large screens is one smooth movement: the sidebar column shrinks to 0 while its content slides left and the main panel's margin grows, all with one duration and easing (--sidebar-duration, 300 ms). Before, the main panel jumped to full width while the sidebar slid away on its own timing.",
+				"A collapsed sidebar is invisible, so its links leave the Tab order; on small screens the sidebar slides in at the same 300 ms and is 260px wide (at most 85% of the screen). Reduced motion turns the animation off."
 			]
 		}
 	},
