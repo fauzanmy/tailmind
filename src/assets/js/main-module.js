@@ -15,5 +15,6 @@ domReady(async () => {
 		import('./components/password-toggle.js'),
 		import('./components/password-strength.js'),
 		import('./components/form-helpers.js'),
+		import('./components/notifications.js'),
 	]);
 });

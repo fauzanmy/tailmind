@@ -1,14 +1,24 @@
 /**
- * Avatar: round user picture. Size it with size-* on the element.
+ * Avatar button: round user picture that opens the account menu. Size it with size-* on its wrapper.
+ * Hover shows a border-strong ring; open (aria-expanded="true", or its .dropdown hovered) a primary ring,
+ * matching the open state of the icon buttons.
  *
  * Part of the Tailmind UI system.
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
 .avatar {
-	@apply flex items-center size-full cursor-pointer;
+	@apply flex size-full items-center rounded-full cursor-pointer
+	ring-2 ring-transparent ring-offset-2 ring-offset-bg transition-shadow
+	hover:ring-border-strong
+	focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus-ring;
+}
+
+.avatar[aria-expanded="true"],
+.dropdown.group:hover > .avatar {
+	@apply ring-primary;
 }
 
 .avatar img {
-	@apply rounded-full w-full h-full active:opacity-75;
+	@apply size-full rounded-full object-cover active:opacity-75;
 }

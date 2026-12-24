@@ -1,0 +1,80 @@
+/**
+ * Notification list: the header's notification dropdown (and any list of notifications).
+ * Items are also .dropdown-item, so they work with the dropdown's keyboard keys.
+ *
+ *   <ul class="notification-list">
+ *     <li><a class="dropdown-item notification-item" href="…" data-unread>
+ *       <span class="notification-icon bg-success-subtle text-success">…icon…</span>
+ *       <span class="notification-body">
+ *         <span class="notification-title">Payment received</span>
+ *         <span class="notification-text">Order #1042, Rp 1.250.000</span>
+ *         <span class="notification-time">2 min ago</span>
+ *       </span>
+ *       <span class="notification-dot"><span class="sr-only">Unread</span></span>
+ *     </a></li>
+ *   </ul>
+ *
+ * The icon takes a status pair: bg-<status>-subtle with text-<status>.
+ * data-unread: tinted with primary-subtle, bold title and a primary dot; notifications.js clears it.
+ *
+ * Part of the Tailmind UI system.
+ * (c) Tailmind — MIT License. See the LICENSE file for details.
+ */
+
+.notification-list {
+	@apply max-h-[min(24rem,60vh)] overflow-y-auto overscroll-contain;
+}
+
+.notification-item {
+	@apply items-start gap-3 py-2.5 whitespace-normal;
+}
+
+.notification-icon {
+	@apply mt-0.5 flex size-9 shrink-0 items-center justify-center rounded-full;
+}
+
+.notification-icon .icon {
+	@apply size-4 text-current;
+}
+
+.notification-body {
+	@apply flex min-w-0 grow flex-col gap-0.5;
+}
+
+.notification-title {
+	@apply text-sm text-primary;
+}
+
+.notification-text {
+	@apply line-clamp-2 text-xs text-secondary;
+}
+
+.notification-time {
+	@apply text-xs text-muted;
+}
+
+.notification-dot {
+	@apply mt-2 size-2 shrink-0 rounded-full;
+}
+
+/* Unread */
+.notification-item[data-unread] {
+	@apply bg-primary-subtle/60;
+}
+
+.notification-item[data-unread] .notification-title {
+	@apply font-semibold;
+}
+
+.notification-item[data-unread] .notification-dot {
+	@apply bg-primary;
+}
+
+/* Shown when there is nothing to list */
+.notification-empty {
+	@apply flex flex-col items-center gap-2 px-6 py-10 text-center text-sm text-muted;
+}
+
+.notification-item[data-unread]:hover {
+	background-image: linear-gradient(var(--hover-overlay), var(--hover-overlay));
+}

@@ -53,5 +53,6 @@ tailwindcss v4 | MIT License | https://tailwindcss.com
 @import "./components/progress.css" layer(components);
 @import "./components/media.css" layer(components);
 @import "./components/nav.css" layer(components);
+@import "./components/notification.css" layer(components);
 @import "./components/user-menu.css" layer(components);
 @import "./components/form.css" layer(components);

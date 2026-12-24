@@ -1,12 +1,31 @@
 /**
- * Icon button: round, icon-only button (theme toggle, notifications).
- * Inside a .group (e.g. .dropdown) it also highlights while the group is hovered.
+ * Icon button: round, icon-only button (sidebar toggle, theme toggle, notifications).
+ *
+ * States follow the rest of the UI:
+ * - hover: hover-overlay, like menu items;
+ * - open (a .toggle-button with aria-expanded="true", or its .dropdown hovered): primary-subtle with text-link,
+ *   like the active sidebar link;
+ * - focus: the focus-ring outline.
+ * Give it an aria-label; the icon inside is decorative.
  *
  * Part of the Tailmind UI system.
  * (c) Tailmind — MIT License. See the LICENSE file for details.
  */
 
 .icon-btn {
-	@apply relative flex items-center justify-center size-9 lg:size-10 rounded-full cursor-pointer
-	hover:bg-primary/30 active:bg-primary/50 group-hover:bg-primary/25;
+	@apply relative flex size-9 shrink-0 items-center justify-center rounded-full cursor-pointer
+	text-secondary transition-colors
+	hover:bg-hover-overlay hover:text-primary
+	focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring
+	lg:size-10;
+}
+
+.icon-btn .icon {
+	@apply size-5;
+}
+
+/* Only for buttons that open a panel; the sidebar toggle's aria-expanded is a different state */
+.icon-btn.toggle-button[aria-expanded="true"],
+.dropdown.group:hover > .icon-btn {
+	@apply bg-primary-subtle text-link;
 }

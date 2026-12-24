@@ -1,15 +1,11 @@
+{% from "macros/icon.njk" import icon %}
 <header class="app-header">
     <div class="app-header-inner">
 
         <!-- HEADER MENU LEFT -->
         <div class="app-header-start">
-            <button class="sidebar-toggle size-9 lg:size-10 cursor-pointer" type="button" data-target="app"
-                aria-label="Toggle sidebar menus">
-                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-list"
-                    viewBox="0 0 16 16">
-                    <path fill-rule="evenodd"
-                        d="M2.5 12a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5m0-4a.5.5 0 0 1 .5-.5h10a.5.5 0 0 1 0 1H3a.5.5 0 0 1-.5-.5" />
-                </svg>
+            <button class="sidebar-toggle icon-btn" type="button" data-target="app" aria-label="Toggle sidebar menus">
+                {{ icon("list") }}
             </button>
 
             <div class="page-title">
@@ -23,31 +19,54 @@
         <div class="app-header-end">
 
             <!-- NOTIFICATION DROPDOWN -->
-            <div class="dropdown group">
+            {%- set notifications = [
+                { group: "Today",   unread: true,  icon: "check-circle",         tone: "bg-success-subtle text-success", title: "Payment received", text: "Order #1042 from Rina Wulandari · Rp 1.250.000", time: "2 min ago" },
+                { group: "Today",   unread: true,  icon: "exclamation-triangle", tone: "bg-warning-subtle text-warning", title: "Low stock",        text: "French Press 600 ml has 9 left.",               time: "1 hour ago" },
+                { group: "Today",   unread: true,  icon: "archive",              tone: "bg-info-subtle text-info",       title: "Order shipped",    text: "#1040 is on its way to Surabaya.",              time: "3 hours ago" },
+                { group: "Earlier", unread: false, icon: "person",               tone: "bg-primary-subtle text-link",    title: "New team member",  text: "Andi Pratama joined the Finance team.",         time: "Yesterday" },
+                { group: "Earlier", unread: false, icon: "x-circle",             tone: "bg-danger-subtle text-danger",   title: "Order cancelled",  text: "#1039 was cancelled by the customer.",          time: "Yesterday" }
+            ] %}
+            {%- set unreadCount = (notifications | selectattr("unread") | length) %}
+            <div class="dropdown group" data-notifications>
 
-                <button class="toggle-button icon-btn" type="button" data-target="notification" aria-expanded="false" aria-controls="notification" aria-label="Notifications">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
-                        class="bi bi-bell-fill" viewBox="0 0 16 16">
-                        <path
-                            d="M8 16a2 2 0 0 0 2-2H6a2 2 0 0 0 2 2m.995-14.901a1 1 0 1 0-1.99 0A5 5 0 0 0 3 6c0 1.098-.5 6-2 7h14c-1.5-1-2-5.902-2-7 0-2.42-1.72-4.44-4.005-4.901" />
-                    </svg>
-                    <span class="badge-count absolute right-0 top-0">12</span>
+                <button class="toggle-button icon-btn" type="button" data-target="notification" aria-expanded="false" aria-controls="notification"
+                    aria-label="Notifications, {{ unreadCount }} unread" data-label="Notifications">
+                    {{ icon("bell-fill") }}
+                    <span class="badge-count absolute -right-0.5 -top-0.5 ring-2 ring-bg" data-notification-count aria-hidden="true">{{ unreadCount }}</span>
                 </button>
 
-                <div id="notification" class="dropdown-panel w-56 hidden group-hover:block" data-toggle-target>
+                <div id="notification" class="dropdown-panel w-[min(22rem,calc(100vw-2rem))] hidden group-hover:block" data-toggle-target>
 
                     <div class="dropdown-box">
-                        <div class="dropdown-header flex items-center justify-between">
-                            <span class="font-semibold">Notification</span>
-                            <a class="text-sm text-link hover:underline" href="#">View all</a>
+                        <div class="dropdown-header flex items-center gap-2">
+                            <h2 class="font-semibold">Notifications</h2>
+                            <span class="badge badge-primary" data-unread-badge><span data-unread-count>{{ unreadCount }}</span> new</span>
+                            <button class="ml-auto rounded text-xs font-medium text-link hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus-ring disabled:cursor-default disabled:text-muted disabled:no-underline" type="button" data-mark-all-read>Mark all as read</button>
                         </div>
-                        <ul class="dropdown-menu">
-                            <li><a class="dropdown-item" href="#"><span class="min-w-0 truncate">Lorem ipsum dolor.</span></a></li>
-                            <li><a class="dropdown-item" href="#"><span class="min-w-0 truncate">Lorem ipsum dolor sit amet lorem ipsum.</span></a></li>
-                            <li><a class="dropdown-item" href="#"><span class="min-w-0 truncate">Lorem ipsum dolor sit amet lorem ipsum sit amet dolor</span></a></li>
-                            <li><a class="dropdown-item" href="#"><span class="min-w-0 truncate">Lorem dolor sit amet lorem ipsum sit</span></a></li>
+
+                        <ul class="dropdown-menu notification-list">
+                            {%- for n in notifications %}
+                            {%- if loop.first or notifications[loop.index0 - 1].group != n.group %}
+                            <li class="dropdown-label">{{ n.group }}</li>
+                            {%- endif %}
+                            <li>
+                                <a class="dropdown-item notification-item" href="#"{% if n.unread %} data-unread{% endif %}>
+                                    <span class="notification-icon {{ n.tone }}">{{ icon(n.icon) }}</span>
+                                    <span class="notification-body">
+                                        <span class="notification-title">{{ n.title }}</span>
+                                        <span class="notification-text">{{ n.text }}</span>
+                                        <span class="notification-time">{{ n.time }}</span>
+                                    </span>
+                                    <span class="notification-dot"><span class="sr-only" data-unread-label>{{ "Unread" if n.unread else "" }}</span></span>
+                                </a>
+                            </li>
+                            {%- endfor %}
                         </ul>
 
+                        <div class="dropdown-footer flex items-center justify-between gap-3">
+                            <a class="font-medium text-link hover:underline" href="/account/profile/">View all</a>
+                            <a class="inline-flex items-center gap-1.5 text-muted hover:text-primary" href="/account/settings/#settings-notifications">{{ icon("ui-checks") }} Settings</a>
+                        </div>
                     </div>
                 </div>
 
@@ -61,7 +80,7 @@
                     <img src="https://www.w3schools.com/howto/img_avatar.png" width="499" height="498" alt="">
                 </button>
 
-                <div id="user-action" class="dropdown-panel w-56 hidden group-hover:block" data-toggle-target>
+                <div id="user-action" class="dropdown-panel w-64 hidden group-hover:block" data-toggle-target>
 
                     <div class="dropdown-box">
 
@@ -69,14 +88,15 @@
                             <img src="https://www.w3schools.com/howto/img_avatar.png" width="499" height="498"
                                 alt="Avatar">
                             <ul>
-                                <li class="font-semibold">Jonathan Doe</li>
-                                <li class="text-sm text-muted">Administrator</li>
+                                <li class="font-semibold text-primary">Jonathan Doe</li>
+                                <li class="text-sm text-muted">jonathan@example.com</li>
+                                <li class="pt-1"><span class="badge badge-primary">Administrator</span></li>
                             </ul>
                         </div>
 
                         <ul class="dropdown-menu">
                             <li>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="/account/profile/"{% if page.url == "/account/profile/" %} aria-current="true"{% endif %}>
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         fill="currentColor" class="icon bi bi-person-circle" viewBox="0 0 16 16">
                                         <path d="M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0" />
@@ -87,7 +107,7 @@
                                 </a>
                             </li>
                             <li>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="/account/settings/"{% if page.url == "/account/settings/" %} aria-current="true"{% endif %}>
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         fill="currentColor" class="icon bi bi-sliders" viewBox="0 0 16 16">
                                         <path fill-rule="evenodd"
@@ -96,8 +116,9 @@
                                     Account Setting
                                 </a>
                             </li>
+                            <li class="dropdown-divider" role="separator"></li>
                             <li>
-                                <a class="dropdown-item" href="#">
+                                <a class="dropdown-item" href="/auth/login/">
                                     <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                         fill="currentColor" class="icon bi bi-box-arrow-right" viewBox="0 0 16 16">
                                         <path fill-rule="evenodd"
